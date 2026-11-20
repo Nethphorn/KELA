@@ -1,0 +1,119 @@
+{
+  "dropped": {
+    "too_many_sentences:explain_wrong": 48
+  },
+  "kept": 3965,
+  "drop_samples": {
+    "too_many_sentences:explain_wrong": [
+      "តម្រៀបខ្ទង់ឲ្យត្រង់គ្នាជាមុន៖ ឯកតាក្រោមឯកតា ដប់ក្រោមដប់។ បូកខ្ទង់នីមួយៗពីស្តាំ៖ ឯកតា ដប់ រយ រួចពាន់។ នៅខ្ទង់ឯកតា 6 + 8 = 14៖ សរសេរ 4 ហើយត្រាទុក 1។ នៅខ្ទង់ដប់ 6 + 4 + 1 = 11៖ សរសេរ 1 ហើយត្រាទុក 1។ នៅខ្ទង់រយ 7 + 2 + 1 = 10៖ សរសេរ 0 ហើយត្រាទុក 1។ នៅខ្ទង់ពាន់ 2 + 7 + 1 = 10៖ សរសេរ 0 ហើយត្រាទុក 1។ 72 766",
+      "ពេលខ្ទង់មួយបូកបាន 10 ឬលើស ត្រូវត្រាទុក 1 ទៅខ្ទង់ខាងឆ្វេង។ បូកខ្ទង់នីមួយៗពីស្តាំ៖ ឯកតា ដប់ រយ រួចពាន់។ នៅខ្ទង់ឯកតា 9 + 6 = 15៖ សរសេរ 5 ហើយត្រាទុក 1។ នៅខ្ទង់ដប់ 8 + 2 + 1 = 11៖ សរសេរ 1 ហើយត្រាទុក 1។ នៅខ្ទង់រយ 8 + 9 + 1 = 18៖ សរសេរ 8 ហើយត្រាទុក 1។ នៅខ្ទង់ពាន់ 9 + 4 + 1 = 14៖ សរសេរ 4 ហើយត្រាទុក 1។ 29 88"
+    ]
+  },
+  "seed": 20261031,
+  "splits": {
+    "train": {
+      "total": 3030,
+      "by_task": {
+        "hint": 903,
+        "praise_correct": 903,
+        "ask_answer": 328,
+        "explain_wrong": 866,
+        "concept": 30
+      },
+      "by_lang": {
+        "en": 878,
+        "km": 2152
+      },
+      "by_topic": {
+        "rounding": 266,
+        "compare": 205,
+        "fraction_add_sub": 237,
+        "fraction_order": 211,
+        "addition_word": 178,
+        "read_number": 216,
+        "expanded_form": 212,
+        "fraction_word": 206,
+        "place_value": 222,
+        "fraction_equivalent": 220,
+        "fraction_compare": 218,
+        "order": 214,
+        "sequence": 228,
+        "addition": 197
+      },
+      "by_source": {
+        "synthetic": 2785,
+        "real": 215,
+        "authored": 30
+      }
+    },
+    "val": {
+      "total": 395,
+      "by_task": {
+        "hint": 119,
+        "explain_wrong": 114,
+        "praise_correct": 119,
+        "ask_answer": 43
+      },
+      "by_lang": {
+        "km": 278,
+        "en": 117
+      },
+      "by_topic": {
+        "expanded_form": 31,
+        "place_value": 30,
+        "compare": 33,
+        "rounding": 29,
+        "fraction_compare": 29,
+        "fraction_word": 31,
+        "addition": 29,
+        "order": 26,
+        "sequence": 25,
+        "read_number": 28,
+        "addition_word": 21,
+        "fraction_order": 27,
+        "fraction_equivalent": 28,
+        "fraction_add_sub": 28
+      },
+      "by_source": {
+        "real": 22,
+        "synthetic": 373
+      }
+    },
+    "test": {
+      "total": 540,
+      "by_task": {
+        "hint": 154,
+        "explain_wrong": 148,
+        "praise_correct": 154,
+        "ask_answer": 56,
+        "concept": 28
+      },
+      "by_lang": {
+        "en": 152,
+        "km": 388
+      },
+      "by_topic": {
+        "expanded_form": 40,
+        "place_value": 39,
+        "compare": 45,
+        "rounding": 45,
+        "fraction_order": 38,
+        "fraction_equivalent": 41,
+        "fraction_add_sub": 41,
+        "fraction_word": 38,
+        "addition": 41,
+        "order": 35,
+        "sequence": 37,
+        "read_number": 35,
+        "addition_word": 32,
+        "fraction_compare": 33
+      },
+      "by_source": {
+        "real": 47,
+        "synthetic": 465,
+        "authored": 28
+      }
+    }
+  },
+  "test_questions_seen_in_train": 0
+}

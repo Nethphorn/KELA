@@ -1,0 +1,1750 @@
+{
+  "lesson_id": 1,
+  "reference_tables": {
+    "rounding_table_p6_ex2": {
+      "34 564": {
+        "tens": "34 560",
+        "hundreds": "34 600",
+        "thousands": "35 000",
+        "ten-thousands": "30 000"
+      },
+      "78 045": {
+        "tens": "78 050",
+        "hundreds": "78 000",
+        "thousands": "78 000",
+        "ten-thousands": "80 000"
+      },
+      "98 643": {
+        "tens": "98 640",
+        "hundreds": "98 600",
+        "thousands": "99 000",
+        "ten-thousands": "100 000"
+      },
+      "81 606": {
+        "tens": "81 610",
+        "hundreds": "81 600",
+        "thousands": "82 000",
+        "ten-thousands": "80 000"
+      },
+      "16 780": {
+        "tens": "16 780",
+        "hundreds": "16 800",
+        "thousands": "17 000",
+        "ten-thousands": "20 000"
+      },
+      "26 876": {
+        "tens": "26 880",
+        "hundreds": "26 900",
+        "thousands": "27 000",
+        "ten-thousands": "30 000"
+      },
+      "91 468": {
+        "tens": "91 470",
+        "hundreds": "91 500",
+        "thousands": "91 000",
+        "ten-thousands": "90 000"
+      },
+      "96 678": {
+        "tens": "96 680",
+        "hundreds": "96 700",
+        "thousands": "97 000",
+        "ten-thousands": "100 000"
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "1-01",
+      "answer": 0,
+      "answer_text": "40 000 + 6 000 + 300 + 0 + 6",
+      "explanation_en": "46 306 = 40 000 + 6 000 + 300 + 0 + 6.",
+      "explanation_km": "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។ 46 306 = 40 000 + 6 000 + 300 + 0 + 6។ ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Write the value of each place, from the biggest place to the ones place.",
+        "46 306 = 40 000 + 6 000 + 300 + 0 + 6.",
+        "A place that holds the digit 0 is worth 0."
+      ],
+      "steps_km": [
+        "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។",
+        "46 306 = 40 000 + 6 000 + 300 + 0 + 6។",
+        "ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 40 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 40 000។"
+        },
+        "2": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 40 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 40 000។"
+        },
+        "3": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ones place: it should be worth 6.",
+          "km": "សូមពិនិត្យខ្ទង់ឯកតា៖ តម្លៃត្រូវតែជា 6។"
+        }
+      }
+    },
+    {
+      "id": "1-02",
+      "answer": 1,
+      "answer_text": "40 000 + 5 000 + 600 + 70 + 5",
+      "explanation_en": "45 675 = 40 000 + 5 000 + 600 + 70 + 5.",
+      "explanation_km": "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។ 45 675 = 40 000 + 5 000 + 600 + 70 + 5។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Write the value of each place, from the biggest place to the ones place.",
+        "45 675 = 40 000 + 5 000 + 600 + 70 + 5."
+      ],
+      "steps_km": [
+        "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។",
+        "45 675 = 40 000 + 5 000 + 600 + 70 + 5។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ones place: it should be worth 5.",
+          "km": "សូមពិនិត្យខ្ទង់ឯកតា៖ តម្លៃត្រូវតែជា 5។"
+        },
+        "2": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 40 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 40 000។"
+        },
+        "3": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 40 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 40 000។"
+        }
+      }
+    },
+    {
+      "id": "1-03",
+      "answer": 2,
+      "answer_text": "80 000 + 0 + 900 + 60 + 0",
+      "explanation_en": "80 960 = 80 000 + 0 + 900 + 60 + 0.",
+      "explanation_km": "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។ 80 960 = 80 000 + 0 + 900 + 60 + 0។ ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Write the value of each place, from the biggest place to the ones place.",
+        "80 960 = 80 000 + 0 + 900 + 60 + 0.",
+        "A place that holds the digit 0 is worth 0."
+      ],
+      "steps_km": [
+        "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។",
+        "80 960 = 80 000 + 0 + 900 + 60 + 0។",
+        "ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        },
+        "1": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        },
+        "3": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        }
+      }
+    },
+    {
+      "id": "1-04",
+      "answer": 3,
+      "answer_text": "80 000 + 9 000 + 900 + 70 + 0",
+      "explanation_en": "89 970 = 80 000 + 9 000 + 900 + 70 + 0.",
+      "explanation_km": "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។ 89 970 = 80 000 + 9 000 + 900 + 70 + 0។ ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Write the value of each place, from the biggest place to the ones place.",
+        "89 970 = 80 000 + 9 000 + 900 + 70 + 0.",
+        "A place that holds the digit 0 is worth 0."
+      ],
+      "steps_km": [
+        "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។",
+        "89 970 = 80 000 + 9 000 + 900 + 70 + 0។",
+        "ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        },
+        "1": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        },
+        "2": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 80 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 80 000។"
+        }
+      }
+    },
+    {
+      "id": "1-05",
+      "answer": 0,
+      "answer_text": "90 000 + 5 000 + 0 + 40 + 3",
+      "explanation_en": "95 043 = 90 000 + 5 000 + 0 + 40 + 3.",
+      "explanation_km": "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។ 95 043 = 90 000 + 5 000 + 0 + 40 + 3។ ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Write the value of each place, from the biggest place to the ones place.",
+        "95 043 = 90 000 + 5 000 + 0 + 40 + 3.",
+        "A place that holds the digit 0 is worth 0."
+      ],
+      "steps_km": [
+        "សរសេរតម្លៃនៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុតទៅខ្ទង់ឯកតា។",
+        "95 043 = 90 000 + 5 000 + 0 + 40 + 3។",
+        "ខ្ទង់ដែលមានលេខ 0 មានតម្លៃ 0។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 90 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 90 000។"
+        },
+        "2": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ten-thousands place: it should be worth 90 000.",
+          "km": "សូមពិនិត្យខ្ទង់ម៉ឺន៖ តម្លៃត្រូវតែជា 90 000។"
+        },
+        "3": {
+          "code": "expanded_part_wrong",
+          "en": "Check the ones place: it should be worth 3.",
+          "km": "សូមពិនិត្យខ្ទង់ឯកតា៖ តម្លៃត្រូវតែជា 3។"
+        }
+      }
+    },
+    {
+      "id": "1-06",
+      "answer": 1,
+      "answer_text": "70 000",
+      "explanation_en": "The digit 7 in the ten-thousands place is worth 70 000.",
+      "explanation_km": "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ម៉ឺន។ លេខនៅខ្ទង់ម៉ឺនគឺ 7។ លេខ 7 នៅខ្ទង់ម៉ឺនមានតម្លៃ 70 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 77 896, look at the ten-thousands place.",
+        "The digit in the ten-thousands place is 7.",
+        "7 in the ten-thousands place is worth 70 000."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ម៉ឺន។",
+        "លេខនៅខ្ទង់ម៉ឺនគឺ 7។",
+        "លេខ 7 នៅខ្ទង់ម៉ឺនមានតម្លៃ 70 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place_value",
+          "en": "70 is what the digit 7 is worth in the tens place, but the question asks about the ten-thousands place.",
+          "km": "70 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់ដប់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "7 000 is what the digit 7 is worth in the thousands place, but the question asks about the ten-thousands place.",
+          "km": "7 000 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place_value",
+          "en": "700 is what the digit 7 is worth in the hundreds place, but the question asks about the ten-thousands place.",
+          "km": "700 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-07",
+      "answer": 2,
+      "answer_text": "7 000",
+      "explanation_en": "The digit 7 in the thousands place is worth 7 000.",
+      "explanation_km": "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ពាន់។ លេខនៅខ្ទង់ពាន់គឺ 7។ លេខ 7 នៅខ្ទង់ពាន់មានតម្លៃ 7 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 77 896, look at the thousands place.",
+        "The digit in the thousands place is 7.",
+        "7 in the thousands place is worth 7 000."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ពាន់។",
+        "លេខនៅខ្ទង់ពាន់គឺ 7។",
+        "លេខ 7 នៅខ្ទង់ពាន់មានតម្លៃ 7 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place_value",
+          "en": "700 is what the digit 7 is worth in the hundreds place, but the question asks about the thousands place.",
+          "km": "700 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ពាន់។"
+        },
+        "1": {
+          "code": "wrong_place_value",
+          "en": "70 is what the digit 7 is worth in the tens place, but the question asks about the thousands place.",
+          "km": "70 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់ដប់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ពាន់។"
+        },
+        "3": {
+          "code": "wrong_place_value",
+          "en": "70 000 is what the digit 7 is worth in the ten-thousands place, but the question asks about the thousands place.",
+          "km": "70 000 ជាតម្លៃនៃលេខ 7 នៅខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ពាន់។"
+        }
+      }
+    },
+    {
+      "id": "1-08",
+      "answer": 3,
+      "answer_text": "800",
+      "explanation_en": "The digit 8 in the hundreds place is worth 800.",
+      "explanation_km": "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់រយ។ លេខនៅខ្ទង់រយគឺ 8។ លេខ 8 នៅខ្ទង់រយមានតម្លៃ 800។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 77 896, look at the hundreds place.",
+        "The digit in the hundreds place is 8.",
+        "8 in the hundreds place is worth 800."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់រយ។",
+        "លេខនៅខ្ទង់រយគឺ 8។",
+        "លេខ 8 នៅខ្ទង់រយមានតម្លៃ 800។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place_value",
+          "en": "80 000 is what the digit 8 is worth in the ten-thousands place, but the question asks about the hundreds place.",
+          "km": "80 000 ជាតម្លៃនៃលេខ 8 នៅខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសួរអំពីខ្ទង់រយ។"
+        },
+        "1": {
+          "code": "wrong_place_value",
+          "en": "8 000 is what the digit 8 is worth in the thousands place, but the question asks about the hundreds place.",
+          "km": "8 000 ជាតម្លៃនៃលេខ 8 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់រយ។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "80 is what the digit 8 is worth in the tens place, but the question asks about the hundreds place.",
+          "km": "80 ជាតម្លៃនៃលេខ 8 នៅខ្ទង់ដប់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់រយ។"
+        }
+      }
+    },
+    {
+      "id": "1-09",
+      "answer": 0,
+      "answer_text": "90",
+      "explanation_en": "The digit 9 in the tens place is worth 90.",
+      "explanation_km": "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ដប់។ លេខនៅខ្ទង់ដប់គឺ 9។ លេខ 9 នៅខ្ទង់ដប់មានតម្លៃ 90។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 77 896, look at the tens place.",
+        "The digit in the tens place is 9.",
+        "9 in the tens place is worth 90."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 77 896 សូមមើលខ្ទង់ដប់។",
+        "លេខនៅខ្ទង់ដប់គឺ 9។",
+        "លេខ 9 នៅខ្ទង់ដប់មានតម្លៃ 90។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place_value",
+          "en": "90 000 is what the digit 9 is worth in the ten-thousands place, but the question asks about the tens place.",
+          "km": "90 000 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "9 000 is what the digit 9 is worth in the thousands place, but the question asks about the tens place.",
+          "km": "9 000 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        },
+        "3": {
+          "code": "wrong_place_value",
+          "en": "900 is what the digit 9 is worth in the hundreds place, but the question asks about the tens place.",
+          "km": "900 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        }
+      }
+    },
+    {
+      "id": "1-10",
+      "answer": 1,
+      "answer_text": "90 000",
+      "explanation_en": "The digit 9 in the ten-thousands place is worth 90 000.",
+      "explanation_km": "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ម៉ឺន។ លេខនៅខ្ទង់ម៉ឺនគឺ 9។ លេខ 9 នៅខ្ទង់ម៉ឺនមានតម្លៃ 90 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 90 569, look at the ten-thousands place.",
+        "The digit in the ten-thousands place is 9.",
+        "9 in the ten-thousands place is worth 90 000."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ម៉ឺន។",
+        "លេខនៅខ្ទង់ម៉ឺនគឺ 9។",
+        "លេខ 9 នៅខ្ទង់ម៉ឺនមានតម្លៃ 90 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place_value",
+          "en": "90 is what the digit 9 is worth in the tens place, but the question asks about the ten-thousands place.",
+          "km": "90 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ដប់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "9 000 is what the digit 9 is worth in the thousands place, but the question asks about the ten-thousands place.",
+          "km": "9 000 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place_value",
+          "en": "900 is what the digit 9 is worth in the hundreds place, but the question asks about the ten-thousands place.",
+          "km": "900 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-11",
+      "answer": 2,
+      "answer_text": "0",
+      "explanation_en": "The digit 0 in the thousands place is worth 0.",
+      "explanation_km": "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ពាន់។ លេខនៅខ្ទង់ពាន់គឺ 0។ លេខ 0 នៅខ្ទង់ពាន់មានតម្លៃ 0។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 90 569, look at the thousands place.",
+        "The digit in the thousands place is 0.",
+        "0 in the thousands place is worth 0."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ពាន់។",
+        "លេខនៅខ្ទង់ពាន់គឺ 0។",
+        "លេខ 0 នៅខ្ទង់ពាន់មានតម្លៃ 0។"
+      ]
+    },
+    {
+      "id": "1-12",
+      "answer": 3,
+      "answer_text": "9",
+      "explanation_en": "The digit 9 in the ones place is worth 9.",
+      "explanation_km": "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ឯកតា។ លេខនៅខ្ទង់ឯកតាគឺ 9។ លេខ 9 នៅខ្ទង់ឯកតាមានតម្លៃ 9។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 90 569, look at the ones place.",
+        "The digit in the ones place is 9.",
+        "9 in the ones place is worth 9."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ឯកតា។",
+        "លេខនៅខ្ទង់ឯកតាគឺ 9។",
+        "លេខ 9 នៅខ្ទង់ឯកតាមានតម្លៃ 9។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place_value",
+          "en": "90 000 is what the digit 9 is worth in the ten-thousands place, but the question asks about the ones place.",
+          "km": "90 000 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ឯកតា។"
+        },
+        "1": {
+          "code": "wrong_place_value",
+          "en": "9 000 is what the digit 9 is worth in the thousands place, but the question asks about the ones place.",
+          "km": "9 000 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ឯកតា។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "900 is what the digit 9 is worth in the hundreds place, but the question asks about the ones place.",
+          "km": "900 ជាតម្លៃនៃលេខ 9 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ឯកតា។"
+        }
+      }
+    },
+    {
+      "id": "1-13",
+      "answer": 0,
+      "answer_text": "60",
+      "explanation_en": "The digit 6 in the tens place is worth 60.",
+      "explanation_km": "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ដប់។ លេខនៅខ្ទង់ដប់គឺ 6។ លេខ 6 នៅខ្ទង់ដប់មានតម្លៃ 60។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "In 90 569, look at the tens place.",
+        "The digit in the tens place is 6.",
+        "6 in the tens place is worth 60."
+      ],
+      "steps_km": [
+        "ក្នុងចំនួន 90 569 សូមមើលខ្ទង់ដប់។",
+        "លេខនៅខ្ទង់ដប់គឺ 6។",
+        "លេខ 6 នៅខ្ទង់ដប់មានតម្លៃ 60។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place_value",
+          "en": "60 000 is what the digit 6 is worth in the ten-thousands place, but the question asks about the tens place.",
+          "km": "60 000 ជាតម្លៃនៃលេខ 6 នៅខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        },
+        "2": {
+          "code": "wrong_place_value",
+          "en": "6 000 is what the digit 6 is worth in the thousands place, but the question asks about the tens place.",
+          "km": "6 000 ជាតម្លៃនៃលេខ 6 នៅខ្ទង់ពាន់ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        },
+        "3": {
+          "code": "wrong_place_value",
+          "en": "600 is what the digit 6 is worth in the hundreds place, but the question asks about the tens place.",
+          "km": "600 ជាតម្លៃនៃលេខ 6 នៅខ្ទង់រយ ប៉ុន្តែសំណួរសួរអំពីខ្ទង់ដប់។"
+        }
+      }
+    },
+    {
+      "id": "1-14",
+      "answer": 1,
+      "answer_text": "62 055",
+      "explanation_en": "Split the words into parts: 60 000 + 2 000 + 55. Add them: 62 055.",
+      "legacy_explanation_en": "6 ten-thousands, 2 thousands, 0 hundreds, 55.",
+      "explanation_km": "បំបែកជាផ្នែក៖ 60 000 + 2 000 + 55។ បូកគ្នា ស្មើ 62 055។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Split the words into parts: 60 000 + 2 000 + 55.",
+        "Add them: 62 055."
+      ],
+      "steps_km": [
+        "បំបែកជាផ្នែក៖ 60 000 + 2 000 + 55។",
+        "បូកគ្នា ស្មើ 62 055។"
+      ],
+      "verify_against_book": true
+    },
+    {
+      "id": "1-15",
+      "answer": 2,
+      "answer_text": "39 879",
+      "explanation_en": "Split the words into parts: 30 000 + 9 000 + 800 + 79. Add them: 39 879.",
+      "legacy_explanation_en": "3 ten-thousands, 9 thousands, 8 hundreds, 79.",
+      "explanation_km": "បំបែកជាផ្នែក៖ 30 000 + 9 000 + 800 + 79។ បូកគ្នា ស្មើ 39 879។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Split the words into parts: 30 000 + 9 000 + 800 + 79.",
+        "Add them: 39 879."
+      ],
+      "steps_km": [
+        "បំបែកជាផ្នែក៖ 30 000 + 9 000 + 800 + 79។",
+        "បូកគ្នា ស្មើ 39 879។"
+      ],
+      "verify_against_book": true
+    },
+    {
+      "id": "1-16",
+      "answer": 3,
+      "answer_text": "99 999",
+      "explanation_en": "The biggest 5-digit number has the digit 9 in every place. It is 99 999.",
+      "legacy_explanation_en": "Nine in every place.",
+      "explanation_km": "ចំនួនប្រាំខ្ទង់ដែលធំបំផុតមានលេខ 9 គ្រប់ខ្ទង់។ ចំនួននោះគឺ 99 999។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The biggest 5-digit number has the digit 9 in every place.",
+        "It is 99 999."
+      ],
+      "steps_km": [
+        "ចំនួនប្រាំខ្ទង់ដែលធំបំផុតមានលេខ 9 គ្រប់ខ្ទង់។",
+        "ចំនួននោះគឺ 99 999។"
+      ]
+    },
+    {
+      "id": "1-17",
+      "answer": 0,
+      "answer_text": "100 000",
+      "explanation_en": "Ten times 10 000 is 100 000. Ten ten-thousands make one hundred thousand.",
+      "legacy_explanation_en": "Ten ten-thousands make one hundred thousand (មួយសែន).",
+      "explanation_km": "ដប់ដងនៃ 10 000 គឺ 100 000 ដប់ម៉ឺនស្មើមួយសែន។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Ten times 10 000 is 100 000. Ten ten-thousands make one hundred thousand."
+      ],
+      "steps_km": [
+        "ដប់ដងនៃ 10 000 គឺ 100 000 ដប់ម៉ឺនស្មើមួយសែន។"
+      ]
+    },
+    {
+      "id": "1-18",
+      "answer": 1,
+      "answer_text": "30 000",
+      "explanation_en": "The pattern goes up by 10 000 each time, so the missing number is 30 000.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។ 20 000 + 10 000 = 30 000។ ចំនួនដែលបាត់គឺ 30 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 10 000 each time.",
+        "20 000 + 10 000 = 30 000.",
+        "The missing number is 30 000."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។",
+        "20 000 + 10 000 = 30 000។",
+        "ចំនួនដែលបាត់គឺ 30 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "2": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "3": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        }
+      }
+    },
+    {
+      "id": "1-19",
+      "answer": 2,
+      "answer_text": "40 000",
+      "explanation_en": "The pattern goes up by 10 000 each time, so the missing number is 40 000.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។ 30 000 + 10 000 = 40 000។ ចំនួនដែលបាត់គឺ 40 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 10 000 each time.",
+        "30 000 + 10 000 = 40 000.",
+        "The missing number is 40 000."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។",
+        "30 000 + 10 000 = 40 000។",
+        "ចំនួនដែលបាត់គឺ 40 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "1": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "3": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        }
+      }
+    },
+    {
+      "id": "1-20",
+      "answer": 3,
+      "answer_text": "60 000",
+      "explanation_en": "The pattern goes up by 10 000 each time, so the missing number is 60 000.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។ 50 000 + 10 000 = 60 000។ ចំនួនដែលបាត់គឺ 60 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 10 000 each time.",
+        "50 000 + 10 000 = 60 000.",
+        "The missing number is 60 000."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 10 000។",
+        "50 000 + 10 000 = 60 000។",
+        "ចំនួនដែលបាត់គឺ 60 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "1": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        },
+        "2": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 10 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 10 000។"
+        }
+      }
+    },
+    {
+      "id": "1-21",
+      "answer": 0,
+      "answer_text": "60 000",
+      "explanation_en": "The pattern goes up by 20 000 each time, so the missing number is 60 000.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 20 000។ 40 000 + 20 000 = 60 000។ ចំនួនដែលបាត់គឺ 60 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 20 000 each time.",
+        "40 000 + 20 000 = 60 000.",
+        "The missing number is 60 000."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 20 000។",
+        "40 000 + 20 000 = 60 000។",
+        "ចំនួនដែលបាត់គឺ 60 000។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        },
+        "2": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        },
+        "3": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        }
+      }
+    },
+    {
+      "id": "1-22",
+      "answer": 1,
+      "answer_text": "50 000",
+      "explanation_en": "The pattern goes up by 20 000 each time, so the missing number is 50 000.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 20 000។ 30 000 + 20 000 = 50 000។ ចំនួនដែលបាត់គឺ 50 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 20 000 each time.",
+        "30 000 + 20 000 = 50 000.",
+        "The missing number is 50 000."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 20 000។",
+        "30 000 + 20 000 = 50 000។",
+        "ចំនួនដែលបាត់គឺ 50 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        },
+        "2": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        },
+        "3": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 20 000 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 20 000។"
+        }
+      }
+    },
+    {
+      "id": "1-23",
+      "answer": 2,
+      "answer_text": "10 005",
+      "explanation_en": "The pattern goes up by 2 each time, so the missing number is 10 005.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 2។ 10 003 + 2 = 10 005។ ចំនួនដែលបាត់គឺ 10 005។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 2 each time.",
+        "10 003 + 2 = 10 005.",
+        "The missing number is 10 005."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 2។",
+        "10 003 + 2 = 10 005។",
+        "ចំនួនដែលបាត់គឺ 10 005។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        },
+        "1": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        },
+        "3": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        }
+      }
+    },
+    {
+      "id": "1-24",
+      "answer": 3,
+      "answer_text": "10 007",
+      "explanation_en": "The pattern goes up by 2 each time, so the missing number is 10 007.",
+      "explanation_km": "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 2។ 10 005 + 2 = 10 007។ ចំនួនដែលបាត់គឺ 10 007។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Find the jump between neighbouring numbers: the pattern goes up by 2 each time.",
+        "10 005 + 2 = 10 007.",
+        "The missing number is 10 007."
+      ],
+      "steps_km": [
+        "រកចម្ងាយរវាងចំនួនជិតគ្នា៖ លំនាំនេះកើនឡើងម្តងៗ 2។",
+        "10 005 + 2 = 10 007។",
+        "ចំនួនដែលបាត់គឺ 10 007។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        },
+        "1": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        },
+        "2": {
+          "code": "sequence_wrong_step",
+          "en": "Check the jump between neighbouring numbers: it is 2 each time.",
+          "km": "សូមពិនិត្យចម្ងាយរវាងចំនួនជិតគ្នា៖ ម្តងៗ 2។"
+        }
+      }
+    },
+    {
+      "id": "1-25",
+      "answer": 0,
+      "answer_text": ">",
+      "explanation_en": "68 842 > 68 799.",
+      "explanation_km": "ចំនួនទាំងពីរមាន 5 ខ្ទង់ ដូច្នេះប្រៀបធៀបពីខាងឆ្វេង។ ខ្ទង់រយជាខ្ទង់ដំបូងដែលខុសគ្នា៖ 8 និង 7។ 8 ធំជាង 7 ដូច្នេះ 68 842 > 68 799។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both numbers have 5 digits, so compare from the left.",
+        "The first place that is different is the hundreds place: 8 and 7.",
+        "8 is bigger than 7, so 68 842 > 68 799."
+      ],
+      "steps_km": [
+        "ចំនួនទាំងពីរមាន 5 ខ្ទង់ ដូច្នេះប្រៀបធៀបពីខាងឆ្វេង។",
+        "ខ្ទង់រយជាខ្ទង់ដំបូងដែលខុសគ្នា៖ 8 និង 7។",
+        "8 ធំជាង 7 ដូច្នេះ 68 842 > 68 799។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        },
+        "2": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        }
+      }
+    },
+    {
+      "id": "1-26",
+      "answer": 1,
+      "answer_text": "<",
+      "explanation_en": "98 745 < 99 443.",
+      "explanation_km": "ចំនួនទាំងពីរមាន 5 ខ្ទង់ ដូច្នេះប្រៀបធៀបពីខាងឆ្វេង។ ខ្ទង់ពាន់ជាខ្ទង់ដំបូងដែលខុសគ្នា៖ 8 និង 9។ 8 តូចជាង 9 ដូច្នេះ 98 745 < 99 443។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both numbers have 5 digits, so compare from the left.",
+        "The first place that is different is the thousands place: 8 and 9.",
+        "8 is smaller than 9, so 98 745 < 99 443."
+      ],
+      "steps_km": [
+        "ចំនួនទាំងពីរមាន 5 ខ្ទង់ ដូច្នេះប្រៀបធៀបពីខាងឆ្វេង។",
+        "ខ្ទង់ពាន់ជាខ្ទង់ដំបូងដែលខុសគ្នា៖ 8 និង 9។",
+        "8 តូចជាង 9 ដូច្នេះ 98 745 < 99 443។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        },
+        "2": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        }
+      }
+    },
+    {
+      "id": "1-27",
+      "answer": 2,
+      "answer_text": ">",
+      "explanation_en": "98 745 > 7 865.",
+      "explanation_km": "98 745 មាន 5 ខ្ទង់ ហើយ 7 865 មាន 4 ខ្ទង់។ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង ដូច្នេះ 98 745 ធំជាង។ 98 745 > 7 865។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "98 745 has 5 digits and 7 865 has 4 digits.",
+        "The number with more digits is bigger, so 98 745 is bigger.",
+        "98 745 > 7 865."
+      ],
+      "steps_km": [
+        "98 745 មាន 5 ខ្ទង់ ហើយ 7 865 មាន 4 ខ្ទង់។",
+        "ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង ដូច្នេះ 98 745 ធំជាង។",
+        "98 745 > 7 865។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        },
+        "1": {
+          "code": "compare_wrong_symbol",
+          "en": "Compare the number of digits first, then the digits from the left.",
+          "km": "ប្រៀបធៀបចំនួនខ្ទង់ជាមុន រួចប្រៀបធៀបលេខពីខាងឆ្វេង។"
+        }
+      }
+    },
+    {
+      "id": "1-28",
+      "answer": 3,
+      "answer_text": "7 865 ; 98 745 ; 99 443",
+      "explanation_en": "Compare two numbers at a time: more digits means bigger; with the same digits, compare from the left. From smallest to biggest: 7 865 ; 98 745 ; 99 443.",
+      "legacy_explanation_en": "Compare two at a time.",
+      "explanation_km": "ប្រៀបធៀបចំនួនម្តងពីរ៖ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង បើខ្ទង់ស្មើគ្នា ប្រៀបធៀបពីខាងឆ្វេង។ តាមលំដាប់ពីតូចទៅធំ៖ 7 865 ; 98 745 ; 99 443។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Compare two numbers at a time: more digits means bigger; with the same digits, compare from the left.",
+        "From smallest to biggest: 7 865 ; 98 745 ; 99 443."
+      ],
+      "steps_km": [
+        "ប្រៀបធៀបចំនួនម្តងពីរ៖ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង បើខ្ទង់ស្មើគ្នា ប្រៀបធៀបពីខាងឆ្វេង។",
+        "តាមលំដាប់ពីតូចទៅធំ៖ 7 865 ; 98 745 ; 99 443។"
+      ]
+    },
+    {
+      "id": "1-29",
+      "answer": 0,
+      "answer_text": "99 443 ; 98 745 ; 7 865",
+      "explanation_en": "Compare two numbers at a time: more digits means bigger; with the same digits, compare from the left. From biggest to smallest: 99 443 ; 98 745 ; 7 865.",
+      "legacy_explanation_en": "Biggest first.",
+      "explanation_km": "ប្រៀបធៀបចំនួនម្តងពីរ៖ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង បើខ្ទង់ស្មើគ្នា ប្រៀបធៀបពីខាងឆ្វេង។ តាមលំដាប់ពីធំទៅតូច៖ 99 443 ; 98 745 ; 7 865។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Compare two numbers at a time: more digits means bigger; with the same digits, compare from the left.",
+        "From biggest to smallest: 99 443 ; 98 745 ; 7 865."
+      ],
+      "steps_km": [
+        "ប្រៀបធៀបចំនួនម្តងពីរ៖ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង បើខ្ទង់ស្មើគ្នា ប្រៀបធៀបពីខាងឆ្វេង។",
+        "តាមលំដាប់ពីធំទៅតូច៖ 99 443 ; 98 745 ; 7 865។"
+      ]
+    },
+    {
+      "id": "1-30",
+      "answer": 1,
+      "answer_text": "38 000",
+      "explanation_en": "Check the digit 9 (next place to the right): 0–4 round down, 5–9 round up → round up → 38 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 37 920 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 9។ 9 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 38 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 37 920 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 9.",
+        "9 is 5 or more, so we round up.",
+        "The answer is 38 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 37 920 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 9។",
+        "9 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 38 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 9, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 9 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "2": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 37 920 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        }
+      }
+    },
+    {
+      "id": "1-31",
+      "answer": 2,
+      "answer_text": "90 000",
+      "explanation_en": "Check the digit 5 (next place to the right): 0–4 round down, 5–9 round up → round up → 90 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 85 630 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 5។ 5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 90 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 85 630 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 5.",
+        "5 is 5 or more, so we round up.",
+        "The answer is 90 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 85 630 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 5។",
+        "5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 90 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 85 630 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 85 630 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-32",
+      "answer": 3,
+      "answer_text": "3 460",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 3 460.",
+      "explanation_km": "យើងត្រូវបង្គត់ 3 456 ត្រឹមខ្ទង់ដប់។ មើលលេខនៅខ្ទង់ឯកតា (ខាងស្តាំខ្ទង់ដប់) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 3 460។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 3 456 to the nearest ten.",
+        "Look at the digit one place to the right, in the ones place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The answer is 3 460."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 3 456 ត្រឹមខ្ទង់ដប់។",
+        "មើលលេខនៅខ្ទង់ឯកតា (ខាងស្តាំខ្ទង់ដប់) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 3 460។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 6, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 6 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 3 456 rounded to the nearest hundred, but the question asks for the nearest ten.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ដប់។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 3 456 rounded to the nearest thousand, but the question asks for the nearest ten.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ដប់។"
+        }
+      }
+    },
+    {
+      "id": "1-33",
+      "answer": 0,
+      "answer_text": "43 100",
+      "explanation_en": "Check the digit 5 (next place to the right): 0–4 round down, 5–9 round up → round up → 43 100.",
+      "explanation_km": "យើងត្រូវបង្គត់ 43 052 ត្រឹមខ្ទង់រយ។ មើលលេខនៅខ្ទង់ដប់ (ខាងស្តាំខ្ទង់រយ) គឺលេខ 5។ 5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 43 100។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 43 052 to the nearest hundred.",
+        "Look at the digit one place to the right, in the tens place: it is 5.",
+        "5 is 5 or more, so we round up.",
+        "The answer is 43 100."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 43 052 ត្រឹមខ្ទង់រយ។",
+        "មើលលេខនៅខ្ទង់ដប់ (ខាងស្តាំខ្ទង់រយ) គឺលេខ 5។",
+        "5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 43 100។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 43 052 rounded to the nearest ten, but the question asks for the nearest hundred.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់រយ។"
+        },
+        "2": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 5, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 5 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 43 052 rounded to the nearest ten-thousand, but the question asks for the nearest hundred.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់រយ។"
+        }
+      }
+    },
+    {
+      "id": "1-34",
+      "answer": 1,
+      "answer_text": "65 000",
+      "explanation_en": "Check the digit 3 (next place to the right): 0–4 round down, 5–9 round up → round down → 65 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 65 370 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 3។ 3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។ ចម្លើយគឺ 65 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 65 370 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 3.",
+        "3 is less than 5, so we round down (the thousand digit stays the same).",
+        "The answer is 65 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 65 370 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 3។",
+        "3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។",
+        "ចម្លើយគឺ 65 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "rounded_up_instead_of_down",
+          "en": "The digit to the right is 3, which is less than 5, so we round down, not up.",
+          "km": "លេខខាងស្តាំគឺ 3 តូចជាង 5 ដូច្នេះត្រូវបង្គត់ចុះ មិនមែនឡើងទេ។"
+        },
+        "2": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 65 370 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        }
+      }
+    },
+    {
+      "id": "1-35",
+      "answer": 2,
+      "answer_text": "100 000",
+      "explanation_en": "Check the digit 7 (next place to the right): 0–4 round down, 5–9 round up → round up → 100 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 99 756 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 7។ 7 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ លេខនៅខ្ទង់ពាន់ជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។ ចម្លើយគឺ 100 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 99 756 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 7.",
+        "7 is 5 or more, so we round up.",
+        "The thousand digit is 9, so adding one carries over to the next place.",
+        "The answer is 100 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 99 756 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 7។",
+        "7 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "លេខនៅខ្ទង់ពាន់ជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។",
+        "ចម្លើយគឺ 100 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 99 756 rounded to the nearest ten, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "1": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 7, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 7 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 99 756 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        }
+      }
+    },
+    {
+      "id": "1-36",
+      "answer": 3,
+      "answer_text": "82 000",
+      "explanation_en": "Check the digit 3 (next place to the right): 0–4 round down, 5–9 round up → round down → 82 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 82 354 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 3។ 3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។ ចម្លើយគឺ 82 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 82 354 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 3.",
+        "3 is less than 5, so we round down (the thousand digit stays the same).",
+        "The answer is 82 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 82 354 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 3។",
+        "3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។",
+        "ចម្លើយគឺ 82 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 82 354 rounded to the nearest ten, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 82 354 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "2": {
+          "code": "rounded_up_instead_of_down",
+          "en": "The digit to the right is 3, which is less than 5, so we round down, not up.",
+          "km": "លេខខាងស្តាំគឺ 3 តូចជាង 5 ដូច្នេះត្រូវបង្គត់ចុះ មិនមែនឡើងទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-37",
+      "answer": 0,
+      "answer_text": "20 000",
+      "explanation_en": "Check the digit 2 (next place to the right): 0–4 round down, 5–9 round up → round down → 20 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 22 674 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 2។ 2 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។ ចម្លើយគឺ 20 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 22 674 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 2.",
+        "2 is less than 5, so we round down (the ten-thousand digit stays the same).",
+        "The answer is 20 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 22 674 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 2។",
+        "2 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។",
+        "ចម្លើយគឺ 20 000។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 22 674 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 22 674 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 22 674 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-38",
+      "answer": 1,
+      "answer_text": "50 000",
+      "explanation_en": "Check the digit 3 (next place to the right): 0–4 round down, 5–9 round up → round down → 50 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 53 490 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 3។ 3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។ ចម្លើយគឺ 50 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 53 490 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 3.",
+        "3 is less than 5, so we round down (the ten-thousand digit stays the same).",
+        "The answer is 50 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 53 490 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 3។",
+        "3 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។",
+        "ចម្លើយគឺ 50 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 53 490 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 53 490 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-39",
+      "answer": 2,
+      "answer_text": "90 000",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 90 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 86 213 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 90 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 86 213 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The answer is 90 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 86 213 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 90 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 86 213 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 86 213 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 86 213 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-40",
+      "answer": 3,
+      "answer_text": "5 000",
+      "explanation_en": "Check the digit 5 (next place to the right): 0–4 round down, 5–9 round up → round up → 5 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 4 567 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 5។ 5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 5 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 4 567 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 5.",
+        "5 is 5 or more, so we round up.",
+        "The answer is 5 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 4 567 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 5។",
+        "5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 5 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 4 567 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 4 567 rounded to the nearest ten, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "2": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 5, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 5 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-41",
+      "answer": 0,
+      "answer_text": "69 000",
+      "explanation_en": "Check the digit 9 (next place to the right): 0–4 round down, 5–9 round up → round up → 69 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 68 970 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 9។ 9 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 69 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 68 970 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 9.",
+        "9 is 5 or more, so we round up.",
+        "The answer is 69 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 68 970 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 9។",
+        "9 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 69 000។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 68 970 rounded to the nearest ten-thousand, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "3": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 9, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 9 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-42",
+      "answer": 1,
+      "answer_text": "65 000",
+      "explanation_en": "Check the digit 4 (next place to the right): 0–4 round down, 5–9 round up → round down → 65 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 65 436 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 4។ 4 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។ ចម្លើយគឺ 65 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 65 436 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 4.",
+        "4 is less than 5, so we round down (the thousand digit stays the same).",
+        "The answer is 65 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 65 436 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 4។",
+        "4 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ពាន់នៅដដែល)។",
+        "ចម្លើយគឺ 65 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "rounded_up_instead_of_down",
+          "en": "The digit to the right is 4, which is less than 5, so we round down, not up.",
+          "km": "លេខខាងស្តាំគឺ 4 តូចជាង 5 ដូច្នេះត្រូវបង្គត់ចុះ មិនមែនឡើងទេ។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 65 436 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 65 436 rounded to the nearest ten, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        }
+      }
+    },
+    {
+      "id": "1-43",
+      "answer": 2,
+      "answer_text": "60 000",
+      "explanation_en": "Check the digit 2 (next place to the right): 0–4 round down, 5–9 round up → round down → 60 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 62 693 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 2។ 2 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។ ចម្លើយគឺ 60 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 62 693 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 2.",
+        "2 is less than 5, so we round down (the ten-thousand digit stays the same).",
+        "The answer is 60 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 62 693 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 2។",
+        "2 តូចជាង 5 ដូច្នេះយើងបង្គត់ចុះ (លេខនៅខ្ទង់ម៉ឺននៅដដែល)។",
+        "ចម្លើយគឺ 60 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 62 693 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 62 693 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 62 693 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-44",
+      "answer": 3,
+      "answer_text": "80 000",
+      "explanation_en": "Check the digit 5 (next place to the right): 0–4 round down, 5–9 round up → round up → 80 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 75 934 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 5។ 5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 80 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 75 934 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 5.",
+        "5 is 5 or more, so we round up.",
+        "The answer is 80 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 75 934 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 5។",
+        "5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 80 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 75 934 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 75 934 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 75 934 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-45",
+      "answer": 0,
+      "answer_text": "60 000",
+      "explanation_en": "Check the digit 8 (next place to the right): 0–4 round down, 5–9 round up → round up → 60 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 58 749 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 8។ 8 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 60 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 58 749 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 8.",
+        "8 is 5 or more, so we round up.",
+        "The answer is 60 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 58 749 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 8។",
+        "8 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 60 000។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 58 749 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 58 749 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 58 749 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-46",
+      "answer": 1,
+      "answer_text": "34 600",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 34 600.",
+      "explanation_km": "យើងត្រូវបង្គត់ 34 564 ត្រឹមខ្ទង់រយ។ មើលលេខនៅខ្ទង់ដប់ (ខាងស្តាំខ្ទង់រយ) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 34 600។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 34 564 to the nearest hundred.",
+        "Look at the digit one place to the right, in the tens place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The answer is 34 600."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 34 564 ត្រឹមខ្ទង់រយ។",
+        "មើលលេខនៅខ្ទង់ដប់ (ខាងស្តាំខ្ទង់រយ) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 34 600។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 34 564 rounded to the nearest thousand, but the question asks for the nearest hundred.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់រយ។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 34 564 rounded to the nearest ten, but the question asks for the nearest hundred.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់រយ។"
+        },
+        "3": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 6, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 6 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-47",
+      "answer": 2,
+      "answer_text": "100 000",
+      "explanation_en": "Check the digit 8 (next place to the right): 0–4 round down, 5–9 round up → round up → 100 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 98 643 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 8។ 8 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ លេខនៅខ្ទង់ម៉ឺនជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។ ចម្លើយគឺ 100 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 98 643 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 8.",
+        "8 is 5 or more, so we round up.",
+        "The ten-thousand digit is 9, so adding one carries over to the next place.",
+        "The answer is 100 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 98 643 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 8។",
+        "8 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "លេខនៅខ្ទង់ម៉ឺនជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។",
+        "ចម្លើយគឺ 100 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 98 643 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 98 643 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 98 643 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-48",
+      "answer": 3,
+      "answer_text": "20 000",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 20 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 16 780 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 20 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 16 780 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The answer is 20 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 16 780 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 20 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 16 780 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 16 780 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "not_rounded",
+          "en": "The number was not rounded at all.",
+          "km": "ចំនួននេះមិនទាន់បានបង្គត់ទេ។"
+        }
+      }
+    },
+    {
+      "id": "1-49",
+      "answer": 0,
+      "answer_text": "100 000",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 100 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 96 678 ត្រឹមខ្ទង់ម៉ឺន។ មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ លេខនៅខ្ទង់ម៉ឺនជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។ ចម្លើយគឺ 100 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 96 678 to the nearest ten-thousand.",
+        "Look at the digit one place to the right, in the thousands place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The ten-thousand digit is 9, so adding one carries over to the next place.",
+        "The answer is 100 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 96 678 ត្រឹមខ្ទង់ម៉ឺន។",
+        "មើលលេខនៅខ្ទង់ពាន់ (ខាងស្តាំខ្ទង់ម៉ឺន) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "លេខនៅខ្ទង់ម៉ឺនជា 9 ដូច្នេះពេលបូកមួយ វាបន្តទៅខ្ទង់ខាងឆ្វេង។",
+        "ចម្លើយគឺ 100 000។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "wrong_place",
+          "en": "That is 96 678 rounded to the nearest thousand, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ពាន់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "2": {
+          "code": "wrong_place",
+          "en": "That is 96 678 rounded to the nearest hundred, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 96 678 rounded to the nearest ten, but the question asks for the nearest ten-thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ម៉ឺន។"
+        }
+      }
+    },
+    {
+      "id": "1-50",
+      "answer": 1,
+      "answer_text": "78 050",
+      "explanation_en": "Check the digit 5 (next place to the right): 0–4 round down, 5–9 round up → round up → 78 050.",
+      "explanation_km": "យើងត្រូវបង្គត់ 78 045 ត្រឹមខ្ទង់ដប់។ មើលលេខនៅខ្ទង់ឯកតា (ខាងស្តាំខ្ទង់ដប់) គឺលេខ 5។ 5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 78 050។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 78 045 to the nearest ten.",
+        "Look at the digit one place to the right, in the ones place: it is 5.",
+        "5 is 5 or more, so we round up.",
+        "The answer is 78 050."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 78 045 ត្រឹមខ្ទង់ដប់។",
+        "មើលលេខនៅខ្ទង់ឯកតា (ខាងស្តាំខ្ទង់ដប់) គឺលេខ 5។",
+        "5 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 78 050។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 78 045 rounded to the nearest ten-thousand, but the question asks for the nearest ten.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ម៉ឺន ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ដប់។"
+        },
+        "2": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 5, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 5 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 78 045 rounded to the nearest hundred, but the question asks for the nearest ten.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ដប់។"
+        }
+      }
+    },
+    {
+      "id": "1-51",
+      "answer": 2,
+      "answer_text": "82 000",
+      "explanation_en": "Check the digit 6 (next place to the right): 0–4 round down, 5–9 round up → round up → 82 000.",
+      "explanation_km": "យើងត្រូវបង្គត់ 81 606 ត្រឹមខ្ទង់ពាន់។ មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 6។ 6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។ ចម្លើយគឺ 82 000។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "We need to round 81 606 to the nearest thousand.",
+        "Look at the digit one place to the right, in the hundreds place: it is 6.",
+        "6 is 5 or more, so we round up.",
+        "The answer is 82 000."
+      ],
+      "steps_km": [
+        "យើងត្រូវបង្គត់ 81 606 ត្រឹមខ្ទង់ពាន់។",
+        "មើលលេខនៅខ្ទង់រយ (ខាងស្តាំខ្ទង់ពាន់) គឺលេខ 6។",
+        "6 ធំជាង ឬស្មើ 5 ដូច្នេះយើងបង្គត់ឡើង។",
+        "ចម្លើយគឺ 82 000។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "wrong_place",
+          "en": "That is 81 606 rounded to the nearest hundred, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់រយ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        },
+        "1": {
+          "code": "rounded_down_instead_of_up",
+          "en": "The digit to the right is 6, which is 5 or more, so we round up, not down.",
+          "km": "លេខខាងស្តាំគឺ 6 ធំជាង ឬស្មើ 5 ដូច្នេះត្រូវបង្គត់ឡើង មិនមែនចុះទេ។"
+        },
+        "3": {
+          "code": "wrong_place",
+          "en": "That is 81 606 rounded to the nearest ten, but the question asks for the nearest thousand.",
+          "km": "នោះជាការបង្គត់ត្រឹមខ្ទង់ដប់ ប៉ុន្តែសំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់ពាន់។"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": 3,
+  "owner": "Houykea",
+  "title_km": "វិធីបូក",
+  "title_en": "Addition",
+  "questions_per_session": 8,
+  "pass_percent": 60,
+  "source": "Lesson file supplied by the KELA team (មេរៀនទី ៣ ៖ វិធីបូក)",
+  "questions": [
+    {
+      "id": "3-01",
+      "source_id": "l3-q1",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 0 + 5 = ?",
+      "prompt_en": "0 + 5 = ?",
+      "visual": "0 + 5",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "tts_text": "សូន្យ បូក ប្រាំ ស្មើប៉ុន្មាន? ជ្រើសរើសចម្លើយ។"
+    },
+    {
+      "id": "3-02",
+      "source_id": "l3-q2",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 9 + 4 = ?",
+      "prompt_en": "9 + 4 = ?",
+      "visual": "9 + 4",
+      "options": [
+        "12",
+        "13",
+        "14"
+      ],
+      "answer": 1,
+      "tts_text": "ប្រាំបួន បូក បួន ស្មើប៉ុន្មាន? ជ្រើសរើសចម្លើយ។"
+    },
+    {
+      "id": "3-03",
+      "source_id": "l3-q3",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 25 150 + 50 = ?",
+      "prompt_en": "25 150 + 50 = ?",
+      "visual": "25 150 + 50",
+      "options": [
+        "25 200",
+        "25 100",
+        "30 150"
+      ],
+      "answer": 0,
+      "tts_text": "ម្ភៃប្រាំពាន់ មួយរយ ហាសិប បូក ហាសិប ស្មើប៉ុន្មាន?"
+    },
+    {
+      "id": "3-04",
+      "source_id": "l3-q4",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 54 210 + 3 058 = ?",
+      "prompt_en": "54 210 + 3 058 = ?",
+      "visual": "54 210 + 3 058",
+      "options": [
+        "57 268",
+        "57 168",
+        "84 790"
+      ],
+      "answer": 0,
+      "tts_text": "ហាសិបបួនពាន់ ពីររយ ដប់ បូក បីពាន់ ហាសិបប្រាំបី។ ជ្រើសរើសផលបូក។"
+    },
+    {
+      "id": "3-05",
+      "source_id": "l3-q5",
+      "type": "choice",
+      "prompt_km": "គ្រួសារកសិករប្រមូលផលដំឡូង ចម្ការទី១ បាន 25 335kg និងចម្ការទី២ បាន 9 560kg។ តើទាំងអស់បានប៉ុន្មានគីឡូក្រាម?",
+      "prompt_en": "A farming family harvests cassava: the first field gives 25 335 kg and the second field gives 9 560 kg. How many kilograms is that altogether?",
+      "visual": "25 335 kg + 9 560 kg",
+      "options": [
+        "34 895",
+        "34 795",
+        "35 895"
+      ],
+      "answer": 0,
+      "tts_text": "គ្រួសារកសិករប្រមូលផលដំឡូង ចម្ការទី១ បាន 25 335kg និងចម្ការទី២ បាន 9 560kg។ តើទាំងអស់បានប៉ុន្មានគីឡូក្រាម?"
+    },
+    {
+      "id": "3-06",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "គណនា ៖ 7 + 8 = ?",
+      "prompt_en": "7 + 8 = ?",
+      "visual": "7 + 8",
+      "options": [
+        "15",
+        "14",
+        "16"
+      ],
+      "answer": 0,
+      "tts_text": "ប្រាំពីរ បូក ប្រាំបី ស្មើប៉ុន្មាន? ជ្រើសរើសចម្លើយ។"
+    },
+    {
+      "id": "3-07",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "គណនា ៖ 46 + 37 = ?",
+      "prompt_en": "46 + 37 = ?",
+      "visual": "46 + 37",
+      "options": [
+        "83",
+        "73",
+        "93"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 46 + 37 = ?"
+    },
+    {
+      "id": "3-08",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "គណនា ៖ 3 456 + 2 321 = ?",
+      "prompt_en": "3 456 + 2 321 = ?",
+      "visual": "3 456 + 2 321",
+      "options": [
+        "5 777",
+        "5 677",
+        "1 135"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 3 456 + 2 321 = ?"
+    },
+    {
+      "id": "3-09",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "គណនា ៖ 23 465 + 41 287 = ?",
+      "prompt_en": "23 465 + 41 287 = ?",
+      "visual": "23 465 + 41 287",
+      "options": [
+        "64 752",
+        "64 642",
+        "65 752"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 23 465 + 41 287 = ?"
+    },
+    {
+      "id": "3-10",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "សាលារៀនមួយមានសិស្សប្រុស 1 245 នាក់ និងសិស្សស្រី 1 378 នាក់។ តើសាលានោះមានសិស្សទាំងអស់ប៉ុន្មាននាក់?",
+      "prompt_en": "A school has 1 245 boys and 1 378 girls. How many pupils are there altogether?",
+      "visual": "1 245 + 1 378",
+      "options": [
+        "2 623",
+        "2 513",
+        "2 723"
+      ],
+      "answer": 0,
+      "tts_text": "សាលារៀនមួយមានសិស្សប្រុស 1 245 នាក់ និងសិស្សស្រី 1 378 នាក់។ តើសាលានោះមានសិស្សទាំងអស់ប៉ុន្មាននាក់?"
+    },
+    {
+      "id": "3-11",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "កសិករម្នាក់លក់ស្វាយ 3 450kg នៅខែមករា និង 2 875kg នៅខែកុម្ភៈ។ តើលក់បានទាំងអស់ប៉ុន្មានគីឡូក្រាម?",
+      "prompt_en": "A farmer sells 3 450 kg of mangoes in January and 2 875 kg in February. How many kilograms is that altogether?",
+      "visual": "3 450 kg + 2 875 kg",
+      "options": [
+        "6 325",
+        "5 225",
+        "575"
+      ],
+      "answer": 0,
+      "tts_text": "កសិករម្នាក់លក់ស្វាយ 3 450kg នៅខែមករា និង 2 875kg នៅខែកុម្ភៈ។ តើលក់បានទាំងអស់ប៉ុន្មានគីឡូក្រាម?"
+    },
+    {
+      "id": "3-12",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "ភូមិមួយមានដើមដូង 12 608 ដើម ហើយដាំថែម 4 395 ដើម។ តើមានដើមដូងទាំងអស់ប៉ុន្មានដើម?",
+      "prompt_en": "A village has 12 608 coconut trees and plants 4 395 more. How many coconut trees are there altogether?",
+      "visual": "12 608 + 4 395",
+      "options": [
+        "17 003",
+        "16 903",
+        "16 993"
+      ],
+      "answer": 0,
+      "tts_text": "ភូមិមួយមានដើមដូង 12 608 ដើម ហើយដាំថែម 4 395 ដើម។ តើមានដើមដូងទាំងអស់ប៉ុន្មានដើម?"
+    },
+    {
+      "id": "3-13",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "ហាងមួយលក់អង្ករ 25 750kg កាលពីឆ្នាំមុន និង 31 480kg នៅឆ្នាំនេះ។ តើលក់បានទាំងអស់ប៉ុន្មានគីឡូក្រាម?",
+      "prompt_en": "A shop sells 25 750 kg of rice last year and 31 480 kg this year. How many kilograms is that altogether?",
+      "visual": "25 750 kg + 31 480 kg",
+      "options": [
+        "57 230",
+        "56 130",
+        "58 230"
+      ],
+      "answer": 0,
+      "tts_text": "ហាងមួយលក់អង្ករ 25 750kg កាលពីឆ្នាំមុន និង 31 480kg នៅឆ្នាំនេះ។ តើលក់បានទាំងអស់ប៉ុន្មានគីឡូក្រាម?"
+    }
+  ],
+  "subject_en": "Khmer Mathematics",
+  "description_en": "Add numbers up to 100 000 in columns, carrying when a place makes 10 or more, and solve addition word problems.",
+  "notes": [
+    {
+      "page": 1,
+      "title_km": "ការបូកតាមជួរឈរ",
+      "text_en": "Line up the places, add from the ones, and carry 1 when a place makes 10 or more."
+    },
+    {
+      "page": 2,
+      "title_km": "ចំណោទបូក",
+      "text_en": "Words like altogether and in total mean we add the amounts."
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "title_km": "ការបូកតាមជួរឈរ",
+      "title_en": "Adding in Columns",
+      "topics": [
+        "addition"
+      ],
+      "note_page": 1
+    },
+    {
+      "id": "s2",
+      "title_km": "ចំណោទបូក",
+      "title_en": "Addition Word Problems",
+      "topics": [
+        "addition_word"
+      ],
+      "note_page": 2
+    }
+  ]
+}

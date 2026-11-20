@@ -1,0 +1,10 @@
+{
+  "Darayut/Omnilingual-ASR-Khm": {
+    "synth/ALL": 0.6074,
+    "synth/child": 0.5265,
+    "synth/general": 0.527,
+    "synth/lesson": 0.7,
+    "synth/options": 0.7253,
+    "synth/template": 0.5832
+  }
+}

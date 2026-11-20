@@ -1,0 +1,109 @@
+{
+  "n_rows": 23415,
+  "n_students": 600,
+  "n_test_students": 150,
+  "label_distribution": {
+    "needs_more_practice": 7087,
+    "progressing": 5061,
+    "ready_for_next_topic": 11267
+  },
+  "cv_macro_f1_by_student": {
+    "mean": 0.5429,
+    "std": 0.0093
+  },
+  "test": [
+    {
+      "model": "model",
+      "accuracy": 0.5833,
+      "macro_f1": 0.5374,
+      "per_class_f1": {
+        "needs_more_practice": 0.5976,
+        "progressing": 0.304,
+        "ready_for_next_topic": 0.7106
+      },
+      "confusion_matrix_rows_true": [
+        [
+          1035,
+          392,
+          181
+        ],
+        [
+          444,
+          415,
+          377
+        ],
+        [
+          377,
+          687,
+          1991
+        ]
+      ]
+    },
+    {
+      "model": "baseline_rule_last3",
+      "accuracy": 0.4911,
+      "macro_f1": 0.4682,
+      "per_class_f1": {
+        "needs_more_practice": 0.5157,
+        "progressing": 0.2863,
+        "ready_for_next_topic": 0.6027
+      },
+      "confusion_matrix_rows_true": [
+        [
+          921,
+          494,
+          193
+        ],
+        [
+          503,
+          455,
+          278
+        ],
+        [
+          540,
+          994,
+          1521
+        ]
+      ]
+    },
+    {
+      "model": "baseline_majority",
+      "accuracy": 0.5179,
+      "macro_f1": 0.2275,
+      "per_class_f1": {
+        "needs_more_practice": 0.0,
+        "progressing": 0.0,
+        "ready_for_next_topic": 0.6824
+      },
+      "confusion_matrix_rows_true": [
+        [
+          0,
+          0,
+          1608
+        ],
+        [
+          0,
+          0,
+          1236
+        ],
+        [
+          0,
+          0,
+          3055
+        ]
+      ]
+    }
+  ],
+  "feature_importance": {
+    "global_acc": 0.2334,
+    "acc_all": 0.1837,
+    "first_try_acc": 0.1588,
+    "correct_streak": 0.0729,
+    "hints_per_answer": 0.0624,
+    "mean_attempts": 0.0481,
+    "acc_last3": 0.0457,
+    "acc_last5": 0.0456,
+    "trend": 0.0293,
+    "n_questions": 0.0268
+  }
+}

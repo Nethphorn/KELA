@@ -1,0 +1,31 @@
+# Speech server + ASR fine-tuning environment (separate from .venv: fairseq2 needs Python 3.10-3.12
+# and an exact torch match). Versions follow speech/vendor/Omnilingual-ASR-Khm/requirements.txt,
+# minus the CUDA index URLs so the same pins resolve to macOS arm64 / CPU wheels.
+#
+#   uv venv --python 3.12 .venv-speech
+#   uv pip install --python .venv-speech -r speech/requirements.txt
+#   uv pip install --python .venv-speech --no-deps omnilingual-asr==0.1.0
+torch==2.9.1
+torchaudio==2.9.1
+fairseq2==0.8.1
+numba==0.66.0
+pandas==3.0.3
+polars==1.42.1
+soundfile==0.14.0
+librosa==0.11.0
+retrying==1.4.2
+fire==0.7.1
+Unidecode==1.4.0
+uroman==1.3.1.1
+xxhash==3.8.1
+pyarrow==25.0.0
+soxr==1.1.0
+huggingface_hub==0.36.0
+safetensors==0.6.2
+PyYAML==6.0.3
+tqdm==4.68.0
+jiwer==4.0.0
+khmercut==0.1.0
+# TTS (sengtha/khmer-tts-female-v2, ONNX)
+onnxruntime==1.23.2
+transformers==4.57.1

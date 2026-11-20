@@ -1,0 +1,29 @@
+{
+  "teacher": "gemma",
+  "model": "mlx-community/gemma-4-e2b-it-4bit",
+  "adapter": "../models/kela-gemma4-lora",
+  "samples": 2,
+  "train": {
+    "n": 1467,
+    "improved": 1318,
+    "reused": 0,
+    "by_task_improved": {
+      "ask_answer": "139/156",
+      "concept": "16/16",
+      "explain_wrong": "299/407",
+      "hint": "421/444",
+      "praise_correct": "443/444"
+    }
+  },
+  "val": {
+    "n": 193,
+    "improved": 168,
+    "reused": 0,
+    "by_task_improved": {
+      "ask_answer": "19/21",
+      "explain_wrong": "34/54",
+      "hint": "56/59",
+      "praise_correct": "59/59"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kela/concepts.schema.json",
+  "title": "KELA retrieval knowledge cards (RAG corpus)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cards"],
+  "properties": {
+    "_readme": { "type": "string" },
+    "cards": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "lesson_id", "topic", "objective_ids", "kind", "title_en", "title_km", "keywords_en", "keywords_km", "summary_en", "summary_km", "hints", "common_mistakes", "leaks_for"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$" },
+          "lesson_id": { "type": "integer", "minimum": 1 },
+          "topic": { "type": "string", "minLength": 1 },
+          "objective_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^LO\\d+\\.\\d+$" } },
+          "kind": { "enum": ["concept", "pitfall"] },
+          "title_en": { "type": "string", "minLength": 1 },
+          "title_km": { "type": "string", "minLength": 1 },
+          "keywords_en": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "keywords_km": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "summary_en": { "type": "string", "minLength": 1 },
+          "summary_km": { "type": "string", "minLength": 1 },
+          "signals": { "type": "array", "items": { "enum": ["carry", "zero_digit", "zero_in_expanded"] } },
+          "misconception_codes": { "type": "array", "items": { "type": "string" } },
+          "worked_example": {
+            "type": "object", "additionalProperties": false,
+            "required": ["prompt_en", "prompt_km", "visual", "answer", "steps_en", "steps_km"],
+            "properties": {
+              "prompt_en": { "type": "string", "minLength": 1 },
+              "prompt_km": { "type": "string", "minLength": 1 },
+              "visual": { "type": "string" },
+              "answer": { "type": "string", "minLength": 1 },
+              "steps_en": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "steps_km": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+            }
+          },
+          "hints": {
+            "type": "array", "minItems": 3, "maxItems": 3,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["level", "en", "km"],
+              "properties": { "level": { "type": "integer", "minimum": 1, "maximum": 3 }, "en": { "type": "string", "minLength": 1 }, "km": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "common_mistakes": {
+            "type": "array", "minItems": 1,
+            "items": { "type": "object", "additionalProperties": false, "required": ["en", "km"], "properties": { "en": { "type": "string" }, "km": { "type": "string" } } }
+          },
+          "leaks_for": { "type": "array", "items": { "type": "string", "pattern": "^\\d+-\\d{2}$" } }
+        }
+      }
+    }
+  }
+}

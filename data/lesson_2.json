@@ -1,0 +1,564 @@
+{
+  "id": 2,
+  "owner": "Prathna",
+  "title_km": "ប្រភាគ",
+  "title_en": "Fractions",
+  "questions_per_session": 8,
+  "pass_percent": 60,
+  "source": "Lesson file supplied by the KELA team (មេរៀនទី 2 ៖ ប្រភាគ)",
+  "questions": [
+    {
+      "id": "2-01",
+      "source_id": "l2-q1",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 4/7 ▢ 5/7 ?",
+      "prompt_en": "Compare 4/7 and 5/7.",
+      "visual": "4/7 ▢ 5/7",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 0,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 4/7 ▢ 5/7 ?"
+    },
+    {
+      "id": "2-02",
+      "source_id": "l2-q2",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 5/6 ▢ 4/6 ?",
+      "prompt_en": "Compare 5/6 and 4/6.",
+      "visual": "5/6 ▢ 4/6",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 1,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 5/6 ▢ 4/6 ?"
+    },
+    {
+      "id": "2-03",
+      "source_id": "l2-q3",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 4/9 ▢ 4/9 ?",
+      "prompt_en": "Compare 4/9 and 4/9.",
+      "visual": "4/9 ▢ 4/9",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 2,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 4/9 ▢ 4/9 ?"
+    },
+    {
+      "id": "2-04",
+      "source_id": "l2-q4",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 7/7 ▢ 6/7 ?",
+      "prompt_en": "Compare 7/7 and 6/7.",
+      "visual": "7/7 ▢ 6/7",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 1,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 7/7 ▢ 6/7 ?"
+    },
+    {
+      "id": "2-05",
+      "source_id": "l2-q5",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 9/12 ▢ 12/12 ?",
+      "prompt_en": "Compare 9/12 and 12/12.",
+      "visual": "9/12 ▢ 12/12",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 0,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 9/12 ▢ 12/12 ?"
+    },
+    {
+      "id": "2-06",
+      "source_id": "l2-q6",
+      "type": "choice",
+      "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 15/16 ▢ 13/16 ?",
+      "prompt_en": "Compare 15/16 and 13/16.",
+      "visual": "15/16 ▢ 13/16",
+      "options": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": 1,
+      "tts_text": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 15/16 ▢ 13/16 ?"
+    },
+    {
+      "id": "2-07",
+      "source_id": "l2-q7",
+      "type": "choice",
+      "prompt_km": "រៀបលំដាប់ប្រភាគពីតូចទៅធំ ៖ 5/8 ; 3/8 ; 4/8 ; 2/8",
+      "prompt_en": "Order 5/8 ; 3/8 ; 4/8 ; 2/8 from smallest to biggest.",
+      "visual": "5/8 ; 3/8 ; 4/8 ; 2/8",
+      "options": [
+        "2/8 ; 3/8 ; 4/8 ; 5/8",
+        "5/8 ; 4/8 ; 3/8 ; 2/8",
+        "2/8 ; 4/8 ; 3/8 ; 5/8",
+        "3/8 ; 2/8 ; 5/8 ; 4/8"
+      ],
+      "answer": 0,
+      "tts_text": "រៀបលំដាប់ប្រភាគពីតូចទៅធំ ៖ 5/8 ; 3/8 ; 4/8 ; 2/8"
+    },
+    {
+      "id": "2-08",
+      "source_id": "l2-q8",
+      "type": "choice",
+      "prompt_km": "រៀបលំដាប់ប្រភាគពីធំទៅតូច ៖ 3/4 ; 1/4 ; 2/4 ; 4/4",
+      "prompt_en": "Order 3/4 ; 1/4 ; 2/4 ; 4/4 from biggest to smallest.",
+      "visual": "3/4 ; 1/4 ; 2/4 ; 4/4",
+      "options": [
+        "4/4 ; 3/4 ; 2/4 ; 1/4",
+        "1/4 ; 2/4 ; 3/4 ; 4/4",
+        "4/4 ; 2/4 ; 3/4 ; 1/4",
+        "3/4 ; 4/4 ; 1/4 ; 2/4"
+      ],
+      "answer": 0,
+      "tts_text": "រៀបលំដាប់ប្រភាគពីធំទៅតូច ៖ 3/4 ; 1/4 ; 2/4 ; 4/4"
+    },
+    {
+      "id": "2-09",
+      "source_id": "l2-q9",
+      "type": "choice",
+      "prompt_km": "រៀបលំដាប់ប្រភាគពីតូចទៅធំ ៖ 3/7 ; 1/7 ; 5/7 ; 4/7",
+      "prompt_en": "Order 3/7 ; 1/7 ; 5/7 ; 4/7 from smallest to biggest.",
+      "visual": "3/7 ; 1/7 ; 5/7 ; 4/7",
+      "options": [
+        "1/7 ; 3/7 ; 4/7 ; 5/7",
+        "5/7 ; 4/7 ; 3/7 ; 1/7",
+        "1/7 ; 4/7 ; 3/7 ; 5/7",
+        "3/7 ; 1/7 ; 5/7 ; 4/7"
+      ],
+      "answer": 0,
+      "tts_text": "រៀបលំដាប់ប្រភាគពីតូចទៅធំ ៖ 3/7 ; 1/7 ; 5/7 ; 4/7"
+    },
+    {
+      "id": "2-10",
+      "source_id": "l2-q10",
+      "type": "choice",
+      "prompt_km": "រៀបលំដាប់ប្រភាគពីធំទៅតូច ៖ 5/10 ; 3/10 ; 7/10 ; 6/10",
+      "prompt_en": "Order 5/10 ; 3/10 ; 7/10 ; 6/10 from biggest to smallest.",
+      "visual": "5/10 ; 3/10 ; 7/10 ; 6/10",
+      "options": [
+        "7/10 ; 6/10 ; 5/10 ; 3/10",
+        "3/10 ; 5/10 ; 6/10 ; 7/10",
+        "7/10 ; 5/10 ; 6/10 ; 3/10",
+        "5/10 ; 3/10 ; 7/10 ; 6/10"
+      ],
+      "answer": 0,
+      "tts_text": "រៀបលំដាប់ប្រភាគពីធំទៅតូច ៖ 5/10 ; 3/10 ; 7/10 ; 6/10"
+    },
+    {
+      "id": "2-11",
+      "source_id": "l2-q11",
+      "type": "choice",
+      "prompt_km": "តើប្រភាគ 1/2 ស្មើនឹងប្រភាគខាងក្រោមណា ?",
+      "prompt_en": "Which fraction is equal to 1/2?",
+      "visual": "1/2",
+      "options": [
+        "2/4",
+        "2/8",
+        "1/4",
+        "1/8"
+      ],
+      "answer": 0,
+      "tts_text": "តើប្រភាគ 1/2 ស្មើនឹងប្រភាគខាងក្រោមណា ?"
+    },
+    {
+      "id": "2-12",
+      "source_id": "l2-q12",
+      "type": "choice",
+      "prompt_km": "បំពេញចន្លោះ ៖ 1/2 = ?/8",
+      "prompt_en": "Fill in the blank: 1/2 = ?/8.",
+      "visual": "1/2 = ?/8",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 1,
+      "tts_text": "បំពេញចន្លោះ ៖ 1/2 = ?/8"
+    },
+    {
+      "id": "2-13",
+      "source_id": "l2-q13",
+      "type": "choice",
+      "prompt_km": "បំពេញចន្លោះ ៖ 3/4 = ?/8",
+      "prompt_en": "Fill in the blank: 3/4 = ?/8.",
+      "visual": "3/4 = ?/8",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "tts_text": "បំពេញចន្លោះ ៖ 3/4 = ?/8"
+    },
+    {
+      "id": "2-14",
+      "source_id": "l2-q14",
+      "type": "choice",
+      "prompt_km": "បំពេញចន្លោះ ៖ 2/3 = ?/6",
+      "prompt_en": "Fill in the blank: 2/3 = ?/6.",
+      "visual": "2/3 = ?/6",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "tts_text": "បំពេញចន្លោះ ៖ 2/3 = ?/6"
+    },
+    {
+      "id": "2-15",
+      "source_id": "l2-q15",
+      "type": "choice",
+      "prompt_km": "បំពេញចន្លោះ ៖ 2/8 = ?/4",
+      "prompt_en": "Fill in the blank: 2/8 = ?/4.",
+      "visual": "2/8 = ?/4",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 0,
+      "tts_text": "បំពេញចន្លោះ ៖ 2/8 = ?/4"
+    },
+    {
+      "id": "2-16",
+      "source_id": "l2-q16",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 1/4 + 1/4 = ?",
+      "prompt_en": "1/4 + 1/4 = ?",
+      "visual": "1/4 + 1/4",
+      "options": [
+        "2/4",
+        "1/4",
+        "2/8",
+        "1/8"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 1/4 + 1/4 = ?"
+    },
+    {
+      "id": "2-17",
+      "source_id": "l2-q17",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 2/8 + 3/8 = ?",
+      "prompt_en": "2/8 + 3/8 = ?",
+      "visual": "2/8 + 3/8",
+      "options": [
+        "5/8",
+        "5/16",
+        "1/8",
+        "6/8"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 2/8 + 3/8 = ?"
+    },
+    {
+      "id": "2-18",
+      "source_id": "l2-q18",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 2/6 + 2/6 = ?",
+      "prompt_en": "2/6 + 2/6 = ?",
+      "visual": "2/6 + 2/6",
+      "options": [
+        "4/6",
+        "4/12",
+        "2/6",
+        "6/6"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 2/6 + 2/6 = ?"
+    },
+    {
+      "id": "2-19",
+      "source_id": "l2-q19",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 3/5 + 1/5 = ?",
+      "prompt_en": "3/5 + 1/5 = ?",
+      "visual": "3/5 + 1/5",
+      "options": [
+        "4/5",
+        "4/10",
+        "2/5",
+        "3/10"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 3/5 + 1/5 = ?"
+    },
+    {
+      "id": "2-20",
+      "source_id": "l2-q20",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 2/7 + 3/7 = ?",
+      "prompt_en": "2/7 + 3/7 = ?",
+      "visual": "2/7 + 3/7",
+      "options": [
+        "5/7",
+        "5/14",
+        "1/7",
+        "6/7"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 2/7 + 3/7 = ?"
+    },
+    {
+      "id": "2-21",
+      "source_id": "l2-q21",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 4/6 - 2/6 = ?",
+      "prompt_en": "4/6 - 2/6 = ?",
+      "visual": "4/6 - 2/6",
+      "options": [
+        "2/6",
+        "2/0",
+        "2/12",
+        "6/6"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 4/6 - 2/6 = ?"
+    },
+    {
+      "id": "2-22",
+      "source_id": "l2-q22",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 7/8 - 2/8 = ?",
+      "prompt_en": "7/8 - 2/8 = ?",
+      "visual": "7/8 - 2/8",
+      "options": [
+        "5/8",
+        "5/16",
+        "9/8",
+        "4/8"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 7/8 - 2/8 = ?"
+    },
+    {
+      "id": "2-23",
+      "source_id": "l2-q23",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 5/6 - 2/6 = ?",
+      "prompt_en": "5/6 - 2/6 = ?",
+      "visual": "5/6 - 2/6",
+      "options": [
+        "3/6",
+        "3/0",
+        "7/6",
+        "2/6"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 5/6 - 2/6 = ?"
+    },
+    {
+      "id": "2-24",
+      "source_id": "l2-q24",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 5/5 - 2/5 = ?",
+      "prompt_en": "5/5 - 2/5 = ?",
+      "visual": "5/5 - 2/5",
+      "options": [
+        "3/5",
+        "3/0",
+        "7/5",
+        "3/10"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 5/5 - 2/5 = ?"
+    },
+    {
+      "id": "2-25",
+      "source_id": "l2-q25",
+      "type": "choice",
+      "prompt_km": "គណនា ៖ 8/10 - 5/10 = ?",
+      "prompt_en": "8/10 - 5/10 = ?",
+      "visual": "8/10 - 5/10",
+      "options": [
+        "3/10",
+        "3/0",
+        "13/10",
+        "3/20"
+      ],
+      "answer": 0,
+      "tts_text": "គណនា ៖ 8/10 - 5/10 = ?"
+    },
+    {
+      "id": "2-26",
+      "source_id": "l2-q26",
+      "type": "choice",
+      "prompt_km": "ម្តាយមាននំខេកមួយចែកជា 8 ចំណែកស្មើគ្នា ។ គាត់ឲ្យសុជាតា 2/8 និងឲ្យបងស្រី 3/8 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?",
+      "prompt_en": "Mother cuts a cake into 8 equal pieces. She gives 2/8 to Socheata and 3/8 to her older sister. What fraction is left?",
+      "visual": "2/8 ; 3/8",
+      "options": [
+        "3/8",
+        "5/8",
+        "2/8",
+        "8/8"
+      ],
+      "answer": 0,
+      "tts_text": "ម្តាយមាននំខេកមួយចែកជា 8 ចំណែកស្មើគ្នា ។ គាត់ឲ្យសុជាតា 2/8 និងឲ្យបងស្រី 3/8 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?"
+    },
+    {
+      "id": "2-27",
+      "source_id": "l2-q27",
+      "type": "choice",
+      "prompt_km": "មីងរីមចែកស្រែជា 8 ចំណែកស្មើគ្នា ។ គាត់ឲ្យកូនទី1 3/8 និងឲ្យកូនទី2 4/8 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?",
+      "prompt_en": "Aunt Rim divides her rice field into 8 equal parts. She gives 3/8 to her first child and 4/8 to her second child. What fraction is left?",
+      "visual": "3/8 ; 4/8",
+      "options": [
+        "1/8",
+        "7/8",
+        "2/8",
+        "5/8"
+      ],
+      "answer": 0,
+      "tts_text": "មីងរីមចែកស្រែជា 8 ចំណែកស្មើគ្នា ។ គាត់ឲ្យកូនទី1 3/8 និងឲ្យកូនទី2 4/8 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?"
+    },
+    {
+      "id": "2-28",
+      "source_id": "l2-q28",
+      "type": "choice",
+      "prompt_km": "ពួកគេធ្វើស្រែ 3 ថ្ងៃ ។ ថ្ងៃទី1 បាន 2/10 ថ្ងៃទី2 បាន 3/10 ថ្ងៃទី3 បាន 1/10 ។ តើទាំង 3 ថ្ងៃបានប៉ុន្មានភាគ ?",
+      "prompt_en": "They work in the rice field for 3 days: 2/10 on day 1, 3/10 on day 2 and 1/10 on day 3. What fraction do they do in the 3 days altogether?",
+      "visual": "2/10 ; 3/10 ; 1/10",
+      "options": [
+        "6/10",
+        "5/10",
+        "7/10",
+        "6/30"
+      ],
+      "answer": 0,
+      "tts_text": "ពួកគេធ្វើស្រែ 3 ថ្ងៃ ។ ថ្ងៃទី1 បាន 2/10 ថ្ងៃទី2 បាន 3/10 ថ្ងៃទី3 បាន 1/10 ។ តើទាំង 3 ថ្ងៃបានប៉ុន្មានភាគ ?"
+    },
+    {
+      "id": "2-29",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "បងប្រុសមាននំប៉័ងមួយចែកជា 6 ចំណែកស្មើគ្នា ។ គាត់ញ៉ាំ 1/6 និងឲ្យប្អូន 3/6 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?",
+      "prompt_en": "Big brother has a loaf of bread cut into 6 equal pieces. He eats 1/6 and gives 3/6 to his younger sibling. What fraction is left?",
+      "visual": "1/6 ; 3/6",
+      "options": [
+        "2/6",
+        "4/6",
+        "6/6",
+        "2/12"
+      ],
+      "answer": 0,
+      "tts_text": "បងប្រុសមាននំប៉័ងមួយចែកជា 6 ចំណែកស្មើគ្នា ។ គាត់ញ៉ាំ 1/6 និងឲ្យប្អូន 3/6 ។ តើគាត់នៅសល់ប៉ុន្មានភាគ ?"
+    },
+    {
+      "id": "2-30",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "សុខាអានសៀវភៅ 2 ថ្ងៃ ។ ថ្ងៃទី1 អានបាន 3/9 ថ្ងៃទី2 អានបាន 4/9 ។ តើទាំង 2 ថ្ងៃអានបានប៉ុន្មានភាគ ?",
+      "prompt_en": "Sokha reads a book over 2 days: 3/9 on day 1 and 4/9 on day 2. What fraction does Sokha read in the 2 days altogether?",
+      "visual": "3/9 ; 4/9",
+      "options": [
+        "7/9",
+        "7/18",
+        "1/9",
+        "6/9"
+      ],
+      "answer": 0,
+      "tts_text": "សុខាអានសៀវភៅ 2 ថ្ងៃ ។ ថ្ងៃទី1 អានបាន 3/9 ថ្ងៃទី2 អានបាន 4/9 ។ តើទាំង 2 ថ្ងៃអានបានប៉ុន្មានភាគ ?"
+    },
+    {
+      "id": "2-31",
+      "type": "choice",
+      "source_id": "kela-authored",
+      "prompt_km": "គ្រួសារមួយមានដីចែកជា 10 ចំណែកស្មើគ្នា ។ គេដាំស្រូវ 5/10 និងដាំបន្លែ 3/10 ។ តើនៅសល់ប៉ុន្មានភាគ ?",
+      "prompt_en": "A family divides its land into 10 equal parts. They plant rice on 5/10 and vegetables on 3/10. What fraction is left?",
+      "visual": "5/10 ; 3/10",
+      "options": [
+        "2/10",
+        "8/10",
+        "10/10",
+        "2/20"
+      ],
+      "answer": 0,
+      "tts_text": "គ្រួសារមួយមានដីចែកជា 10 ចំណែកស្មើគ្នា ។ គេដាំស្រូវ 5/10 និងដាំបន្លែ 3/10 ។ តើនៅសល់ប៉ុន្មានភាគ ?"
+    }
+  ],
+  "subject_en": "Khmer Mathematics",
+  "description_en": "Compare, order, find equal fractions, add and subtract fractions with the same denominator, and solve fraction word problems.",
+  "notes": [
+    {
+      "page": 1,
+      "title_km": "ការប្រៀបធៀប និងរៀបលំដាប់ប្រភាគ",
+      "text_en": "Same denominator: the fraction with the bigger numerator is bigger; order fractions by their numerators."
+    },
+    {
+      "page": 2,
+      "title_km": "ប្រភាគស្មើគ្នា",
+      "text_en": "Multiply or divide the numerator and the denominator by the same number: 1/3 = 2/6."
+    },
+    {
+      "page": 3,
+      "title_km": "បូក និងដកប្រភាគ",
+      "text_en": "Same denominator: add or subtract the numerators and keep the denominator."
+    },
+    {
+      "page": 4,
+      "title_km": "ចំណោទប្រភាគ",
+      "text_en": "The whole is, for example, 8/8. What is left = the whole − the parts given away."
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "title_km": "ការប្រៀបធៀប និងរៀបលំដាប់ប្រភាគ",
+      "title_en": "Compare & Order Fractions",
+      "topics": [
+        "fraction_compare",
+        "fraction_order"
+      ],
+      "note_page": 1
+    },
+    {
+      "id": "s2",
+      "title_km": "ប្រភាគស្មើគ្នា",
+      "title_en": "Equal Fractions",
+      "topics": [
+        "fraction_equivalent"
+      ],
+      "note_page": 2
+    },
+    {
+      "id": "s3",
+      "title_km": "បូក និងដកប្រភាគ",
+      "title_en": "Add & Subtract Fractions",
+      "topics": [
+        "fraction_add_sub"
+      ],
+      "note_page": 3
+    },
+    {
+      "id": "s4",
+      "title_km": "ចំណោទប្រភាគ",
+      "title_en": "Fraction Word Problems",
+      "topics": [
+        "fraction_word"
+      ],
+      "note_page": 4
+    }
+  ]
+}

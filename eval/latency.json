@@ -1,0 +1,42 @@
+{
+  "environment": "Intel(R) Xeon(R) Processor @ 2.10GHz x2, Node v22.23.4, localhost",
+  "mode": "no external models (server overhead only)",
+  "note": "Does NOT include Gemma, STT or TTS time; those depend on the model and device.",
+  "endpoints": {
+    "GET /api/lessons/:id": {
+      "n": 100,
+      "p50": 1,
+      "p95": 1.7,
+      "max": 2.8,
+      "non2xx": 0
+    },
+    "POST /api/lessons/:id/answer": {
+      "n": 100,
+      "p50": 1.4,
+      "p95": 2.1,
+      "max": 3.2,
+      "non2xx": 0
+    },
+    "POST /api/tutor (hint)": {
+      "n": 100,
+      "p50": 1.5,
+      "p95": 3.7,
+      "max": 4.4,
+      "non2xx": 0
+    },
+    "POST /api/tutor (chat)": {
+      "n": 100,
+      "p50": 1.6,
+      "p95": 3,
+      "max": 6.1,
+      "non2xx": 0
+    },
+    "GET /api/recommendation": {
+      "n": 100,
+      "p50": 1.1,
+      "p95": 2.6,
+      "max": 4.9,
+      "non2xx": 0
+    }
+  }
+}

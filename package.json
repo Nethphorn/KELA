@@ -1,0 +1,42 @@
+{
+  "name": "kela-learning-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "curriculum:build": "node scripts/build-curriculum.mjs",
+    "curriculum:validate": "node scripts/validate-curriculum.mjs --report",
+    "curriculum:check": "node scripts/build-curriculum.mjs --check && node scripts/validate-curriculum.mjs",
+    "rag:eval": "node scripts/eval-retrieval.mjs",
+    "finetune:data": "node scripts/build-training-data.mjs",
+    "finetune:general": "node scripts/build-general-data.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:py": "cd finetune && python3 -m unittest test_scoring",
+    "sim:students": "node scripts/simulate-students.mjs",
+    "reco:dataset": "node scripts/build-recommender-dataset.mjs var/synthetic_events.jsonl ml/data/dataset.csv",
+    "reco:train": "python3 ml/train_recommender.py --data ml/data/dataset.csv --out models/recommender.json --report ml/data/eval_results.json",
+    "eval:system": "node scripts/eval-system.mjs",
+    "eval:latency": "node scripts/eval-latency.mjs",
+    "eval:asr": "node scripts/eval-asr.mjs",
+    "eval:sheets": "node scripts/make-rating-sheets.mjs",
+    "eval:ratings": "node scripts/aggregate-ratings.mjs",
+    "serve:speech": ".venv-speech/bin/python speech/local_speech_server.py --port 8100",
+    "finetune:asr": ".venv-speech/bin/python speech/finetune_asr.py",
+    "serve:gemma": ".venv-mlx/bin/python -m mlx_lm server --model mlx-community/gemma-4-e2b-it-4bit --adapter-path models/kela-gemma4-lora --port 8200 --chat-template-args '{\"enable_thinking\": false}'",
+    "serve:gemma3-legacy": "python3 serve/gemma_server.py --model models/kela-gemma-16bit --port 8200",
+    "finetune:improve": "cd finetune && ../.venv-mlx/bin/python improve_targets.py",
+    "finetune:train": "cd finetune && ../.venv-mlx/bin/python train_mlx.py",
+    "finetune:eval": "cd finetune && ../.venv-mlx/bin/python eval_mlx.py",
+    "check:model": "node --env-file=.env scripts/check-tutor-model.mjs",
+    "check:merged": "python3 serve/check_merged_model.py models/kela-gemma-16bit"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@google/genai": "^2.30.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

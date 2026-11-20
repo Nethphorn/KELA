@@ -1,0 +1,7 @@
+# Training/evaluation environment (GPU machine). The data builder and scorer need only the standard library.
+torch>=2.4
+transformers>=4.50
+peft>=0.14
+accelerate>=1.0
+bitsandbytes>=0.43; platform_system == "Linux"   # only for --4bit (QLoRA)
+sentencepiece

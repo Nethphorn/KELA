@@ -1,0 +1,963 @@
+{
+  "lesson_id": 2,
+  "keys": [
+    {
+      "id": "2-01",
+      "answer": 0,
+      "answer_text": "<",
+      "explanation_en": "Both fractions have the same denominator, 7. So compare the numerators: 4 and 5. 4 is smaller than 5, so 4/7 < 5/7.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 7។ ដូច្នេះប្រៀបធៀបភាគយក៖ 4 និង 5។ 4 តូចជាង 5 ដូច្នេះ 4/7 < 5/7។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 7.",
+        "So compare the numerators: 4 and 5.",
+        "4 is smaller than 5, so 4/7 < 5/7."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 7។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 4 និង 5។",
+        "4 តូចជាង 5 ដូច្នេះ 4/7 < 5/7។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "2": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-02",
+      "answer": 1,
+      "answer_text": ">",
+      "explanation_en": "Both fractions have the same denominator, 6. So compare the numerators: 5 and 4. 5 is bigger than 4, so 5/6 > 4/6.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 6។ ដូច្នេះប្រៀបធៀបភាគយក៖ 5 និង 4។ 5 ធំជាង 4 ដូច្នេះ 5/6 > 4/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 6.",
+        "So compare the numerators: 5 and 4.",
+        "5 is bigger than 4, so 5/6 > 4/6."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 6។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 5 និង 4។",
+        "5 ធំជាង 4 ដូច្នេះ 5/6 > 4/6។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "2": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-03",
+      "answer": 2,
+      "answer_text": "=",
+      "explanation_en": "Both fractions have the same denominator, 9. So compare the numerators: 4 and 4. The numerators are equal, so 4/9 = 4/9.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 9។ ដូច្នេះប្រៀបធៀបភាគយក៖ 4 និង 4។ ភាគយកស្មើគ្នា ដូច្នេះ 4/9 = 4/9។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 9.",
+        "So compare the numerators: 4 and 4.",
+        "The numerators are equal, so 4/9 = 4/9."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 9។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 4 និង 4។",
+        "ភាគយកស្មើគ្នា ដូច្នេះ 4/9 = 4/9។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "1": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-04",
+      "answer": 1,
+      "answer_text": ">",
+      "explanation_en": "Both fractions have the same denominator, 7. So compare the numerators: 7 and 6. 7 is bigger than 6, so 7/7 > 6/7.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 7។ ដូច្នេះប្រៀបធៀបភាគយក៖ 7 និង 6។ 7 ធំជាង 6 ដូច្នេះ 7/7 > 6/7។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 7.",
+        "So compare the numerators: 7 and 6.",
+        "7 is bigger than 6, so 7/7 > 6/7."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 7។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 7 និង 6។",
+        "7 ធំជាង 6 ដូច្នេះ 7/7 > 6/7។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "2": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-05",
+      "answer": 0,
+      "answer_text": "<",
+      "explanation_en": "Both fractions have the same denominator, 12. So compare the numerators: 9 and 12. 9 is smaller than 12, so 9/12 < 12/12.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 12។ ដូច្នេះប្រៀបធៀបភាគយក៖ 9 និង 12។ 9 តូចជាង 12 ដូច្នេះ 9/12 < 12/12។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 12.",
+        "So compare the numerators: 9 and 12.",
+        "9 is smaller than 12, so 9/12 < 12/12."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 12។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 9 និង 12។",
+        "9 តូចជាង 12 ដូច្នេះ 9/12 < 12/12។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "2": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-06",
+      "answer": 1,
+      "answer_text": ">",
+      "explanation_en": "Both fractions have the same denominator, 16. So compare the numerators: 15 and 13. 15 is bigger than 13, so 15/16 > 13/16.",
+      "explanation_km": "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 16។ ដូច្នេះប្រៀបធៀបភាគយក៖ 15 និង 13។ 15 ធំជាង 13 ដូច្នេះ 15/16 > 13/16។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Both fractions have the same denominator, 16.",
+        "So compare the numerators: 15 and 13.",
+        "15 is bigger than 13, so 15/16 > 13/16."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងពីរមានភាគបែងដូចគ្នា គឺ 16។",
+        "ដូច្នេះប្រៀបធៀបភាគយក៖ 15 និង 13។",
+        "15 ធំជាង 13 ដូច្នេះ 15/16 > 13/16។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        },
+        "2": {
+          "code": "fraction_compare_wrong_symbol",
+          "en": "When the denominators are the same, the fraction with the bigger numerator is bigger.",
+          "km": "បើភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។"
+        }
+      }
+    },
+    {
+      "id": "2-07",
+      "answer": 0,
+      "answer_text": "2/8 ; 3/8 ; 4/8 ; 5/8",
+      "explanation_en": "All the fractions have the same denominator, so compare the numerators. From smallest to biggest: 2/8 ; 3/8 ; 4/8 ; 5/8.",
+      "explanation_km": "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។ តាមលំដាប់ពីតូចទៅធំ៖ 2/8 ; 3/8 ; 4/8 ; 5/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "All the fractions have the same denominator, so compare the numerators.",
+        "From smallest to biggest: 2/8 ; 3/8 ; 4/8 ; 5/8."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។",
+        "តាមលំដាប់ពីតូចទៅធំ៖ 2/8 ; 3/8 ; 4/8 ; 5/8។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_order_reversed",
+          "en": "Those are in the opposite order. Check whether the question asks smallest to biggest or biggest to smallest.",
+          "km": "លំដាប់នោះបញ្ច្រាស។ សូមពិនិត្យថាសំណួរសុំពីតូចទៅធំ ឬពីធំទៅតូច។"
+        },
+        "2": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        },
+        "3": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        }
+      }
+    },
+    {
+      "id": "2-08",
+      "answer": 0,
+      "answer_text": "4/4 ; 3/4 ; 2/4 ; 1/4",
+      "explanation_en": "All the fractions have the same denominator, so compare the numerators. From biggest to smallest: 4/4 ; 3/4 ; 2/4 ; 1/4.",
+      "explanation_km": "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។ តាមលំដាប់ពីធំទៅតូច៖ 4/4 ; 3/4 ; 2/4 ; 1/4។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "All the fractions have the same denominator, so compare the numerators.",
+        "From biggest to smallest: 4/4 ; 3/4 ; 2/4 ; 1/4."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។",
+        "តាមលំដាប់ពីធំទៅតូច៖ 4/4 ; 3/4 ; 2/4 ; 1/4។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_order_reversed",
+          "en": "Those are in the opposite order. Check whether the question asks smallest to biggest or biggest to smallest.",
+          "km": "លំដាប់នោះបញ្ច្រាស។ សូមពិនិត្យថាសំណួរសុំពីតូចទៅធំ ឬពីធំទៅតូច។"
+        },
+        "2": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        },
+        "3": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        }
+      }
+    },
+    {
+      "id": "2-09",
+      "answer": 0,
+      "answer_text": "1/7 ; 3/7 ; 4/7 ; 5/7",
+      "explanation_en": "All the fractions have the same denominator, so compare the numerators. From smallest to biggest: 1/7 ; 3/7 ; 4/7 ; 5/7.",
+      "explanation_km": "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។ តាមលំដាប់ពីតូចទៅធំ៖ 1/7 ; 3/7 ; 4/7 ; 5/7។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "All the fractions have the same denominator, so compare the numerators.",
+        "From smallest to biggest: 1/7 ; 3/7 ; 4/7 ; 5/7."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។",
+        "តាមលំដាប់ពីតូចទៅធំ៖ 1/7 ; 3/7 ; 4/7 ; 5/7។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_order_reversed",
+          "en": "Those are in the opposite order. Check whether the question asks smallest to biggest or biggest to smallest.",
+          "km": "លំដាប់នោះបញ្ច្រាស។ សូមពិនិត្យថាសំណួរសុំពីតូចទៅធំ ឬពីធំទៅតូច។"
+        },
+        "2": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        },
+        "3": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        }
+      }
+    },
+    {
+      "id": "2-10",
+      "answer": 0,
+      "answer_text": "7/10 ; 6/10 ; 5/10 ; 3/10",
+      "explanation_en": "All the fractions have the same denominator, so compare the numerators. From biggest to smallest: 7/10 ; 6/10 ; 5/10 ; 3/10.",
+      "explanation_km": "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។ តាមលំដាប់ពីធំទៅតូច៖ 7/10 ; 6/10 ; 5/10 ; 3/10។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "All the fractions have the same denominator, so compare the numerators.",
+        "From biggest to smallest: 7/10 ; 6/10 ; 5/10 ; 3/10."
+      ],
+      "steps_km": [
+        "ប្រភាគទាំងអស់មានភាគបែងដូចគ្នា ដូច្នេះប្រៀបធៀបភាគយក។",
+        "តាមលំដាប់ពីធំទៅតូច៖ 7/10 ; 6/10 ; 5/10 ; 3/10។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_order_reversed",
+          "en": "Those are in the opposite order. Check whether the question asks smallest to biggest or biggest to smallest.",
+          "km": "លំដាប់នោះបញ្ច្រាស។ សូមពិនិត្យថាសំណួរសុំពីតូចទៅធំ ឬពីធំទៅតូច។"
+        },
+        "2": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        },
+        "3": {
+          "code": "fraction_order_wrong",
+          "en": "Compare the numerators two at a time and check every neighbour.",
+          "km": "ប្រៀបធៀបភាគយកម្តងពីរ ហើយពិនិត្យប្រភាគជាប់គ្នាទាំងអស់។"
+        }
+      }
+    },
+    {
+      "id": "2-11",
+      "answer": 0,
+      "answer_text": "2/4",
+      "explanation_en": "The denominator changes from 2 to 4: 2 × 2 = 4. Multiply the numerator by the same number: 1 × 2 = 2. So 1/2 = 2/4.",
+      "explanation_km": "ភាគបែងប្តូរពី 2 ទៅ 4៖ 2 × 2 = 4។ គុណភាគយកនឹងចំនួនដូចគ្នា៖ 1 × 2 = 2។ ដូច្នេះ 1/2 = 2/4។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominator changes from 2 to 4: 2 × 2 = 4.",
+        "Multiply the numerator by the same number: 1 × 2 = 2.",
+        "So 1/2 = 2/4."
+      ],
+      "steps_km": [
+        "ភាគបែងប្តូរពី 2 ទៅ 4៖ 2 × 2 = 4។",
+        "គុណភាគយកនឹងចំនួនដូចគ្នា៖ 1 × 2 = 2។",
+        "ដូច្នេះ 1/2 = 2/4។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "2": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "3": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        }
+      }
+    },
+    {
+      "id": "2-12",
+      "answer": 1,
+      "answer_text": "4",
+      "explanation_en": "The denominator changes from 2 to 8: 2 × 4 = 8. Multiply the numerator by the same number: 1 × 4 = 4. So 1/2 = 4/8.",
+      "explanation_km": "ភាគបែងប្តូរពី 2 ទៅ 8៖ 2 × 4 = 8។ គុណភាគយកនឹងចំនួនដូចគ្នា៖ 1 × 4 = 4។ ដូច្នេះ 1/2 = 4/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominator changes from 2 to 8: 2 × 4 = 8.",
+        "Multiply the numerator by the same number: 1 × 4 = 4.",
+        "So 1/2 = 4/8."
+      ],
+      "steps_km": [
+        "ភាគបែងប្តូរពី 2 ទៅ 8៖ 2 × 4 = 8។",
+        "គុណភាគយកនឹងចំនួនដូចគ្នា៖ 1 × 4 = 4។",
+        "ដូច្នេះ 1/2 = 4/8។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "2": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "3": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        }
+      }
+    },
+    {
+      "id": "2-13",
+      "answer": 2,
+      "answer_text": "6",
+      "explanation_en": "The denominator changes from 4 to 8: 4 × 2 = 8. Multiply the numerator by the same number: 3 × 2 = 6. So 3/4 = 6/8.",
+      "explanation_km": "ភាគបែងប្តូរពី 4 ទៅ 8៖ 4 × 2 = 8។ គុណភាគយកនឹងចំនួនដូចគ្នា៖ 3 × 2 = 6។ ដូច្នេះ 3/4 = 6/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominator changes from 4 to 8: 4 × 2 = 8.",
+        "Multiply the numerator by the same number: 3 × 2 = 6.",
+        "So 3/4 = 6/8."
+      ],
+      "steps_km": [
+        "ភាគបែងប្តូរពី 4 ទៅ 8៖ 4 × 2 = 8។",
+        "គុណភាគយកនឹងចំនួនដូចគ្នា៖ 3 × 2 = 6។",
+        "ដូច្នេះ 3/4 = 6/8។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "1": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "3": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        }
+      }
+    },
+    {
+      "id": "2-14",
+      "answer": 2,
+      "answer_text": "4",
+      "explanation_en": "The denominator changes from 3 to 6: 3 × 2 = 6. Multiply the numerator by the same number: 2 × 2 = 4. So 2/3 = 4/6.",
+      "explanation_km": "ភាគបែងប្តូរពី 3 ទៅ 6៖ 3 × 2 = 6។ គុណភាគយកនឹងចំនួនដូចគ្នា៖ 2 × 2 = 4។ ដូច្នេះ 2/3 = 4/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominator changes from 3 to 6: 3 × 2 = 6.",
+        "Multiply the numerator by the same number: 2 × 2 = 4.",
+        "So 2/3 = 4/6."
+      ],
+      "steps_km": [
+        "ភាគបែងប្តូរពី 3 ទៅ 6៖ 3 × 2 = 6។",
+        "គុណភាគយកនឹងចំនួនដូចគ្នា៖ 2 × 2 = 4។",
+        "ដូច្នេះ 2/3 = 4/6។"
+      ],
+      "misconceptions": {
+        "0": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "1": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "3": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        }
+      }
+    },
+    {
+      "id": "2-15",
+      "answer": 0,
+      "answer_text": "1",
+      "explanation_en": "The denominator changes from 8 to 4: 8 ÷ 2 = 4. Divide the numerator by the same number: 2 ÷ 2 = 1. So 2/8 = 1/4.",
+      "explanation_km": "ភាគបែងប្តូរពី 8 ទៅ 4៖ 8 ÷ 2 = 4។ ចែកភាគយកនឹងចំនួនដូចគ្នា៖ 2 ÷ 2 = 1។ ដូច្នេះ 2/8 = 1/4។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominator changes from 8 to 4: 8 ÷ 2 = 4.",
+        "Divide the numerator by the same number: 2 ÷ 2 = 1.",
+        "So 2/8 = 1/4."
+      ],
+      "steps_km": [
+        "ភាគបែងប្តូរពី 8 ទៅ 4៖ 8 ÷ 2 = 4។",
+        "ចែកភាគយកនឹងចំនួនដូចគ្នា៖ 2 ÷ 2 = 1។",
+        "ដូច្នេះ 2/8 = 1/4។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "2": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        },
+        "3": {
+          "code": "fraction_not_equivalent",
+          "en": "Equal fractions: multiply or divide the numerator and the denominator by the same number.",
+          "km": "ប្រភាគស្មើគ្នា៖ គុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។"
+        }
+      }
+    },
+    {
+      "id": "2-16",
+      "answer": 0,
+      "answer_text": "2/4",
+      "explanation_en": "The denominators are the same (4), so the denominator stays 4. Add the numerators: 1 + 1 = 2. So 1/4 + 1/4 = 2/4.",
+      "explanation_km": "ភាគបែងដូចគ្នា (4) ដូច្នេះភាគបែងនៅតែ 4។ បូកភាគយក៖ 1 + 1 = 2។ ដូច្នេះ 1/4 + 1/4 = 2/4។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (4), so the denominator stays 4.",
+        "Add the numerators: 1 + 1 = 2.",
+        "So 1/4 + 1/4 = 2/4."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (4) ដូច្នេះភាគបែងនៅតែ 4។",
+        "បូកភាគយក៖ 1 + 1 = 2។",
+        "ដូច្នេះ 1/4 + 1/4 = 2/4។"
+      ],
+      "misconceptions": {
+        "2": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-17",
+      "answer": 0,
+      "answer_text": "5/8",
+      "explanation_en": "The denominators are the same (8), so the denominator stays 8. Add the numerators: 2 + 3 = 5. So 2/8 + 3/8 = 5/8.",
+      "explanation_km": "ភាគបែងដូចគ្នា (8) ដូច្នេះភាគបែងនៅតែ 8។ បូកភាគយក៖ 2 + 3 = 5។ ដូច្នេះ 2/8 + 3/8 = 5/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (8), so the denominator stays 8.",
+        "Add the numerators: 2 + 3 = 5.",
+        "So 2/8 + 3/8 = 5/8."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (8) ដូច្នេះភាគបែងនៅតែ 8។",
+        "បូកភាគយក៖ 2 + 3 = 5។",
+        "ដូច្នេះ 2/8 + 3/8 = 5/8។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-18",
+      "answer": 0,
+      "answer_text": "4/6",
+      "explanation_en": "The denominators are the same (6), so the denominator stays 6. Add the numerators: 2 + 2 = 4. So 2/6 + 2/6 = 4/6.",
+      "explanation_km": "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។ បូកភាគយក៖ 2 + 2 = 4។ ដូច្នេះ 2/6 + 2/6 = 4/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (6), so the denominator stays 6.",
+        "Add the numerators: 2 + 2 = 4.",
+        "So 2/6 + 2/6 = 4/6."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។",
+        "បូកភាគយក៖ 2 + 2 = 4។",
+        "ដូច្នេះ 2/6 + 2/6 = 4/6។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-19",
+      "answer": 0,
+      "answer_text": "4/5",
+      "explanation_en": "The denominators are the same (5), so the denominator stays 5. Add the numerators: 3 + 1 = 4. So 3/5 + 1/5 = 4/5.",
+      "explanation_km": "ភាគបែងដូចគ្នា (5) ដូច្នេះភាគបែងនៅតែ 5។ បូកភាគយក៖ 3 + 1 = 4។ ដូច្នេះ 3/5 + 1/5 = 4/5។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (5), so the denominator stays 5.",
+        "Add the numerators: 3 + 1 = 4.",
+        "So 3/5 + 1/5 = 4/5."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (5) ដូច្នេះភាគបែងនៅតែ 5។",
+        "បូកភាគយក៖ 3 + 1 = 4។",
+        "ដូច្នេះ 3/5 + 1/5 = 4/5។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-20",
+      "answer": 0,
+      "answer_text": "5/7",
+      "explanation_en": "The denominators are the same (7), so the denominator stays 7. Add the numerators: 2 + 3 = 5. So 2/7 + 3/7 = 5/7.",
+      "explanation_km": "ភាគបែងដូចគ្នា (7) ដូច្នេះភាគបែងនៅតែ 7។ បូកភាគយក៖ 2 + 3 = 5។ ដូច្នេះ 2/7 + 3/7 = 5/7។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (7), so the denominator stays 7.",
+        "Add the numerators: 2 + 3 = 5.",
+        "So 2/7 + 3/7 = 5/7."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (7) ដូច្នេះភាគបែងនៅតែ 7។",
+        "បូកភាគយក៖ 2 + 3 = 5។",
+        "ដូច្នេះ 2/7 + 3/7 = 5/7។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-21",
+      "answer": 0,
+      "answer_text": "2/6",
+      "explanation_en": "The denominators are the same (6), so the denominator stays 6. Subtract the numerators: 4 − 2 = 2. So 4/6 − 2/6 = 2/6.",
+      "explanation_km": "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។ ដកភាគយក៖ 4 − 2 = 2។ ដូច្នេះ 4/6 − 2/6 = 2/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (6), so the denominator stays 6.",
+        "Subtract the numerators: 4 − 2 = 2.",
+        "So 4/6 − 2/6 = 2/6."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។",
+        "ដកភាគយក៖ 4 − 2 = 2។",
+        "ដូច្នេះ 4/6 − 2/6 = 2/6។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "subtracted_denominators",
+          "en": "The denominator never becomes 0: it stays the same when we subtract.",
+          "km": "ភាគបែងមិនអាចជា 0 ទេ៖ ពេលដក ភាគបែងនៅដដែល។"
+        },
+        "2": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        },
+        "3": {
+          "code": "added_instead_of_subtracted",
+          "en": "This question takes away, so subtract the numerators.",
+          "km": "សំណួរនេះជាការដក ដូច្នេះត្រូវដកភាគយក។"
+        }
+      }
+    },
+    {
+      "id": "2-22",
+      "answer": 0,
+      "answer_text": "5/8",
+      "explanation_en": "The denominators are the same (8), so the denominator stays 8. Subtract the numerators: 7 − 2 = 5. So 7/8 − 2/8 = 5/8.",
+      "explanation_km": "ភាគបែងដូចគ្នា (8) ដូច្នេះភាគបែងនៅតែ 8។ ដកភាគយក៖ 7 − 2 = 5។ ដូច្នេះ 7/8 − 2/8 = 5/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (8), so the denominator stays 8.",
+        "Subtract the numerators: 7 − 2 = 5.",
+        "So 7/8 − 2/8 = 5/8."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (8) ដូច្នេះភាគបែងនៅតែ 8។",
+        "ដកភាគយក៖ 7 − 2 = 5។",
+        "ដូច្នេះ 7/8 − 2/8 = 5/8។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        },
+        "2": {
+          "code": "added_instead_of_subtracted",
+          "en": "This question takes away, so subtract the numerators.",
+          "km": "សំណួរនេះជាការដក ដូច្នេះត្រូវដកភាគយក។"
+        }
+      }
+    },
+    {
+      "id": "2-23",
+      "answer": 0,
+      "answer_text": "3/6",
+      "explanation_en": "The denominators are the same (6), so the denominator stays 6. Subtract the numerators: 5 − 2 = 3. So 5/6 − 2/6 = 3/6.",
+      "explanation_km": "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។ ដកភាគយក៖ 5 − 2 = 3។ ដូច្នេះ 5/6 − 2/6 = 3/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (6), so the denominator stays 6.",
+        "Subtract the numerators: 5 − 2 = 3.",
+        "So 5/6 − 2/6 = 3/6."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (6) ដូច្នេះភាគបែងនៅតែ 6។",
+        "ដកភាគយក៖ 5 − 2 = 3។",
+        "ដូច្នេះ 5/6 − 2/6 = 3/6។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "subtracted_denominators",
+          "en": "The denominator never becomes 0: it stays the same when we subtract.",
+          "km": "ភាគបែងមិនអាចជា 0 ទេ៖ ពេលដក ភាគបែងនៅដដែល។"
+        },
+        "2": {
+          "code": "added_instead_of_subtracted",
+          "en": "This question takes away, so subtract the numerators.",
+          "km": "សំណួរនេះជាការដក ដូច្នេះត្រូវដកភាគយក។"
+        }
+      }
+    },
+    {
+      "id": "2-24",
+      "answer": 0,
+      "answer_text": "3/5",
+      "explanation_en": "The denominators are the same (5), so the denominator stays 5. Subtract the numerators: 5 − 2 = 3. So 5/5 − 2/5 = 3/5.",
+      "explanation_km": "ភាគបែងដូចគ្នា (5) ដូច្នេះភាគបែងនៅតែ 5។ ដកភាគយក៖ 5 − 2 = 3។ ដូច្នេះ 5/5 − 2/5 = 3/5។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (5), so the denominator stays 5.",
+        "Subtract the numerators: 5 − 2 = 3.",
+        "So 5/5 − 2/5 = 3/5."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (5) ដូច្នេះភាគបែងនៅតែ 5។",
+        "ដកភាគយក៖ 5 − 2 = 3។",
+        "ដូច្នេះ 5/5 − 2/5 = 3/5។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "subtracted_denominators",
+          "en": "The denominator never becomes 0: it stays the same when we subtract.",
+          "km": "ភាគបែងមិនអាចជា 0 ទេ៖ ពេលដក ភាគបែងនៅដដែល។"
+        },
+        "2": {
+          "code": "added_instead_of_subtracted",
+          "en": "This question takes away, so subtract the numerators.",
+          "km": "សំណួរនេះជាការដក ដូច្នេះត្រូវដកភាគយក។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-25",
+      "answer": 0,
+      "answer_text": "3/10",
+      "explanation_en": "The denominators are the same (10), so the denominator stays 10. Subtract the numerators: 8 − 5 = 3. So 8/10 − 5/10 = 3/10.",
+      "explanation_km": "ភាគបែងដូចគ្នា (10) ដូច្នេះភាគបែងនៅតែ 10។ ដកភាគយក៖ 8 − 5 = 3។ ដូច្នេះ 8/10 − 5/10 = 3/10។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The denominators are the same (10), so the denominator stays 10.",
+        "Subtract the numerators: 8 − 5 = 3.",
+        "So 8/10 − 5/10 = 3/10."
+      ],
+      "steps_km": [
+        "ភាគបែងដូចគ្នា (10) ដូច្នេះភាគបែងនៅតែ 10។",
+        "ដកភាគយក៖ 8 − 5 = 3។",
+        "ដូច្នេះ 8/10 − 5/10 = 3/10។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "subtracted_denominators",
+          "en": "The denominator never becomes 0: it stays the same when we subtract.",
+          "km": "ភាគបែងមិនអាចជា 0 ទេ៖ ពេលដក ភាគបែងនៅដដែល។"
+        },
+        "2": {
+          "code": "added_instead_of_subtracted",
+          "en": "This question takes away, so subtract the numerators.",
+          "km": "សំណួរនេះជាការដក ដូច្នេះត្រូវដកភាគយក។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-26",
+      "answer": 0,
+      "answer_text": "3/8",
+      "explanation_en": "The whole is 8/8. The parts given away: 2/8 + 3/8 = 5/8. What is left: 8/8 − 5/8 = 3/8.",
+      "explanation_km": "ទាំងមូលគឺ 8/8។ ចំណែកដែលឲ្យទៅ៖ 2/8 + 3/8 = 5/8។ ចំណែកនៅសល់៖ 8/8 − 5/8 = 3/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The whole is 8/8.",
+        "The parts given away: 2/8 + 3/8 = 5/8.",
+        "What is left: 8/8 − 5/8 = 3/8."
+      ],
+      "steps_km": [
+        "ទាំងមូលគឺ 8/8។",
+        "ចំណែកដែលឲ្យទៅ៖ 2/8 + 3/8 = 5/8។",
+        "ចំណែកនៅសល់៖ 8/8 − 5/8 = 3/8។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "gave_away_not_left",
+          "en": "5/8 is the part given away; the question asks what is left.",
+          "km": "5/8 ជាចំណែកដែលឲ្យទៅ ប៉ុន្តែសំណួរសួររកចំណែកដែលនៅសល់។"
+        },
+        "3": {
+          "code": "whole_not_subtracted",
+          "en": "That is the whole. Take away the parts that were given.",
+          "km": "នោះជាទាំងមូល។ ត្រូវដកចំណែកដែលបានឲ្យទៅចេញ។"
+        }
+      }
+    },
+    {
+      "id": "2-27",
+      "answer": 0,
+      "answer_text": "1/8",
+      "explanation_en": "The whole is 8/8. The parts given away: 3/8 + 4/8 = 7/8. What is left: 8/8 − 7/8 = 1/8.",
+      "explanation_km": "ទាំងមូលគឺ 8/8។ ចំណែកដែលឲ្យទៅ៖ 3/8 + 4/8 = 7/8។ ចំណែកនៅសល់៖ 8/8 − 7/8 = 1/8។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The whole is 8/8.",
+        "The parts given away: 3/8 + 4/8 = 7/8.",
+        "What is left: 8/8 − 7/8 = 1/8."
+      ],
+      "steps_km": [
+        "ទាំងមូលគឺ 8/8។",
+        "ចំណែកដែលឲ្យទៅ៖ 3/8 + 4/8 = 7/8។",
+        "ចំណែកនៅសល់៖ 8/8 − 7/8 = 1/8។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "gave_away_not_left",
+          "en": "7/8 is the part given away; the question asks what is left.",
+          "km": "7/8 ជាចំណែកដែលឲ្យទៅ ប៉ុន្តែសំណួរសួររកចំណែកដែលនៅសល់។"
+        }
+      }
+    },
+    {
+      "id": "2-28",
+      "answer": 0,
+      "answer_text": "6/10",
+      "explanation_en": "Add the parts together; the denominator stays 10. 2/10 + 3/10 + 1/10 = 6/10.",
+      "explanation_km": "បូកចំណែកទាំងអស់បញ្ចូលគ្នា ភាគបែងនៅតែ 10។ 2/10 + 3/10 + 1/10 = 6/10។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Add the parts together; the denominator stays 10.",
+        "2/10 + 3/10 + 1/10 = 6/10."
+      ],
+      "steps_km": [
+        "បូកចំណែកទាំងអស់បញ្ចូលគ្នា ភាគបែងនៅតែ 10។",
+        "2/10 + 3/10 + 1/10 = 6/10។"
+      ],
+      "misconceptions": {
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-29",
+      "answer": 0,
+      "answer_text": "2/6",
+      "explanation_en": "The whole is 6/6. The parts given away: 1/6 + 3/6 = 4/6. What is left: 6/6 − 4/6 = 2/6.",
+      "explanation_km": "ទាំងមូលគឺ 6/6។ ចំណែកដែលឲ្យទៅ៖ 1/6 + 3/6 = 4/6។ ចំណែកនៅសល់៖ 6/6 − 4/6 = 2/6។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The whole is 6/6.",
+        "The parts given away: 1/6 + 3/6 = 4/6.",
+        "What is left: 6/6 − 4/6 = 2/6."
+      ],
+      "steps_km": [
+        "ទាំងមូលគឺ 6/6។",
+        "ចំណែកដែលឲ្យទៅ៖ 1/6 + 3/6 = 4/6។",
+        "ចំណែកនៅសល់៖ 6/6 − 4/6 = 2/6។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "gave_away_not_left",
+          "en": "4/6 is the part given away; the question asks what is left.",
+          "km": "4/6 ជាចំណែកដែលឲ្យទៅ ប៉ុន្តែសំណួរសួររកចំណែកដែលនៅសល់។"
+        },
+        "2": {
+          "code": "whole_not_subtracted",
+          "en": "That is the whole. Take away the parts that were given.",
+          "km": "នោះជាទាំងមូល។ ត្រូវដកចំណែកដែលបានឲ្យទៅចេញ។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-30",
+      "answer": 0,
+      "answer_text": "7/9",
+      "explanation_en": "Add the parts together; the denominator stays 9. 3/9 + 4/9 = 7/9.",
+      "explanation_km": "បូកចំណែកទាំងអស់បញ្ចូលគ្នា ភាគបែងនៅតែ 9។ 3/9 + 4/9 = 7/9។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "Add the parts together; the denominator stays 9.",
+        "3/9 + 4/9 = 7/9."
+      ],
+      "steps_km": [
+        "បូកចំណែកទាំងអស់បញ្ចូលគ្នា ភាគបែងនៅតែ 9។",
+        "3/9 + 4/9 = 7/9។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    },
+    {
+      "id": "2-31",
+      "answer": 0,
+      "answer_text": "2/10",
+      "explanation_en": "The whole is 10/10. The parts given away: 5/10 + 3/10 = 8/10. What is left: 10/10 − 8/10 = 2/10.",
+      "explanation_km": "ទាំងមូលគឺ 10/10។ ចំណែកដែលឲ្យទៅ៖ 5/10 + 3/10 = 8/10។ ចំណែកនៅសល់៖ 10/10 − 8/10 = 2/10។",
+      "explanation_km_status": "auto_template",
+      "steps_en": [
+        "The whole is 10/10.",
+        "The parts given away: 5/10 + 3/10 = 8/10.",
+        "What is left: 10/10 − 8/10 = 2/10."
+      ],
+      "steps_km": [
+        "ទាំងមូលគឺ 10/10។",
+        "ចំណែកដែលឲ្យទៅ៖ 5/10 + 3/10 = 8/10។",
+        "ចំណែកនៅសល់៖ 10/10 − 8/10 = 2/10។"
+      ],
+      "misconceptions": {
+        "1": {
+          "code": "gave_away_not_left",
+          "en": "8/10 is the part given away; the question asks what is left.",
+          "km": "8/10 ជាចំណែកដែលឲ្យទៅ ប៉ុន្តែសំណួរសួររកចំណែកដែលនៅសល់។"
+        },
+        "2": {
+          "code": "whole_not_subtracted",
+          "en": "That is the whole. Take away the parts that were given.",
+          "km": "នោះជាទាំងមូល។ ត្រូវដកចំណែកដែលបានឲ្យទៅចេញ។"
+        },
+        "3": {
+          "code": "added_denominators",
+          "en": "Only the numerators are added or subtracted; the denominator stays the same.",
+          "km": "យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ ភាគបែងនៅដដែល។"
+        }
+      }
+    }
+  ]
+}

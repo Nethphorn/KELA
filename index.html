@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF5">
+<title>KELA – រៀនគណិតវិទ្យា</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%237555D9%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="KELA ទំព័រដើម">
+    <span class="brand-mascot" data-mascot data-mood="happy"></span>
+    <span class="brand-text"><b>KELA</b><small>គណិតវិទ្យា</small></span>
+  </a>
+  <nav class="top-nav" aria-label="ម៉ឺនុយ">
+    <a href="#/home" data-nav="home">ទំព័រដើម</a>
+    <a href="#/learn" data-nav="learn">មេរៀន</a>
+    <a href="#/practice" data-nav="practice">ហាត់រៀន</a>
+    <a href="#/talk" data-nav="talk">និយាយជាមួយ KELA</a>
+    <a href="#/progress" data-nav="progress">សមិទ្ធផល</a>
+  </nav>
+  <div class="me">
+    <span class="me-stats"><b id="xpPill">0</b> XP <i>·</i> <b id="coins">0</b> កាក់<span id="streakPill" hidden> <i>·</i> <b id="streakDays">0</b> ថ្ងៃជាប់គ្នា</span></span>
+    <button class="avatar" id="avatarBtn" type="button" aria-label="ប្រវត្តិរូបរបស់ខ្ញុំ"><span id="avatarTop">K</span></button>
+  </div>
+</header>
+
+<main id="view" class="view">
+  <!-- ទំព័រដើម -->
+  <section class="page page-home" data-page="home" hidden>
+    <div class="welcome">
+      <div class="welcome-text">
+        <p class="kicker" id="greetTime"></p>
+        <h1 id="greetName">សួស្តី!</h1>
+        <p class="lead">តោះរៀនគណិតវិទ្យាជាមួយគ្នា!</p>
+        <p class="welcome-note" id="homeMotto"></p>
+      </div>
+      <div class="welcome-kela">
+        <p class="say" id="homeBubble"></p>
+        <span class="mascot mascot-lg" data-mascot data-mood="happy"></span>
+      </div>
+    </div>
+    <div class="kbach" aria-hidden="true"></div>
+
+    <section class="continue" id="continueCard" aria-live="polite"></section>
+
+    <section class="journey-wrap">
+      <div class="sec-head"><h2>ដំណើរនៃការរៀន</h2><p id="journeyCourse" class="muted"></p></div>
+      <div class="journey" id="journey"></div>
+      <p class="other-worlds" id="otherWorlds"></p>
+    </section>
+
+    <section class="goal" id="dailyGoal"></section>
+
+    <section class="discover">
+      <div class="sec-head"><h2>ស្វែងយល់ពីប្រធានបទ</h2><p class="muted">ជ្រើសរើសប្រធានបទ ហើយហាត់ភ្លាមៗ</p></div>
+      <div class="discover-cols" id="discoverCols"></div>
+    </section>
+  </section>
+
+  <!-- មេរៀន -->
+  <section class="page" data-page="learn" hidden>
+    <div class="page-head"><h1>មេរៀនទាំងអស់</h1><p class="lead">ជ្រើសរើសមេរៀនដែលអ្នកចង់រៀន</p></div>
+    <div class="kbach" aria-hidden="true"></div>
+    <div id="courseList" class="course-list"></div>
+  </section>
+
+  <!-- ហាត់រៀន -->
+  <section class="page" data-page="practice" hidden>
+    <div class="page-head"><h1>ហាត់រៀន</h1><p class="lead">ហាត់បានច្រើនដងតាមចិត្ត។ បើពិបាក សូមសួរ KELA រកតម្រុយ។</p></div>
+    <div class="kbach" aria-hidden="true"></div>
+    <div class="review" id="reviewCard"></div>
+    <div class="levels" role="group" aria-label="កម្រិត">
+      <span>កម្រិត៖</span>
+      <button class="seg active" data-diff="all" type="button">ទាំងអស់</button>
+      <button class="seg" data-diff="1" type="button">ងាយ</button>
+      <button class="seg" data-diff="2" type="button">មធ្យម</button>
+      <button class="seg" data-diff="3" type="button">ពិបាក</button>
+    </div>
+    <div id="practiceList" class="practice-list"></div>
+  </section>
+
+  <!-- និយាយជាមួយ KELA -->
+  <section class="page page-talk" data-page="talk" hidden>
+    <div class="talk">
+      <div class="talk-kela"><span class="mascot mascot-xl" data-mascot data-mood="happy"></span></div>
+      <div class="talk-chat">
+        <p class="bubble kela-b">សួស្តី! ខ្ញុំឈ្មោះ KELA។ តើអ្នកចង់រៀនអ្វីថ្ងៃនេះ?<small>Hi! What would you like to learn today?</small></p>
+        <p class="bubble kela-b">ចុចប៊ូតុងមីក្រូហ្វូន ហើយសួរខ្ញុំបាន។ ឧទាហរណ៍៖</p>
+        <p class="bubble you-b">តើតម្លៃខ្ទង់ជាអ្វី?</p>
+        <p class="bubble you-b">តើ 1/2 ធំជាង 1/4 ទេ?</p>
+        <div class="talk-action">
+          <button class="mic-btn" id="talkBtn" type="button" aria-label="ចាប់ផ្តើមនិយាយជាមួយ KELA">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <p><b>ចុចដើម្បីនិយាយ</b><small>និយាយ ហើយឈប់បន្តិចពេលនិយាយចប់</small></p>
+        </div>
+        <p class="fine">សំឡេងរបស់អ្នកត្រូវបានដំណើរការនៅលើម៉ាស៊ីនមេនេះ ហើយកម្មវិធីមិនរក្សាទុកវាទេ។ កុំប្រាប់ព័ត៌មានផ្ទាល់ខ្លួន។</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- សមិទ្ធផល -->
+  <section class="page" data-page="progress" hidden>
+    <div class="page-head"><h1>សមិទ្ធផលរបស់ខ្ញុំ</h1><p class="lead">មើលថាអ្នករៀនបានប៉ុន្មានហើយ</p></div>
+    <div class="kbach" aria-hidden="true"></div>
+    <div class="figures" id="statRow"></div>
+    <div class="two">
+      <section><h2 class="h2">មេរៀនតាមប្រធានបទ</h2><div id="worldProgress" class="bars"></div></section>
+      <section><h2 class="h2">សប្តាហ៍នេះ</h2><p class="muted small">ចំនួនសំណួរដែលបានឆ្លើយក្នុងមួយថ្ងៃ</p><div id="activityChart" class="week"></div></section>
+    </div>
+    <section class="medals-wrap"><h2 class="h2">មេដាយ</h2><div id="badgeGrid" class="medals"></div></section>
+    <div class="two">
+      <section><h2 class="h2">ប្រធានបទ</h2><div id="topicList" class="bars"></div></section>
+      <section><h2 class="h2">ការសាកល្បងចុងក្រោយ</h2><div id="recentList" class="rows"></div></section>
+    </div>
+  </section>
+
+  <!-- សម្រាប់មាតាបិតា -->
+  <section class="page page-parent" data-page="parent" hidden>
+    <div class="page-head"><h1>សម្រាប់មាតាបិតា</h1><p class="lead">សេចក្តីសង្ខេបនៃការរៀនរបស់កូនអ្នក នៅលើឧបករណ៍នេះ <small>· Parent overview</small></p></div>
+    <div class="kbach" aria-hidden="true"></div>
+    <div class="figures" id="kpiRow"></div>
+    <div class="two">
+      <section><h2 class="h2">វឌ្ឍនភាពមេរៀន</h2><div id="pCourses" class="bars"></div></section>
+      <section><h2 class="h2">ពិន្ទុសាកល្បង</h2><div id="pScores" class="bars"></div></section>
+    </div>
+    <div class="two">
+      <section><h2 class="h2">ប្រធានបទខ្លាំង</h2><div id="pStrong" class="bars"></div></section>
+      <section><h2 class="h2">ត្រូវហាត់បន្ថែម</h2><div id="pWeak" class="bars"></div></section>
+    </div>
+    <section class="block"><h2 class="h2">អនុសាសន៍ពី KELA</h2><div id="pReco"></div></section>
+    <section class="block"><h2 class="h2">សកម្មភាពថ្មីៗ</h2><div id="pActivity" class="rows"></div></section>
+    <section class="block privacy">
+      <h2 class="h2">ទិន្នន័យ និងឯកជនភាព</h2>
+      <p class="muted">វឌ្ឍនភាព XP និងកាក់ ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ ចម្លើយ តម្រុយ និងរយៈពេលនៃការនិយាយ ត្រូវបានកត់ត្រានៅលើម៉ាស៊ីនមេ KELA ដោយប្រើលេខសម្គាល់ចៃដន្យ គ្មានឈ្មោះ។</p>
+      <button class="btn btn-line danger" id="deleteServerData" type="button">លុបកំណត់ត្រារបស់កូននៅលើម៉ាស៊ីនមេ</button>
+      <p class="muted small" id="deleteStatus" aria-live="polite"></p>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <a href="#/parent" data-nav="parent">សម្រាប់មាតាបិតា</a>
+    <span>KELA · រៀនគណិតវិទ្យាតាមសៀវភៅក្រសួងអប់រំ</span>
+  </footer>
+</main>
+
+<nav class="bottom-nav" aria-label="ម៉ឺនុយ">
+  <a href="#/home" data-nav="home">ទំព័រដើម</a>
+  <a href="#/learn" data-nav="learn">មេរៀន</a>
+  <a href="#/talk" data-nav="talk" class="bn-talk" aria-label="និយាយជាមួយ KELA"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>KELA</span></a>
+  <a href="#/practice" data-nav="practice">ហាត់រៀន</a>
+  <a href="#/progress" data-nav="progress">សមិទ្ធផល</a>
+</nav>
+
+<!-- Lesson / question player -->
+<div id="player" class="player" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <header class="player-top">
+    <button class="icon-btn" id="closeBtn" type="button" aria-label="បិទ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="player-titles"><div class="kicker" id="pUnit"></div><h2 id="pTitle"></h2></div>
+    <button class="ask-btn" data-ask-kela type="button"><span class="mascot mascot-xs" data-mascot data-mood="happy"></span><span>សួរ KELA</span></button>
+  </header>
+  <ol class="stepper" id="stepper" aria-label="ជំហាននៃមេរៀន"></ol>
+
+  <div class="player-body">
+    <div id="stageView" class="stage-view"></div>
+
+    <div id="quizView" class="quiz" hidden>
+      <div class="quiz-head">
+        <span class="q-counter" id="qCounter"></span>
+        <div class="q-dots" id="qDots" aria-hidden="true"></div>
+        <span class="q-score" id="liveScore"></span>
+      </div>
+      <div class="bar"><div class="fill" id="qBar"></div></div>
+
+      <div class="question" id="questionCard">
+        <p class="q-mode" id="qMode"></p>
+        <div class="visual" id="qVisual"></div>
+        <h3 id="qKm"></h3>
+        <p class="q-en" id="qEn"></p>
+        <div class="tools">
+          <button class="tool" id="ttsBtn" type="button"></button>
+          <button class="tool" id="asrBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>និយាយចម្លើយ</button>
+          <button class="tool tool-hint" id="hintBtn" type="button">តម្រុយ</button>
+        </div>
+        <span class="voice-status" id="voiceStatus" aria-live="polite"></span>
+        <div class="hint" id="hintBubble" hidden></div>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback" hidden aria-live="polite">
+        <span class="mascot mascot-sm" data-mascot data-mood="happy" id="fbMascot"></span>
+        <div><b id="fbTitle"></b><p id="fbText"></p></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn btn-soft" id="retryBtn" type="button" hidden>សាកម្តងទៀត</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" hidden>បន្ទាប់</button>
+      </div>
+    </div>
+
+    <div id="resultView" class="result" hidden>
+      <span class="mascot mascot-lg" data-mascot data-mood="cheer" id="rMascot"></span>
+      <div class="stars" id="rStars"></div>
+      <h3 id="rTitle"></h3>
+      <div class="score"><b id="rScore">0</b><span id="rTotal">/ 5</span></div>
+      <p id="rMsg" class="muted"></p>
+      <p class="reward" id="rReward"></p>
+      <div class="new-medals" id="rBadges"></div>
+      <div class="result-actions">
+        <button class="btn btn-line" id="againBtn" type="button"></button>
+        <button class="btn btn-primary" id="homeBtn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="player-nav" id="stageNav">
+    <button class="btn btn-line" id="stagePrev" type="button">ថយក្រោយ</button>
+    <span class="stage-label" id="stageLabel"></span>
+    <button class="btn btn-primary" id="stageNext" type="button">បន្ទាប់</button>
+  </footer>
+</div>
+
+<!-- Profile -->
+<div id="profileDlg" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <form class="sheet-card" id="profileForm">
+    <h2 id="profileTitle">ប្រវត្តិរូបរបស់ខ្ញុំ</h2>
+    <label class="field"><span>ឈ្មោះរបស់ខ្ញុំ</span><input id="profileName" maxlength="24" autocomplete="off" placeholder="សរសេរឈ្មោះរបស់អ្នក"></label>
+    <p class="field-label">ជ្រើសរើសពណ៌</p>
+    <div class="avatar-pick" id="avatarPick"></div>
+    <p class="muted small">រក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។</p>
+    <div class="sheet-actions">
+      <a class="parent-link" href="#/parent" id="profileParent">សម្រាប់មាតាបិតា</a>
+      <button class="btn btn-line" type="button" id="profileCancel">បោះបង់</button>
+      <button class="btn btn-primary" type="submit">រក្សាទុក</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+
+<!-- Voice mode: hands-free spoken conversation with KELA -->
+<div id="voiceMode" class="voice-mode" data-state="off" hidden role="dialog" aria-modal="true" aria-label="និយាយជាមួយ KELA">
+  <header class="vm-top">
+    <b>និយាយជាមួយ KELA</b>
+    <button id="vmEnd" class="icon-btn" type="button" aria-label="បញ្ចប់ការនិយាយ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="vm-center">
+    <button id="vmOrb" class="vm-orb" type="button" aria-label="ចុចដើម្បីឲ្យ KELA ឈប់ ឬដើម្បីនិយាយម្តងទៀត">
+      <span class="vm-ring" aria-hidden="true"></span>
+      <span class="vm-face mascot" data-mascot data-mood="listen" aria-hidden="true"></span>
+    </button>
+    <div class="vm-wave" id="vmWave" aria-hidden="true"></div>
+    <p class="vm-state" aria-live="polite"><span id="vmState"></span><small id="vmStateEn"></small></p>
+    <p class="vm-err" id="vmErrDetail" hidden></p>
+  </div>
+  <div class="vm-captions" id="vmCaptions" hidden>
+    <p class="bubble you-b"><span class="who">អ្នកបាននិយាយ</span><span id="vmYou"></span></p>
+    <p class="bubble kela-b"><span class="who">KELA</span><span id="vmKela"></span></p>
+  </div>
+  <div class="vm-controls">
+    <button id="vmStop" class="btn btn-line" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>ឈប់</button>
+    <button id="vmReplay" class="btn btn-line" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>ស្តាប់ម្តងទៀត</button>
+    <button id="vmRetry" class="btn btn-primary" type="button">សាកម្តងទៀត</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="voice-mode.js"></script>
+</body>
+</html>

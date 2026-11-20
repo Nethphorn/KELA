@@ -1,0 +1,25 @@
+{
+  "teacher": "gemma",
+  "model": "mlx-community/gemma-4-e2b-it-4bit",
+  "adapter": null,
+  "samples": 4,
+  "train": {
+    "n": 231,
+    "improved": 116,
+    "reused": 0,
+    "by_task_improved": {
+      "frustrated": "4/4",
+      "general": "105/108",
+      "personal_info": "3/4",
+      "tired": "4/4"
+    }
+  },
+  "val": {
+    "n": 35,
+    "improved": 18,
+    "reused": 0,
+    "by_task_improved": {
+      "general": "18/19"
+    }
+  }
+}

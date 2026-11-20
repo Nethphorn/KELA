@@ -1,0 +1,1165 @@
+{
+ "_readme": "Hand-edited RAG knowledge cards. Run `node scripts/build-curriculum.mjs` to compute worked examples and leak maps into concepts.json. Khmer text is AI-drafted and awaits native-speaker review. Keep card text free of numbers that are the subject of a bank question, otherwise the card is withheld for that question in hint mode.",
+ "cards": [
+  {
+   "id": "read_number.words",
+   "lesson_id": 1,
+   "topic": "read_number",
+   "objective_ids": [
+    "LO1.1"
+   ],
+   "kind": "concept",
+   "title_en": "Reading numbers from words",
+   "title_km": "អានចំនួនពីពាក្យ",
+   "keywords_en": [
+    "read",
+    "write",
+    "words",
+    "numeral",
+    "say the number",
+    "hundred thousand",
+    "ten thousand",
+    "how do i read",
+    "as a number",
+    "in words",
+    "number words",
+    "written in words",
+    "one hundred thousand"
+   ],
+   "keywords_km": [
+    "អាន",
+    "សរសេរ",
+    "ម៉ឺន",
+    "ពាន់",
+    "រយ",
+    "សែន",
+    "ពាក្យ"
+   ],
+   "summary_en": "A 5-digit number is read from the left: ten-thousands, thousands, hundreds, then the tens and ones. A place that is not said holds 0. Ten ten-thousands make one hundred thousand, called មួយសែន.",
+   "summary_km": "ចំនួនប្រាំខ្ទង់ត្រូវអានពីខាងឆ្វេង៖ ម៉ឺន ពាន់ រយ ដប់ និងឯកតា។ ខ្ទង់ណាដែលមិនបានអាន ខ្ទង់នោះមានលេខ 0។ ដប់ម៉ឺនស្មើមួយសែន។",
+   "worked_example": {
+    "prompt_en": "Which numeral is “forty-one thousand seven hundred six”?",
+    "prompt_km": "សែសិបមួយពាន់ប្រាំពីររយប្រាំមួយ គឺជាចំនួនអ្វី?",
+    "visual": "៤ម៉ឺន ១ពាន់ ៧រយ ប្រាំមួយ"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Say the number out loud, one word at a time. Which words tell you the ten-thousands, thousands and hundreds?",
+     "km": "សូមអានចំនួននោះម្តងមួយពាក្យ។ តើពាក្យមួយណាប្រាប់ពីម៉ឺន ពាន់ និងរយ?"
+    },
+    {
+     "level": 2,
+     "en": "Write one digit for each place from the left: ten-thousands, thousands, hundreds, tens, ones. If a place is not mentioned, write 0 there.",
+     "km": "សរសេរលេខមួយសម្រាប់ខ្ទង់នីមួយៗពីខាងឆ្វេង៖ ម៉ឺន ពាន់ រយ ដប់ ឯកតា។ ខ្ទង់ណាដែលមិនបានអាន សូមសរសេរ 0។"
+    },
+    {
+     "level": 3,
+     "en": "Split the words into parts, turn each part into a number, then add the parts together.",
+     "km": "សូមបំបែកពាក្យជាផ្នែក បម្លែងផ្នែកនីមួយៗជាចំនួន រួចបូកផ្នែកទាំងនោះបញ្ចូលគ្នា។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Dropping a place that is not mentioned, so the number ends up with too few digits.",
+     "km": "ភ្លេចថាខ្ទង់ដែលមិនបានអានមានលេខ 0 ធ្វើឱ្យចំនួនមានខ្ទង់តិចពេក។"
+    }
+   ]
+  },
+  {
+   "id": "sequence.pattern",
+   "lesson_id": 1,
+   "topic": "sequence",
+   "objective_ids": [
+    "LO1.2"
+   ],
+   "kind": "concept",
+   "title_en": "Number patterns",
+   "title_km": "លំនាំនៃចំនួន",
+   "keywords_en": [
+    "pattern",
+    "missing number",
+    "sequence",
+    "fill in",
+    "jump",
+    "skip count",
+    "counting on"
+   ],
+   "keywords_km": [
+    "លំនាំ",
+    "បាត់",
+    "បំពេញ",
+    "ចន្លោះ"
+   ],
+   "summary_en": "In a number pattern, the same amount is added (or taken away) each time. Subtract two neighbouring numbers to find that amount, then use it to find the missing number.",
+   "summary_km": "ក្នុងលំនាំនៃចំនួន យើងបូក (ឬដក) ចំនួនដដែលរាល់ដង។ ដកចំនួនពីរដែលនៅជិតគ្នា ដើម្បីរកចំនួននោះ រួចប្រើវារកចំនួនដែលបាត់។",
+   "worked_example": {
+    "prompt_en": "Fill in the missing number in the pattern.",
+    "prompt_km": "ចូរបំពេញចំនួនដែលបាត់តាមលំនាំ",
+    "visual": "11 000 ; 12 000 ; … ; 14 000"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Look at two numbers that sit next to each other. How much bigger is the second one?",
+     "km": "សូមមើលចំនួនពីរដែលនៅជិតគ្នា។ តើចំនួនទីពីរធំជាងចំនួនទីមួយប៉ុន្មាន?"
+    },
+    {
+     "level": 2,
+     "en": "Check that the same jump works between the other neighbouring numbers too.",
+     "km": "សូមពិនិត្យថាចម្ងាយដដែលនោះក៏ដូចគ្នាចំពោះចំនួនជិតគ្នាផ្សេងទៀតដែរឬទេ។"
+    },
+    {
+     "level": 3,
+     "en": "Start from the number just before the gap and add the jump once. That gives the missing number.",
+     "km": "ចាប់ផ្តើមពីចំនួនមុនចន្លោះទទេ រួចបូកចម្ងាយនោះម្តង។ នោះជាចំនួនដែលបាត់។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Using the wrong jump, or adding the jump twice.",
+     "km": "ប្រើចម្ងាយខុស ឬបូកចម្ងាយពីរដង។"
+    }
+   ],
+   "misconception_codes": [
+    "sequence_wrong_step"
+   ]
+  },
+  {
+   "id": "place_value.places",
+   "lesson_id": 1,
+   "topic": "place_value",
+   "objective_ids": [
+    "LO1.3"
+   ],
+   "kind": "concept",
+   "title_en": "Place value",
+   "title_km": "តម្លៃខ្ទង់",
+   "keywords_en": [
+    "place value",
+    "digit",
+    "worth",
+    "value of the digit",
+    "ones",
+    "tens",
+    "hundreds",
+    "thousands",
+    "ten-thousands",
+    "which place"
+   ],
+   "keywords_km": [
+    "ខ្ទង់",
+    "តម្លៃខ្ទង់",
+    "តម្លៃ",
+    "ឯកតា"
+   ],
+   "summary_en": "In a 5-digit number the places, from right to left, are ones, tens, hundreds, thousands and ten-thousands. A digit is worth the digit times the value of its place: for example, a 4 in the hundreds place is worth four hundreds.",
+   "summary_km": "ក្នុងចំនួនប្រាំខ្ទង់ ខ្ទង់ពីស្តាំទៅឆ្វេងគឺ ឯកតា ដប់ រយ ពាន់ និងម៉ឺន។ តម្លៃរបស់លេខមួយស្មើនឹងលេខនោះគុណនឹងតម្លៃខ្ទង់ ឧទាហរណ៍ លេខ 4 នៅខ្ទង់រយមានតម្លៃបួនរយ។",
+   "worked_example": {
+    "prompt_en": "In 53 214, what is the value of the digit 3 in the thousands place?",
+    "prompt_km": "ក្នុងចំនួន 53 214 តើលេខ 3 នៅខ្ទង់ពាន់មានតម្លៃប៉ុន្មាន?",
+    "visual": "53 214"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Count the places from the right: ones, tens, hundreds, thousands, ten-thousands. Which place is the question asking about?",
+     "km": "សូមរាប់ខ្ទង់ពីខាងស្តាំ៖ ឯកតា ដប់ រយ ពាន់ ម៉ឺន។ តើសំណួរសួរអំពីខ្ទង់មួយណា?"
+    },
+    {
+     "level": 2,
+     "en": "Find the digit that sits in that place. Be careful if the same digit appears twice.",
+     "km": "រកលេខដែលនៅក្នុងខ្ទង់នោះ។ សូមប្រយ័ត្នបើលេខដដែលលេចឡើងពីរដង។"
+    },
+    {
+     "level": 3,
+     "en": "Multiply the digit by the value of its place: one, ten, a hundred, a thousand or ten thousand.",
+     "km": "យកលេខនោះគុណនឹងតម្លៃរបស់ខ្ទង់៖ មួយ ដប់ មួយរយ មួយពាន់ ឬមួយម៉ឺន។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Giving the value of the digit in a different place, or just the digit itself.",
+     "km": "ឆ្លើយតម្លៃរបស់លេខនៅខ្ទង់ផ្សេង ឬឆ្លើយតែលេខនោះផ្ទាល់។"
+    }
+   ],
+   "misconception_codes": [
+    "wrong_place_value"
+   ]
+  },
+  {
+   "id": "place_value.zero",
+   "lesson_id": 1,
+   "topic": "place_value",
+   "objective_ids": [
+    "LO1.3"
+   ],
+   "kind": "pitfall",
+   "title_en": "The digit 0 as a placeholder",
+   "title_km": "លេខ 0 ជាអ្នកកាន់កន្លែងខ្ទង់",
+   "keywords_en": [
+    "zero",
+    "0",
+    "nothing",
+    "empty place",
+    "placeholder"
+   ],
+   "keywords_km": [
+    "សូន្យ",
+    "លេខ 0",
+    "គ្មាន"
+   ],
+   "summary_en": "The digit 0 is a placeholder. It keeps the other digits in the right places and is worth 0. For example, in 50 204 the digit in the thousands place is 0, so there are no thousands.",
+   "summary_km": "លេខ 0 ជាអ្នកកាន់កន្លែងខ្ទង់។ វាធ្វើឱ្យលេខផ្សេងទៀតនៅត្រូវខ្ទង់ ហើយវាមានតម្លៃ 0។ ឧទាហរណ៍ ក្នុង 50 204 លេខនៅខ្ទង់ពាន់គឺ 0 មានន័យថាគ្មានពាន់។",
+   "hints": [
+    {
+     "level": 1,
+     "en": "What does the digit 0 tell us about that place?",
+     "km": "តើលេខ 0 ប្រាប់អ្វីអំពីខ្ទង់នោះ?"
+    },
+    {
+     "level": 2,
+     "en": "A place with 0 has nothing in it. How much is nothing worth?",
+     "km": "ខ្ទង់ដែលមានលេខ 0 គ្មានអ្វីនៅក្នុងនោះទេ។ តើគ្មានអ្វីមានតម្លៃប៉ុន្មាន?"
+    },
+    {
+     "level": 3,
+     "en": "0 times any place value is still 0.",
+     "km": "0 គុណនឹងតម្លៃខ្ទង់ណាក៏នៅតែស្មើ 0 ដែរ។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Thinking a 0 is worth 1 or 10.",
+     "km": "គិតថាលេខ 0 មានតម្លៃ 1 ឬ 10។"
+    }
+   ],
+   "signals": [
+    "zero_digit"
+   ]
+  },
+  {
+   "id": "expanded_form.sum",
+   "lesson_id": 1,
+   "topic": "expanded_form",
+   "objective_ids": [
+    "LO1.4"
+   ],
+   "kind": "concept",
+   "title_en": "Expanded form",
+   "title_km": "ទម្រង់ពង្រាយ",
+   "keywords_en": [
+    "expanded form",
+    "expand",
+    "break apart",
+    "sum of place values",
+    "write as an addition"
+   ],
+   "keywords_km": [
+    "ពង្រាយ",
+    "ទម្រង់ពង្រាយ",
+    "បំបែក"
+   ],
+   "summary_en": "Expanded form writes a number as an addition of the values of its places, starting with the biggest place.",
+   "summary_km": "ទម្រង់ពង្រាយគឺការសរសេរចំនួនជាផលបូកនៃតម្លៃខ្ទង់នីមួយៗ ចាប់ពីខ្ទង់ធំបំផុត។",
+   "worked_example": {
+    "prompt_en": "Write 27 408 in expanded form.",
+    "prompt_km": "ចូរសរសេរចំនួន 27 408 ជាទម្រង់ពង្រាយ",
+    "visual": "27 408"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Write the digits and name each place under them: ten-thousands, thousands, hundreds, tens, ones.",
+     "km": "សរសេរលេខនីមួយៗ រួចដាក់ឈ្មោះខ្ទង់នៅក្រោម៖ ម៉ឺន ពាន់ រយ ដប់ ឯកតា។"
+    },
+    {
+     "level": 2,
+     "en": "For each place, write the digit times its place value. Start from the left.",
+     "km": "សម្រាប់ខ្ទង់នីមួយៗ សរសេរលេខគុណនឹងតម្លៃខ្ទង់ ចាប់ពីខាងឆ្វេង។"
+    },
+    {
+     "level": 3,
+     "en": "Join the five values with + signs, then check each part against the options.",
+     "km": "ភ្ជាប់តម្លៃទាំងប្រាំដោយសញ្ញា + រួចផ្ទៀងផ្ទាត់ផ្នែកនីមួយៗនឹងជម្រើស។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Mixing up the places of two digits, or writing a digit without its place value (5 instead of 50).",
+     "km": "ដាក់លេខច្រលំខ្ទង់ ឬសរសេរលេខដោយគ្មានតម្លៃខ្ទង់ (ឧទាហរណ៍ 5 ជំនួស 50)។"
+    }
+   ],
+   "misconception_codes": [
+    "expanded_part_wrong"
+   ]
+  },
+  {
+   "id": "expanded_form.zero",
+   "lesson_id": 1,
+   "topic": "expanded_form",
+   "objective_ids": [
+    "LO1.4"
+   ],
+   "kind": "pitfall",
+   "title_en": "Zeros in expanded form",
+   "title_km": "លេខ 0 ក្នុងទម្រង់ពង្រាយ",
+   "keywords_en": [
+    "zero in expanded form",
+    "0 in the number",
+    "missing place",
+    "skipped place"
+   ],
+   "keywords_km": [
+    "សូន្យ",
+    "លេខ 0"
+   ],
+   "summary_en": "When a place holds 0, it still counts as a part worth 0 in expanded form. Keep all five places so nothing is missed.",
+   "summary_km": "ពេលខ្ទង់មួយមានលេខ 0 វានៅតែជាផ្នែកមួយដែលមានតម្លៃ 0 ក្នុងទម្រង់ពង្រាយ។ ត្រូវរក្សាទុកខ្ទង់ទាំងប្រាំ កុំឱ្យខ្វះ។",
+   "worked_example": {
+    "prompt_en": "Write 50 204 in expanded form.",
+    "prompt_km": "ចូរសរសេរចំនួន 50 204 ជាទម្រង់ពង្រាយ",
+    "visual": "50 204"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "How many places does a 5-digit number have? Does your answer have that many parts?",
+     "km": "ចំនួនប្រាំខ្ទង់មានប៉ុន្មានខ្ទង់? តើចម្លើយរបស់អ្នកមានប៉ុន្មានផ្នែក?"
+    },
+    {
+     "level": 2,
+     "en": "Find the places where the digit is 0. What should you write for them?",
+     "km": "រកខ្ទង់ដែលមានលេខ 0។ តើត្រូវសរសេរអ្វីសម្រាប់ខ្ទង់ទាំងនោះ?"
+    },
+    {
+     "level": 3,
+     "en": "Write 0 for each place that holds the digit 0.",
+     "km": "សរសេរ 0 សម្រាប់ខ្ទង់នីមួយៗដែលមានលេខ 0។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Skipping the zero places, or giving a 0 place the value of its neighbour.",
+     "km": "រំលងខ្ទង់ដែលមានលេខ 0 ឬយកតម្លៃខ្ទង់ជិតខាងមកដាក់ខុស។"
+    }
+   ],
+   "signals": [
+    "zero_in_expanded"
+   ]
+  },
+  {
+   "id": "compare.digits",
+   "lesson_id": 1,
+   "topic": "compare",
+   "objective_ids": [
+    "LO1.5"
+   ],
+   "kind": "concept",
+   "title_en": "Comparing numbers",
+   "title_km": "ការប្រៀបធៀបចំនួន",
+   "keywords_en": [
+    "compare",
+    "bigger",
+    "smaller",
+    "greater",
+    "less than",
+    "greater than",
+    "equal",
+    "symbol",
+    "which is more"
+   ],
+   "keywords_km": [
+    "ប្រៀបធៀប",
+    "ធំជាង",
+    "តូចជាង",
+    "ស្មើ",
+    "សញ្ញា"
+   ],
+   "summary_en": "To compare two numbers, first count their digits: the number with more digits is bigger. If both have the same number of digits, compare digit by digit from the left until they are different. The open side of > or < faces the bigger number.",
+   "summary_km": "ដើម្បីប្រៀបធៀបចំនួនពីរ សូមរាប់ខ្ទង់ជាមុន៖ ចំនួនដែលមានខ្ទង់ច្រើនជាងគឺធំជាង។ បើចំនួនខ្ទង់ស្មើគ្នា សូមប្រៀបធៀបលេខម្តងមួយខ្ទង់ពីខាងឆ្វេង រហូតដល់ខ្ទង់ដែលខុសគ្នា។ ផ្នែកបើកធំនៃសញ្ញា > ឬ < បែរទៅរកចំនួនធំជាង។",
+   "worked_example": {
+    "prompt_en": "Compare 54 321 and 54 231.",
+    "prompt_km": "ចូរប្រៀបធៀបចំនួន 54 321 និង 54 231",
+    "visual": "54 321  ?  54 231"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "How many digits does each number have?",
+     "km": "តើចំនួននីមួយៗមានប៉ុន្មានខ្ទង់?"
+    },
+    {
+     "level": 2,
+     "en": "If they have the same number of digits, look at the left-most digits first. Are they the same?",
+     "km": "បើចំនួនខ្ទង់ស្មើគ្នា សូមមើលលេខខាងឆ្វេងបំផុតជាមុន។ តើវាដូចគ្នាឬទេ?"
+    },
+    {
+     "level": 3,
+     "en": "Move right until you find the first place where the digits are different. The bigger digit there tells you which number is bigger.",
+     "km": "បន្តទៅខាងស្តាំរហូតដល់ខ្ទង់ដំបូងដែលលេខខុសគ្នា។ លេខធំជាងនៅទីនោះប្រាប់ថាចំនួនមួយណាធំជាង។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Comparing from the right instead of the left, or mixing up which way < and > point.",
+     "km": "ប្រៀបធៀបពីខាងស្តាំជំនួសឱ្យខាងឆ្វេង ឬច្រលំទិសនៃសញ្ញា < និង >។"
+    }
+   ],
+   "misconception_codes": [
+    "compare_wrong_symbol"
+   ]
+  },
+  {
+   "id": "order.method",
+   "lesson_id": 1,
+   "topic": "order",
+   "objective_ids": [
+    "LO1.6"
+   ],
+   "kind": "concept",
+   "title_en": "Ordering numbers",
+   "title_km": "ការរៀបចំនួនតាមលំដាប់",
+   "keywords_en": [
+    "order",
+    "arrange",
+    "sort",
+    "smallest to biggest",
+    "biggest to smallest",
+    "ascending",
+    "descending",
+    "least to greatest"
+   ],
+   "keywords_km": [
+    "រៀប",
+    "លំដាប់",
+    "ពីតូចទៅធំ",
+    "ពីធំទៅតូច"
+   ],
+   "summary_en": "To put numbers in order, compare them two at a time. Find the smallest (or the biggest) first, then the next one. 'Smallest to biggest' starts with the smallest number; 'biggest to smallest' starts with the biggest.",
+   "summary_km": "ដើម្បីរៀបចំនួនតាមលំដាប់ សូមប្រៀបធៀបចំនួនម្តងពីរ។ រកចំនួនតូចបំផុត (ឬធំបំផុត) ជាមុន រួចរកចំនួនបន្ទាប់។ 'ពីតូចទៅធំ' ចាប់ផ្តើមពីចំនួនតូចបំផុត ហើយ 'ពីធំទៅតូច' ចាប់ផ្តើមពីចំនួនធំបំផុត។",
+   "worked_example": {
+    "prompt_en": "Order 12 560 ; 9 875 ; 12 506 from smallest to biggest.",
+    "prompt_km": "ចូររៀបចំនួន 12 560 ; 9 875 ; 12 506 តាមលំដាប់ពីតូចទៅធំ",
+    "visual": "12 560  9 875  12 506"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Which direction does the question ask for: smallest to biggest, or biggest to smallest?",
+     "km": "សំណួរសុំលំដាប់បែបណា៖ ពីតូចទៅធំ ឬពីធំទៅតូច?"
+    },
+    {
+     "level": 2,
+     "en": "Compare the numbers two at a time. Which one has the fewest digits?",
+     "km": "ប្រៀបធៀបចំនួនម្តងពីរ។ តើចំនួនមួយណាមានខ្ទង់តិចជាងគេ?"
+    },
+    {
+     "level": 3,
+     "en": "Find the first number in the order, then find the next one from the numbers that are left.",
+     "km": "រកចំនួនទីមួយតាមលំដាប់ រួចរកចំនួនបន្ទាប់ពីចំនួនដែលនៅសល់។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Reading the direction backwards, or comparing only the first digits when the numbers have different lengths.",
+     "km": "អានទិសដៅលំដាប់ផ្ទុយ ឬប្រៀបធៀបតែលេខខាងមុខ ទាំងដែលចំនួនមានចំនួនខ្ទង់ខុសគ្នា។"
+    }
+   ]
+  },
+  {
+   "id": "rounding.rule",
+   "lesson_id": 1,
+   "topic": "rounding",
+   "objective_ids": [
+    "LO1.7"
+   ],
+   "kind": "concept",
+   "title_en": "Rounding: look one place to the right",
+   "title_km": "ការបង្គត់៖ មើលខ្ទង់ខាងស្តាំ",
+   "keywords_en": [
+    "round",
+    "rounding",
+    "nearest",
+    "estimate",
+    "round up",
+    "round down",
+    "approximately"
+   ],
+   "keywords_km": [
+    "បង្គត់",
+    "ជិតបំផុត",
+    "ឡើង",
+    "ចុះ",
+    "ប្រហែល"
+   ],
+   "summary_en": "To round to a place, look at the digit one place to the right. If it is 0 to 4, round down: keep the digit in the rounding place. If it is 5 to 9, round up: add 1 to the digit in the rounding place. Every place to the right becomes 0.",
+   "summary_km": "ដើម្បីបង្គត់ត្រឹមខ្ទង់មួយ សូមមើលលេខនៅខ្ទង់ខាងស្តាំរបស់វា។ បើជាលេខ 0 ដល់ 4 សូមបង្គត់ចុះ៖ រក្សាលេខនៅខ្ទង់ដែលបង្គត់ឱ្យនៅដដែល។ បើជាលេខ 5 ដល់ 9 សូមបង្គត់ឡើង៖ បូក 1 ទៅលេខនៅខ្ទង់ដែលបង្គត់។ ខ្ទង់ទាំងអស់ខាងស្តាំក្លាយជា 0។",
+   "worked_example": {
+    "prompt_en": "Round 52 480 to the nearest thousand.",
+    "prompt_km": "ចូរបង្គត់ចំនួន 52 480 ត្រឹមខ្ទង់ពាន់",
+    "visual": "52 480"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Which place does the question want you to round to? Circle that digit.",
+     "km": "សំណួរសុំឱ្យបង្គត់ត្រឹមខ្ទង់មួយណា? សូមគូសរង្វង់លើលេខនៅខ្ទង់នោះ។"
+    },
+    {
+     "level": 2,
+     "en": "Now look at the digit just to the right of it. Is it 0–4 or 5–9?",
+     "km": "ឥឡូវមើលលេខដែលនៅខាងស្តាំវាភ្លាម។ តើវាស្ថិតក្នុង 0–4 ឬ 5–9?"
+    },
+    {
+     "level": 3,
+     "en": "If it is 0–4, keep your digit and turn everything to its right into 0. If it is 5–9, add 1 to your digit first, then turn everything to its right into 0.",
+     "km": "បើជា 0–4 រក្សាលេខរបស់អ្នកឱ្យនៅដដែល រួចធ្វើឱ្យខ្ទង់ខាងស្តាំទាំងអស់ជា 0។ បើជា 5–9 សូមបូក 1 ទៅលេខរបស់អ្នកជាមុន រួចធ្វើឱ្យខ្ទង់ខាងស្តាំទាំងអស់ជា 0។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Looking at the rounding digit itself instead of the digit to its right.",
+     "km": "មើលលេខនៅខ្ទង់ដែលត្រូវបង្គត់ ជំនួសឱ្យលេខនៅខាងស្តាំវា។"
+    }
+   ],
+   "misconception_codes": [
+    "rounded_down_instead_of_up",
+    "rounded_up_instead_of_down",
+    "not_rounded"
+   ]
+  },
+  {
+   "id": "rounding.places",
+   "lesson_id": 1,
+   "topic": "rounding",
+   "objective_ids": [
+    "LO1.7"
+   ],
+   "kind": "pitfall",
+   "title_en": "Which place am I rounding to?",
+   "title_km": "តើខ្ញុំបង្គត់ត្រឹមខ្ទង់មួយណា?",
+   "keywords_en": [
+    "nearest ten",
+    "nearest hundred",
+    "nearest thousand",
+    "nearest ten-thousand",
+    "which digit do i look at",
+    "wrong place"
+   ],
+   "keywords_km": [
+    "ត្រឹមខ្ទង់ដប់",
+    "ត្រឹមខ្ទង់រយ",
+    "ត្រឹមខ្ទង់ពាន់",
+    "ត្រឹមខ្ទង់ម៉ឺន",
+    "ត្រឹមខ្ទង់"
+   ],
+   "summary_en": "'Nearest ten' means the answer ends in 0, 'nearest hundred' ends in 00, 'nearest thousand' in 000 and 'nearest ten-thousand' in 0 000. The rounding place decides which digit you check: tens → look at the ones, hundreds → the tens, thousands → the hundreds, ten-thousands → the thousands.",
+   "summary_km": "'ត្រឹមខ្ទង់ដប់' មានន័យថាចម្លើយបញ្ចប់ដោយ 0 'ត្រឹមខ្ទង់រយ' បញ្ចប់ដោយ 00 'ត្រឹមខ្ទង់ពាន់' បញ្ចប់ដោយ 000 ហើយ 'ត្រឹមខ្ទង់ម៉ឺន' បញ្ចប់ដោយ 0 000។ ខ្ទង់ដែលបង្គត់កំណត់ថាត្រូវមើលលេខមួយណា៖ ខ្ទង់ដប់មើលឯកតា ខ្ទង់រយមើលដប់ ខ្ទង់ពាន់មើលរយ ខ្ទង់ម៉ឺនមើលពាន់។",
+   "hints": [
+    {
+     "level": 1,
+     "en": "Say the rounding place in your own words. How many zeros should your answer end with?",
+     "km": "សូមនិយាយខ្ទង់ដែលត្រូវបង្គត់ជាពាក្យរបស់អ្នក។ តើចម្លើយរបស់អ្នកគួរបញ្ចប់ដោយលេខ 0 ប៉ុន្មាន?"
+    },
+    {
+     "level": 2,
+     "en": "Match the rounding place to the digit you must look at: tens → ones, hundreds → tens, thousands → hundreds, ten-thousands → thousands.",
+     "km": "ផ្គូផ្គងខ្ទង់ដែលបង្គត់ជាមួយលេខដែលត្រូវមើល៖ ដប់ → ឯកតា រយ → ដប់ ពាន់ → រយ ម៉ឺន → ពាន់។"
+    },
+    {
+     "level": 3,
+     "en": "Check your answer: it must end in the right number of zeros for the place you rounded to.",
+     "km": "សូមពិនិត្យចម្លើយ៖ វាត្រូវបញ្ចប់ដោយចំនួនលេខ 0 ត្រឹមត្រូវតាមខ្ទង់ដែលអ្នកបានបង្គត់។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Rounding to a different place than the one asked, for example to the nearest hundred when the question says thousand.",
+     "km": "បង្គត់ត្រឹមខ្ទង់ផ្សេងពីដែលសំណួរសុំ ឧទាហរណ៍ បង្គត់ត្រឹមខ្ទង់រយ ទាំងដែលសំណួរសុំខ្ទង់ពាន់។"
+    }
+   ],
+   "misconception_codes": [
+    "wrong_place"
+   ]
+  },
+  {
+   "id": "rounding.carry",
+   "lesson_id": 1,
+   "topic": "rounding",
+   "objective_ids": [
+    "LO1.7"
+   ],
+   "kind": "pitfall",
+   "title_en": "Rounding up past a 9",
+   "title_km": "បង្គត់ឡើងពេលជួបលេខ 9",
+   "keywords_en": [
+    "carry",
+    "carrying",
+    "nine",
+    "9",
+    "rounds to 100 000",
+    "next place",
+    "tens of thousands roll over"
+   ],
+   "keywords_km": [
+    "ដាក់បន្ត",
+    "លេខ 9",
+    "បន្ត"
+   ],
+   "summary_en": "When you round up and the digit in the rounding place is 9, adding 1 makes 10: write 0 and carry 1 to the next place on the left. For example, 1 960 rounded to the nearest hundred is 2 000.",
+   "summary_km": "ពេលបង្គត់ឡើង ហើយលេខនៅខ្ទង់ដែលបង្គត់ជា 9 ការបូក 1 ធ្វើឱ្យវាក្លាយជា 10៖ សរសេរ 0 រួចបូក 1 ទៅខ្ទង់ខាងឆ្វេង។ ឧទាហរណ៍ 1 960 បង្គត់ត្រឹមខ្ទង់រយ ស្មើ 2 000។",
+   "worked_example": {
+    "prompt_en": "Round 1 960 to the nearest hundred.",
+    "prompt_km": "ចូរបង្គត់ចំនួន 1 960 ត្រឹមខ្ទង់រយ",
+    "visual": "1 960"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Is the digit in your rounding place a 9?",
+     "km": "តើលេខនៅខ្ទង់ដែលអ្នកបង្គត់ជា 9 ដែរឬទេ?"
+    },
+    {
+     "level": 2,
+     "en": "What is 9 + 1? Which digit do you write, and where does the extra 1 go?",
+     "km": "9 + 1 ស្មើប៉ុន្មាន? តើត្រូវសរសេរលេខអ្វី ហើយលេខ 1 ដែលលើសត្រូវទៅឯណា?"
+    },
+    {
+     "level": 3,
+     "en": "Write 0 in the rounding place and add 1 to the place on its left. If that place is also 9, carry again.",
+     "km": "សរសេរ 0 នៅខ្ទង់ដែលបង្គត់ ហើយបូក 1 ទៅខ្ទង់ខាងឆ្វេងវា។ បើខ្ទង់នោះក៏ជា 9 ដែរ សូមដាក់បន្តទៀត។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Writing 10 in a single place, or forgetting to add the carried 1.",
+     "km": "សរសេរ 10 ក្នុងខ្ទង់តែមួយ ឬភ្លេចបូក 1 ដែលបានដាក់បន្ត។"
+    }
+   ],
+   "signals": [
+    "carry"
+   ]
+  },
+  {
+   "id": "addition.basic",
+   "lesson_id": 3,
+   "topic": "addition",
+   "objective_ids": [
+    "LO3.1"
+   ],
+   "kind": "concept",
+   "title_en": "Adding two small numbers",
+   "title_km": "ការបូកចំនួនតូចពីរ",
+   "keywords_en": [
+    "add",
+    "addition",
+    "plus",
+    "sum",
+    "total",
+    "how many altogether"
+   ],
+   "keywords_km": [
+    "បូក",
+    "ផលបូក",
+    "ទាំងអស់"
+   ],
+   "summary_en": "Addition puts two groups together. Start from the bigger number and count on.",
+   "summary_km": "ប្រមាណវិធីបូកគឺការបញ្ចូលក្រុមពីរចូលគ្នា។ សូមចាប់ផ្តើមពីចំនួនធំជាង រួចរាប់បន្ថែម។",
+   "worked_example": {
+    "prompt_en": "4 + 5 = ?",
+    "prompt_km": "៤ + ៥ = ?",
+    "visual": "៤ + ៥"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Which number is bigger? Start counting from there.",
+     "km": "តើចំនួនមួយណាធំជាង? សូមចាប់ផ្តើមរាប់ពីនោះ។"
+    },
+    {
+     "level": 2,
+     "en": "Count on the smaller number, one step at a time, using your fingers or objects.",
+     "km": "សូមរាប់បន្ថែមចំនួនតូចជាង ម្តងមួយៗ ដោយប្រើម្រាមដៃ ឬវត្ថុ។"
+    },
+    {
+     "level": 3,
+     "en": "Count the objects in both groups together.",
+     "km": "រាប់វត្ថុទាំងអស់ក្នុងក្រុមទាំងពីរបញ្ចូលគ្នា។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Counting the starting number twice.",
+     "km": "រាប់ចំនួនចាប់ផ្តើមពីរដង។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_compare.same_denominator",
+   "lesson_id": 2,
+   "topic": "fraction_compare",
+   "objective_ids": [
+    "LO2.1"
+   ],
+   "kind": "concept",
+   "title_en": "Comparing fractions with the same denominator",
+   "title_km": "ការប្រៀបធៀបប្រភាគដែលមានភាគបែងដូចគ្នា",
+   "keywords_en": [
+    "compare fractions",
+    "bigger fraction",
+    "smaller fraction",
+    "which fraction is bigger",
+    "numerator",
+    "what is a fraction"
+   ],
+   "keywords_km": [
+    "ប្រភាគ",
+    "ប្រៀបធៀបប្រភាគ",
+    "ប្រភាគណាធំជាង",
+    "ភាគយក",
+    "ប្រភាគគឺជាអ្វី"
+   ],
+   "misconception_codes": [
+    "fraction_compare_wrong_symbol"
+   ],
+   "summary_en": "A fraction has a numerator on top and a denominator below. When two fractions have the same denominator, the one with the bigger numerator is bigger. Equal numerators mean the fractions are equal.",
+   "summary_km": "ប្រភាគមានភាគយកនៅខាងលើ និងភាគបែងនៅខាងក្រោម។ បើប្រភាគពីរមានភាគបែងដូចគ្នា ប្រភាគណាមានភាគយកធំជាង ប្រភាគនោះធំជាង។ បើភាគយកស្មើគ្នា ប្រភាគទាំងពីរស្មើគ្នា។",
+   "worked_example": {
+    "prompt_en": "Compare 2/5 and 4/5.",
+    "prompt_km": "តើសញ្ញាណាមួយត្រូវបំពេញចន្លោះ ៖ 2/5 ▢ 4/5 ?",
+    "visual": "2/5 ▢ 4/5"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Look at the bottom numbers first. Are the denominators the same?",
+     "km": "សូមមើលលេខខាងក្រោមជាមុន។ តើភាគបែងដូចគ្នាទេ?"
+    },
+    {
+     "level": 2,
+     "en": "The denominators are the same, so only the numerators decide. Which numerator is bigger?",
+     "km": "ភាគបែងដូចគ្នា ដូច្នេះមើលតែភាគយក។ តើភាគយកមួយណាធំជាង?"
+    },
+    {
+     "level": 3,
+     "en": "The fraction with the bigger numerator gets the open side of the sign: bigger > smaller.",
+     "km": "ប្រភាគដែលមានភាគយកធំជាង នៅខាងមាត់បើកនៃសញ្ញា៖ ធំ > តូច។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Pointing the sign the wrong way: the open side faces the bigger fraction.",
+     "km": "ដាក់សញ្ញាបញ្ច្រាស៖ មាត់បើកនៃសញ្ញាត្រូវបែរទៅរកប្រភាគធំជាង។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_order.numerators",
+   "lesson_id": 2,
+   "topic": "fraction_order",
+   "objective_ids": [
+    "LO2.2"
+   ],
+   "kind": "concept",
+   "title_en": "Ordering fractions with the same denominator",
+   "title_km": "ការរៀបលំដាប់ប្រភាគដែលមានភាគបែងដូចគ្នា",
+   "keywords_en": [
+    "order fractions",
+    "arrange fractions",
+    "fractions in order",
+    "fractions from smallest"
+   ],
+   "keywords_km": [
+    "ប្រភាគ",
+    "រៀបលំដាប់ប្រភាគ",
+    "លំដាប់ប្រភាគ"
+   ],
+   "misconception_codes": [
+    "fraction_order_reversed",
+    "fraction_order_wrong"
+   ],
+   "summary_en": "When all the fractions have the same denominator, order them by their numerators. Smallest to biggest starts with the smallest numerator; biggest to smallest starts with the biggest.",
+   "summary_km": "បើប្រភាគទាំងអស់មានភាគបែងដូចគ្នា សូមរៀបតាមភាគយក។ ពីតូចទៅធំ ចាប់ផ្តើមពីភាគយកតូចបំផុត ពីធំទៅតូច ចាប់ផ្តើមពីភាគយកធំបំផុត។",
+   "worked_example": {
+    "prompt_en": "Order 4/9 ; 1/9 ; 7/9 from smallest to biggest.",
+    "prompt_km": "រៀបលំដាប់ប្រភាគពីតូចទៅធំ ៖ 4/9 ; 1/9 ; 7/9",
+    "visual": "4/9 ; 1/9 ; 7/9"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Check the denominators. If they are all the same, you only need the numerators.",
+     "km": "សូមពិនិត្យភាគបែង។ បើដូចគ្នាទាំងអស់ អ្នកត្រូវការតែភាគយកប៉ុណ្ណោះ។"
+    },
+    {
+     "level": 2,
+     "en": "Write just the numerators and put them in order first.",
+     "km": "សរសេរតែភាគយក ហើយរៀបវាតាមលំដាប់ជាមុនសិន។"
+    },
+    {
+     "level": 3,
+     "en": "Read the question again: does it ask smallest to biggest, or biggest to smallest?",
+     "km": "អានសំណួរម្តងទៀត៖ តើសុំពីតូចទៅធំ ឬពីធំទៅតូច?"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Putting the fractions in the opposite order to the one the question asks for.",
+     "km": "រៀបប្រភាគតាមលំដាប់បញ្ច្រាសនឹងអ្វីដែលសំណួរសុំ។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_equivalent.same_number",
+   "lesson_id": 2,
+   "topic": "fraction_equivalent",
+   "objective_ids": [
+    "LO2.3"
+   ],
+   "kind": "concept",
+   "title_en": "Equal (equivalent) fractions",
+   "title_km": "ប្រភាគស្មើគ្នា",
+   "keywords_en": [
+    "equivalent",
+    "equal fractions",
+    "equivalent fractions",
+    "same as a half",
+    "missing numerator"
+   ],
+   "keywords_km": [
+    "ប្រភាគ",
+    "ប្រភាគស្មើគ្នា",
+    "ស្មើនឹងប្រភាគ",
+    "ភាគបែង"
+   ],
+   "misconception_codes": [
+    "fraction_not_equivalent"
+   ],
+   "summary_en": "Two fractions are equal when you multiply or divide the numerator and the denominator by the same number. Find how the denominator changed, then do the same to the numerator.",
+   "summary_km": "ប្រភាគពីរស្មើគ្នា ពេលយើងគុណ ឬចែកភាគយក និងភាគបែងនឹងចំនួនដូចគ្នា។ រកមើលថាភាគបែងប្តូរយ៉ាងដូចម្តេច រួចធ្វើដូចគ្នាចំពោះភាគយក។",
+   "worked_example": {
+    "prompt_en": "Fill in the blank: 1/3 = ?/6.",
+    "prompt_km": "បំពេញចន្លោះ ៖ 1/3 = ?/6",
+    "visual": "1/3 = ?/6"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Look at the two denominators. What number takes the first one to the second?",
+     "km": "សូមមើលភាគបែងទាំងពីរ។ តើចំនួនអ្វីប្តូរភាគបែងទីមួយទៅជាភាគបែងទីពីរ?"
+    },
+    {
+     "level": 2,
+     "en": "Did the denominator get multiplied or divided? By how much?",
+     "km": "តើភាគបែងត្រូវបានគុណ ឬចែក? នឹងចំនួនប៉ុន្មាន?"
+    },
+    {
+     "level": 3,
+     "en": "Do exactly the same thing to the numerator.",
+     "km": "ធ្វើដូចគ្នាទាំងស្រុងចំពោះភាគយក។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Changing only the denominator and keeping the same numerator.",
+     "km": "ប្តូរតែភាគបែង ហើយទុកភាគយកនៅដដែល។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_add_sub.same_denominator",
+   "lesson_id": 2,
+   "topic": "fraction_add_sub",
+   "objective_ids": [
+    "LO2.4"
+   ],
+   "kind": "concept",
+   "title_en": "Adding and subtracting fractions with the same denominator",
+   "title_km": "ការបូក និងដកប្រភាគដែលមានភាគបែងដូចគ្នា",
+   "keywords_en": [
+    "add fractions",
+    "subtract fractions",
+    "adding fractions",
+    "subtracting fractions",
+    "fraction plus",
+    "fraction minus"
+   ],
+   "keywords_km": [
+    "ប្រភាគ",
+    "បូកប្រភាគ",
+    "ដកប្រភាគ",
+    "ភាគបែងដូចគ្នា"
+   ],
+   "summary_en": "When the denominators are the same, add or subtract only the numerators. The denominator stays the same, because the size of each part does not change.",
+   "summary_km": "បើភាគបែងដូចគ្នា យើងបូក ឬដកតែភាគយកប៉ុណ្ណោះ។ ភាគបែងនៅដដែល ព្រោះទំហំនៃចំណែកនីមួយៗមិនប្តូរទេ។",
+   "worked_example": {
+    "prompt_en": "1/6 + 4/6 = ?",
+    "prompt_km": "គណនា ៖ 1/6 + 4/6 = ?",
+    "visual": "1/6 + 4/6"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Are the denominators the same? Then the denominator of the answer is the same too.",
+     "km": "តើភាគបែងដូចគ្នាទេ? បើដូចគ្នា ភាគបែងនៃចម្លើយក៏ដូចគ្នាដែរ។"
+    },
+    {
+     "level": 2,
+     "en": "Now work only with the top numbers.",
+     "km": "ឥឡូវគណនាតែលេខខាងលើប៉ុណ្ណោះ។"
+    },
+    {
+     "level": 3,
+     "en": "Add or subtract the numerators, then write the result over the same denominator.",
+     "km": "បូក ឬដកភាគយក រួចសរសេរលទ្ធផលលើភាគបែងដដែល។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Adding the denominators as well as the numerators.",
+     "km": "បូកភាគបែងផង ក្រៅពីភាគយក។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_add_sub.keep_denominator",
+   "lesson_id": 2,
+   "topic": "fraction_add_sub",
+   "objective_ids": [
+    "LO2.4"
+   ],
+   "kind": "pitfall",
+   "title_en": "Keep the denominator",
+   "title_km": "រក្សាភាគបែងដដែល",
+   "keywords_en": [
+    "denominator",
+    "bottom number"
+   ],
+   "keywords_km": [
+    "ភាគបែង",
+    "លេខខាងក្រោម"
+   ],
+   "misconception_codes": [
+    "added_denominators",
+    "subtracted_denominators",
+    "added_instead_of_subtracted"
+   ],
+   "summary_en": "The denominator tells how many equal parts make the whole. Adding or subtracting parts never changes that, so the denominator is not added or subtracted, and it can never become 0.",
+   "summary_km": "ភាគបែងប្រាប់ថាទាំងមូលមានចំណែកស្មើគ្នាប៉ុន្មាន។ ការបូក ឬដកចំណែកមិនប្តូរចំនួននោះទេ ដូច្នេះយើងមិនបូក ឬដកភាគបែង ហើយភាគបែងមិនអាចជា 0 ទេ។",
+   "hints": [
+    {
+     "level": 1,
+     "en": "How many equal parts is the whole cut into? Does that change?",
+     "km": "តើទាំងមូលចែកជាចំណែកស្មើគ្នាប៉ុន្មាន? តើវាប្តូរទេ?"
+    },
+    {
+     "level": 2,
+     "en": "Leave the denominator alone and look only at the numerators.",
+     "km": "ទុកភាគបែងនៅដដែល ហើយមើលតែភាគយក។"
+    },
+    {
+     "level": 3,
+     "en": "Check the sign: + means add the numerators, − means take away.",
+     "km": "ពិនិត្យសញ្ញា៖ + មានន័យថាបូកភាគយក − មានន័យថាដកចេញ។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Subtracting the denominators and getting 0 at the bottom.",
+     "km": "ដកភាគបែង ហើយបាន 0 នៅខាងក្រោម។"
+    },
+    {
+     "en": "Adding the numerators when the sign says subtract.",
+     "km": "បូកភាគយក ទោះបីសញ្ញាប្រាប់ឲ្យដក។"
+    }
+   ]
+  },
+  {
+   "id": "fraction_word.whole",
+   "lesson_id": 2,
+   "topic": "fraction_word",
+   "objective_ids": [
+    "LO2.5"
+   ],
+   "kind": "concept",
+   "title_en": "Fraction word problems",
+   "title_km": "ចំណោទប្រភាគ",
+   "keywords_en": [
+    "word problem",
+    "what is left",
+    "fraction is left",
+    "the whole",
+    "equal pieces",
+    "equal parts"
+   ],
+   "keywords_km": [
+    "ចំណោទប្រភាគ",
+    "នៅសល់",
+    "ទាំងមូល",
+    "ចំណែកស្មើគ្នា",
+    "ប្រភាគ"
+   ],
+   "misconception_codes": [
+    "gave_away_not_left",
+    "whole_not_subtracted"
+   ],
+   "summary_en": "In a word problem, the whole cut into equal parts is the denominator over itself, for example eight eighths. To find what is left, add the parts given away and take them from the whole. To find a total, add the parts.",
+   "summary_km": "ក្នុងចំណោទ ទាំងមូលដែលចែកជាចំណែកស្មើគ្នា គឺភាគបែងលើភាគបែង ឧទាហរណ៍ ប្រាំបីភាគប្រាំបី។ ដើម្បីរកចំណែកនៅសល់ បូកចំណែកដែលឲ្យទៅ រួចដកចេញពីទាំងមូល។ ដើម្បីរកសរុប បូកចំណែកទាំងអស់។",
+   "worked_example": {
+    "prompt_en": "A pizza is cut into 5 equal pieces: Dara eats 1/5 and Sophy eats 2/5. What fraction is left?",
+    "prompt_km": "នំភីហ្សាមួយចែកជា 5 ចំណែកស្មើគ្នា ដារ៉ាញ៉ាំ 1/5 និងសុភីញ៉ាំ 2/5 ។ តើនៅសល់ប៉ុន្មានភាគ ?",
+    "visual": "1/5 ; 2/5"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "How many equal parts is the whole? Write the whole as a fraction.",
+     "km": "តើទាំងមូលមានចំណែកស្មើគ្នាប៉ុន្មាន? សរសេរទាំងមូលជាប្រភាគ។"
+    },
+    {
+     "level": 2,
+     "en": "Does the question ask what is left, or how much altogether?",
+     "km": "តើសំណួរសួររកចំណែកនៅសល់ ឬសរុបទាំងអស់?"
+    },
+    {
+     "level": 3,
+     "en": "Add the parts first. If it asks what is left, take that from the whole.",
+     "km": "បូកចំណែកទាំងនោះជាមុន។ បើសួររកនៅសល់ ដកវាចេញពីទាំងមូល។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Giving the part that was given away instead of the part that is left.",
+     "km": "ឆ្លើយចំណែកដែលឲ្យទៅ ជំនួសចំណែកដែលនៅសល់។"
+    }
+   ]
+  },
+  {
+   "id": "addition.columns",
+   "lesson_id": 3,
+   "topic": "addition",
+   "objective_ids": [
+    "LO3.1"
+   ],
+   "kind": "concept",
+   "title_en": "Adding big numbers in columns",
+   "title_km": "ការបូកចំនួនធំៗតាមជួរឈរ",
+   "keywords_en": [
+    "add big numbers",
+    "column addition",
+    "add in columns",
+    "line up",
+    "carry over"
+   ],
+   "keywords_km": [
+    "បូកចំនួនធំ",
+    "ជួរឈរ",
+    "ត្រាទុក",
+    "តម្រៀបខ្ទង់",
+    "ចំនួនធំ"
+   ],
+   "misconception_codes": [
+    "forgot_carry",
+    "misaligned_columns",
+    "place_slip",
+    "subtracted_instead_of_added"
+   ],
+   "summary_en": "Write the numbers in columns so ones are under ones and tens under tens. Add from the right. When a place adds up to 10 or more, write the ones digit and carry 1 to the next place on the left.",
+   "summary_km": "សរសេរចំនួនជាជួរឈរ ឲ្យឯកតានៅក្រោមឯកតា ដប់នៅក្រោមដប់។ បូកពីខាងស្តាំ។ ពេលខ្ទង់មួយបូកបាន 10 ឬលើស សរសេរលេខឯកតា ហើយត្រាទុក 1 ទៅខ្ទង់ខាងឆ្វេង។",
+   "worked_example": {
+    "prompt_en": "36 472 + 1 385 = ?",
+    "prompt_km": "គណនា ៖ 36 472 + 1 385 = ?",
+    "visual": "36 472 + 1 385"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Write one number under the other so the ones line up on the right.",
+     "km": "សរសេរចំនួនមួយនៅក្រោមចំនួនមួយទៀត ឲ្យខ្ទង់ឯកតាត្រង់គ្នានៅខាងស្តាំ។"
+    },
+    {
+     "level": 2,
+     "en": "Start with the ones place. Does it make 10 or more?",
+     "km": "ចាប់ផ្តើមពីខ្ទង់ឯកតា។ តើវាបូកបាន 10 ឬលើសទេ?"
+    },
+    {
+     "level": 3,
+     "en": "Keep going left one place at a time, adding any 1 you carried.",
+     "km": "បន្តទៅខាងឆ្វេងម្តងមួយខ្ទង់ ហើយបូកលេខ 1 ដែលបានត្រាទុកផង។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Forgetting to add the 1 that was carried.",
+     "km": "ភ្លេចបូកលេខ 1 ដែលបានត្រាទុក។"
+    },
+    {
+     "en": "Lining the numbers up on the left instead of the right.",
+     "km": "តម្រៀបចំនួននៅខាងឆ្វេង ជំនួសខាងស្តាំ។"
+    }
+   ]
+  },
+  {
+   "id": "addition_word.altogether",
+   "lesson_id": 3,
+   "topic": "addition_word",
+   "objective_ids": [
+    "LO3.2"
+   ],
+   "kind": "concept",
+   "title_en": "Addition word problems",
+   "title_km": "ចំណោទបូក",
+   "keywords_en": [
+    "word problem",
+    "altogether",
+    "in total",
+    "how many kilograms",
+    "how much in all"
+   ],
+   "keywords_km": [
+    "ចំណោទបូក",
+    "ទាំងអស់បានប៉ុន្មាន",
+    "សរុប",
+    "រួមគ្នា",
+    "ចំណោទ"
+   ],
+   "misconception_codes": [
+    "forgot_carry",
+    "misaligned_columns",
+    "place_slip",
+    "subtracted_instead_of_added"
+   ],
+   "summary_en": "Words like altogether and in total mean we put the amounts together, so we add. Find the two amounts in the story, add them in columns, and keep the unit, such as kg.",
+   "summary_km": "ពាក្យដូចជា ទាំងអស់ និងសរុប មានន័យថាយើងបញ្ចូលចំនួនចូលគ្នា ដូច្នេះយើងបូក។ រកចំនួនទាំងពីរក្នុងរឿង បូកតាមជួរឈរ ហើយរក្សាឯកតា ដូចជា គីឡូក្រាម។",
+   "worked_example": {
+    "prompt_en": "A shop sells 12 430 kg of rice on Monday and 8 215 kg on Tuesday. How many kilograms is that altogether?",
+    "prompt_km": "ហាងមួយលក់អង្ករ 12 430kg នៅថ្ងៃច័ន្ទ និង 8 215kg នៅថ្ងៃអង្គារ។ តើទាំងអស់បានប៉ុន្មានគីឡូក្រាម?",
+    "visual": "12 430 kg + 8 215 kg"
+   },
+   "hints": [
+    {
+     "level": 1,
+     "en": "Find the two amounts in the story. What does the question want?",
+     "km": "រកចំនួនទាំងពីរក្នុងរឿង។ តើសំណួរចង់ដឹងអ្វី?"
+    },
+    {
+     "level": 2,
+     "en": "Altogether means add. Write the two amounts in columns.",
+     "km": "ទាំងអស់ មានន័យថាបូក។ សរសេរចំនួនទាំងពីរជាជួរឈរ។"
+    },
+    {
+     "level": 3,
+     "en": "Add from the ones place, carry when a place makes 10 or more, and remember the unit.",
+     "km": "បូកពីខ្ទង់ឯកតា ត្រាទុកពេលខ្ទង់មួយបាន 10 ឬលើស ហើយកុំភ្លេចឯកតា។"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "en": "Subtracting the amounts when the question asks for the total.",
+     "km": "ដកចំនួន ពេលសំណួរសួររកសរុប។"
+    }
+   ]
+  }
+ ]
+}

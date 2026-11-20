@@ -1,0 +1,150 @@
+{
+  "1": {
+    "status": "published",
+    "objectives": [
+      {
+        "id": "LO1.1",
+        "topics": [
+          "read_number"
+        ],
+        "title_en": "Read and write numbers up to 100 000",
+        "title_km": "អាន និងសរសេរចំនួនដល់ 100 000",
+        "success_criteria_en": "Matches a number written in words to its numeral, and knows that ten 10 000s make 100 000."
+      },
+      {
+        "id": "LO1.2",
+        "topics": [
+          "sequence"
+        ],
+        "title_en": "Complete number patterns",
+        "title_km": "បំពេញលំនាំនៃចំនួន",
+        "success_criteria_en": "Finds the constant jump in a pattern and fills in the missing number."
+      },
+      {
+        "id": "LO1.3",
+        "topics": [
+          "place_value"
+        ],
+        "title_en": "State the value of a digit by its place",
+        "title_km": "កំណត់តម្លៃនៃលេខតាមខ្ទង់",
+        "success_criteria_en": "Says what a digit is worth in the ones, tens, hundreds, thousands or ten-thousands place."
+      },
+      {
+        "id": "LO1.4",
+        "topics": [
+          "expanded_form"
+        ],
+        "title_en": "Write a number in expanded form",
+        "title_km": "សរសេរចំនួនជាទម្រង់ពង្រាយ",
+        "success_criteria_en": "Writes a 5-digit number as the sum of its place values, including places that hold 0."
+      },
+      {
+        "id": "LO1.5",
+        "topics": [
+          "compare"
+        ],
+        "title_en": "Compare two numbers with >, < and =",
+        "title_km": "ប្រៀបធៀបចំនួនពីរដោយប្រើ > < និង =",
+        "success_criteria_en": "Compares digit counts first, then digits from the left."
+      },
+      {
+        "id": "LO1.6",
+        "topics": [
+          "order"
+        ],
+        "title_en": "Order numbers from smallest to biggest and back",
+        "title_km": "រៀបចំនួនតាមលំដាប់ពីតូចទៅធំ និងពីធំទៅតូច",
+        "success_criteria_en": "Orders three or more numbers in either direction."
+      },
+      {
+        "id": "LO1.7",
+        "topics": [
+          "rounding"
+        ],
+        "title_en": "Round to the nearest ten, hundred, thousand or ten-thousand",
+        "title_km": "បង្គត់ចំនួនត្រឹមខ្ទង់ដប់ រយ ពាន់ និងម៉ឺន",
+        "success_criteria_en": "Looks one place to the right, rounds up for 5–9 and down for 0–4, and handles carrying."
+      }
+    ],
+    "difficulty_overrides": {},
+    "explanation_overrides": {}
+  },
+  "2": {
+    "status": "published",
+    "objectives": [
+      {
+        "id": "LO2.1",
+        "topics": [
+          "fraction_compare"
+        ],
+        "title_en": "Compare fractions with the same denominator",
+        "title_km": "ប្រៀបធៀបប្រភាគដែលមានភាគបែងដូចគ្នា",
+        "success_criteria_en": "Uses <, > or = by comparing the numerators when the denominators are the same."
+      },
+      {
+        "id": "LO2.2",
+        "topics": [
+          "fraction_order"
+        ],
+        "title_en": "Order fractions with the same denominator",
+        "title_km": "រៀបលំដាប់ប្រភាគដែលមានភាគបែងដូចគ្នា",
+        "success_criteria_en": "Orders three or more fractions from smallest to biggest and back."
+      },
+      {
+        "id": "LO2.3",
+        "topics": [
+          "fraction_equivalent"
+        ],
+        "title_en": "Find equal (equivalent) fractions",
+        "title_km": "រកប្រភាគស្មើគ្នា",
+        "success_criteria_en": "Multiplies or divides the numerator and denominator by the same number to find a missing part."
+      },
+      {
+        "id": "LO2.4",
+        "topics": [
+          "fraction_add_sub"
+        ],
+        "title_en": "Add and subtract fractions with the same denominator",
+        "title_km": "បូក និងដកប្រភាគដែលមានភាគបែងដូចគ្នា",
+        "success_criteria_en": "Adds or subtracts the numerators and keeps the denominator."
+      },
+      {
+        "id": "LO2.5",
+        "topics": [
+          "fraction_word"
+        ],
+        "title_en": "Solve fraction word problems",
+        "title_km": "ដោះស្រាយចំណោទប្រភាគ",
+        "success_criteria_en": "Finds the total of the parts, or what is left of the whole."
+      }
+    ],
+    "difficulty_overrides": {},
+    "explanation_overrides": {}
+  },
+  "3": {
+    "status": "published",
+    "objectives": [
+      {
+        "id": "LO3.1",
+        "topics": [
+          "addition"
+        ],
+        "title_en": "Add numbers up to 100 000, carrying when needed",
+        "title_km": "បូកចំនួនដល់ 100 000 ដោយត្រាទុកពេលចាំបាច់",
+        "success_criteria_en": "Lines up the places, adds from the ones, and carries 1 when a place makes 10 or more."
+      },
+      {
+        "id": "LO3.2",
+        "topics": [
+          "addition_word"
+        ],
+        "title_en": "Solve addition word problems",
+        "title_km": "ដោះស្រាយចំណោទបូក",
+        "success_criteria_en": "Recognises \"altogether\" as addition and adds the two amounts."
+      }
+    ],
+    "difficulty_overrides": {},
+    "explanation_overrides": {}
+  },
+  "_readme": "Hand-edited authoring metadata merged in by scripts/build-curriculum.mjs. Khmer strings here are AI-drafted and flagged for native-speaker review in the validation report."
+}
