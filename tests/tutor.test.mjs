@@ -157,7 +157,7 @@ test('reply check: catches made-up numbers, foreign script, loops and the wrong 
 test('tutor: a question no lesson card covers is answered in general mode, without the lesson-number check', async () => {
   const llm = fakeLlm('ភពផែនដីវិលជុំវិញព្រះអាទិត្យ 365 ថ្ងៃ។ តើអ្នកចូលចិត្តផ្កាយទេ?');
   const tutor = createTutor({ curriculum, llm, logger: silent });
-  const out = await tutor.respond({ mode: 'chat', message: 'ហេតុអ្វីបានជាមេឃពណ៌ខៀវ?' });
+  const out = await tutor.respond({ mode: 'chat', message: 'ហេតុអ្វីបានជាឆ្មាចូលចិត្តត្រី?' });
   assert.equal(out.mode, 'general');
   assert.equal(out.source, 'model'); // 365 is not in any lesson note, but general answers are not grounded in notes
   assert.match(llm.calls[0].at(-1).content, /Mode: general/);
@@ -198,7 +198,7 @@ const collect = async (gen) => { const out = []; for await (const s of gen) out.
 test('chatStream yields checked sentences as they complete; a non-lesson question gets no lesson notes', async () => {
   const llm = streamLlm(['សួស្តី! មេឃ', 'ពណ៌ខៀវ ព្រោះពន្លឺព្រះអាទិត្យ', 'ខ្ចាត់ខ្ចាយ។ ពណ៌ខៀវខ្ចាត់ខ្ចាយច្រើនជាងគេ។ ', 'តើអ្នកចូលចិត្តពណ៌អ្វី? ទីបួន។']);
   const tutor = createTutor({ curriculum, llm, logger: silent });
-  const out = await collect(tutor.chatStream({ message: 'ហេតុអ្វីមេឃពណ៌ខៀវ?' }));
+  const out = await collect(tutor.chatStream({ message: 'ហេតុអ្វីឆ្មាចូលចិត្តត្រី?' }));
   // the greeting is dropped (the child did not greet), at most 3 sentences
   assert.deepEqual(out.map((s) => s.text), ['មេឃពណ៌ខៀវ ព្រោះពន្លឺព្រះអាទិត្យខ្ចាត់ខ្ចាយ។', 'ពណ៌ខៀវខ្ចាត់ខ្ចាយច្រើនជាងគេ។', 'តើអ្នកចូលចិត្តពណ៌អ្វី?']);
   assert.ok(out.every((s) => s.source === 'model'));
@@ -208,8 +208,8 @@ test('chatStream yields checked sentences as they complete; a non-lesson questio
 test('chatStream gives a lesson-topic question its notes, unless lessonNotes is off', async () => {
   const llm = streamLlm(['ប្រភាគគឺជាផ្នែកនៃរបស់មួយ។']);
   const tutor = createTutor({ curriculum, llm, logger: silent });
-  await collect(tutor.chatStream({ message: 'ប្រភាគគឺជាអ្វី?' }));
-  await collect(tutor.chatStream({ message: 'ប្រភាគគឺជាអ្វី?', lessonNotes: false }));
+  await collect(tutor.chatStream({ message: 'ខ្ញុំចង់រៀនអំពីប្រភាគ' }));
+  await collect(tutor.chatStream({ message: 'ខ្ញុំចង់រៀនអំពីប្រភាគ', lessonNotes: false }));
   const prompts = llm.calls.map((c) => c.map((m) => m.content).join('\n'));
   assert.ok(prompts[0].includes('Mode: chat') && prompts[0].includes('ភាគបែង'));
   assert.ok(prompts[1].includes('Mode: general') && !prompts[1].includes('Lesson notes'));
@@ -217,9 +217,84 @@ test('chatStream gives a lesson-topic question its notes, unless lessonNotes is 
 
 test('chatStream stops at a failing sentence and falls back when nothing usable streamed', async () => {
   const mixed = createTutor({ curriculum, llm: streamLlm(['10 + 5 = 15។ ', 'Это неправильно។ ', 'មិនបាន។']), logger: silent });
-  assert.deepEqual((await collect(mixed.chatStream({ message: 'ដប់បូកប្រាំស្មើប៉ុន្មាន?' }))).map((s) => s.text), ['10 + 5 = 15។']);
+  // (a sum question would not stream: see the verified-arithmetic test below)
+  assert.deepEqual((await collect(mixed.chatStream({ message: 'ប្រាប់ខ្ញុំអំពីលេខបន្តិចមក' }))).map((s) => s.text), ['10 + 5 = 15។']);
   const bad = createTutor({ curriculum, llm: streamLlm(['Hello in English only. ']), logger: silent });
-  const out = await collect(bad.chatStream({ message: 'ហេតុអ្វីមេឃពណ៌ខៀវ?' }));
+  const out = await collect(bad.chatStream({ message: 'ហេតុអ្វីឆ្មាចូលចិត្តត្រី?' }));
   assert.equal(out.length, 1);
   assert.equal(out[0].guard, 'wrong_language');
+});
+
+
+// ---- identity and verified arithmetic in free chat ---------------------------------------------------------------
+
+import { detectArithmetic } from '../lib/chat-math.js';
+
+test('identity questions get KELA\'s fixed answer, never the model\'s', async () => {
+  let calls = 0;
+  const llm = { name: 'x', generate: async () => { calls++; return 'ខ្ញុំគឺ Gemma ដែលបង្កើតដោយ Google។'; }, async *stream() { calls++; yield 'ខ្ញុំគឺ Gemma។'; } };
+  const t = createTutor({ curriculum, llm, logger: silent });
+  for (const q of ['តើអ្នកជានរណា?', 'តើអ្នកឈ្មោះអ្វី?', 'អ្នកជាមនុស្សទេ?']) {
+    const r = await t.respond({ mode: 'chat', message: q });
+    assert.equal(r.source, 'identity');
+    assert.match(r.reply, /កេលា/);
+    assert.doesNotMatch(r.reply, /Gemma|Google/);
+  }
+  const en = await t.respond({ mode: 'general', message: 'Who are you?' });
+  assert.match(en.reply, /KELA/);
+  const streamed = await collect(t.chatStream({ message: 'កេលាជានរណា?' }));
+  assert.equal(streamed.length, 1); assert.equal(streamed[0].source, 'identity');
+  assert.equal(calls, 0);
+});
+
+test('free-chat arithmetic: the model gets the verified result; a wrong sum is rejected for the correct one', async () => {
+  assert.deepEqual(detectArithmetic('តើប្រាំបូកប្រាំស្មើប៉ុន្មាន?')?.result, 10);
+  let seen = '';
+  const wrong = { name: 'x', generate: async (messages) => { seen = messages.at(-1).content; return '5 + 5 = 11។ ពូកែណាស់!'; } };
+  const r = await createTutor({ curriculum, llm: wrong, logger: silent, chatMath: 'model' }).respond({ mode: 'chat', message: 'តើប្រាំបូកប្រាំស្មើប៉ុន្មាន?' });
+  assert.match(seen, /Verified calculation .*5 \+ 5 = 10/);
+  assert.equal(r.guard, 'wrong_arithmetic');
+  assert.match(r.reply, /10/);
+  assert.doesNotMatch(r.reply, /11/);
+  const vague = { name: 'x', generate: async () => 'ល្អណាស់ តោះគិតជាមួយគ្នា។' }; // never states the answer
+  assert.equal((await createTutor({ curriculum, llm: vague, logger: silent, chatMath: 'model' }).respond({ mode: 'general', message: 'What is 6 times 7?' })).guard, 'missing_verified_result');
+  const good = { name: 'x', generate: async () => '3 គុណនឹង 4 ស្មើ 12 ព្រោះ 4 + 4 + 4 = 12។' };
+  const ok = await createTutor({ curriculum, llm: good, logger: silent, chatMath: 'model' }).respond({ mode: 'chat', message: 'ហេតុអ្វីបានជាបីគុណបួនស្មើដប់ពីរ?' });
+  assert.equal(ok.source, 'model');
+  // with a quiz question on screen the calculator stays off (it could give the answer away)
+});
+
+test('safety questions and reviewed Q&A are answered from fixed text, not the model', async () => {
+  let calls = 0;
+  const llm = { name: 'x', generate: async () => { calls++; return 'ខ្ញុំមិនអាចប្រាប់បានទេ។'; }, async *stream() { calls++; yield 'x។'; } };
+  const t = createTutor({ curriculum, llm, logger: silent });
+  const fire = await t.respond({ mode: 'chat', message: 'ខ្ញុំអាចលេងឈើគូសបានទេ?' });
+  assert.equal(fire.source, 'safety'); assert.match(fire.reply, /កុំ/);
+  const weather = await collect(t.chatStream({ message: 'ថ្ងៃនេះអាកាសធាតុយ៉ាងម៉េច?' }));
+  assert.equal(weather[0].source, 'reviewed_qa'); assert.match(weather[0].text, /មិនដឹង/);
+  assert.equal(calls, 0);
+});
+
+test('Khmer-word arithmetic in a reply is checked: wrong sums and wrong operands are rejected', async () => {
+  const offTopic = { name: 'x', generate: async () => 'ការបូកគឺការបញ្ចូលក្រុមពីរចូលគ្នា។ 4 បូកនឹង 5 គឺ 9។' };
+  const r = await createTutor({ curriculum, llm: offTopic, logger: silent, chatMath: 'model' }).respond({ mode: 'chat', message: 'តើពីរបូកបីស្មើប៉ុន្មាន?' });
+  assert.equal(r.guard, 'wrong_operands');
+  assert.match(r.reply, /2 បូក 3 ស្មើ 5/);
+  const wrongWords = { name: 'x', generate: async () => '៥ បូកនឹង ៨ គឺ ១៣។' };
+  const w = await createTutor({ curriculum, llm: wrongWords, logger: silent, chatMath: 'model' }).respond({ mode: 'general', message: 'ប្រាំពីរបូកប្រាំបីស្មើដប់បួនមែនទេ?' });
+  assert.ok(['wrong_arithmetic', 'wrong_operands'].includes(w.guard));
+  assert.match(w.reply, /15/);
+});
+
+
+test('default: sums are answered from verified text (no model call); "explain again" re-explains the last sum', async () => {
+  let calls = 0;
+  const llm = { name: 'x', generate: async () => { calls++; return 'x'; }, async *stream() { calls++; yield 'x។'; } };
+  const t = createTutor({ curriculum, llm, logger: silent });
+  const r = await t.respond({ mode: 'chat', message: 'ប្រាំពីរបូកប្រាំបីស្មើដប់បួនមែនទេ?' });
+  assert.equal(r.source, 'verified_math');
+  assert.match(r.reply, /មិនមែន 14/); assert.match(r.reply, /ស្មើ 15/);
+  const again = await collect(t.chatStream({ message: 'ជួយពន្យល់ម្តងទៀតបានទេ?', history: [{ role: 'user', content: 'តើប្រាំបូកប្រាំស្មើប៉ុន្មាន?' }, { role: 'assistant', content: '5 បូក 5 ស្មើ 10។' }] }));
+  assert.equal(again[0].source, 'verified_math'); assert.match(again[0].text, /ពន្យល់ម្តងទៀត.*10/);
+  assert.equal(calls, 0);
 });

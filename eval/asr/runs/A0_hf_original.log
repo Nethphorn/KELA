@@ -1,0 +1,19 @@
+
+A0_hf_original: 676 clips (108.2 min), decoders ['greedy', 'beam', 'lm:0.3:1.0', 'lm:0.5:1.5']
+  50/676
+  100/676
+  150/676
+  200/676
+  250/676
+  300/676
+  350/676
+  400/676
+  450/676
+  500/676
+  550/676
+  600/676
+  650/676
+  [greedy] ALL_clean: CER 23.2%  condition=babble_snr10: CER 30.7%  condition=babble_snr20: CER 18.9%  condition=babble_snr5: CER 47.3%  condition=clean: CER 23.2%  condition=pink_snr10: CER 15.1%  condition=pink_snr20: CER 11.1%  condition=pink_snr5: CER 21.4%
+  [beam] ALL_clean: CER 23.2%  condition=babble_snr10: CER 30.8%  condition=babble_snr20: CER 18.9%  condition=babble_snr5: CER 47.3%  condition=clean: CER 23.2%  condition=pink_snr10: CER 15.1%  condition=pink_snr20: CER 11.2%  condition=pink_snr5: CER 21.4%
+  [lm:0.3:1.0] ALL_clean: CER 19.9%  condition=babble_snr10: CER 29.2%  condition=babble_snr20: CER 18.2%  condition=babble_snr5: CER 44.7%  condition=clean: CER 19.9%  condition=pink_snr10: CER 14.8%  condition=pink_snr20: CER 11.1%  condition=pink_snr5: CER 21.0%
+  [lm:0.5:1.5] ALL_clean: CER 19.3%  condition=babble_snr10: CER 29.3%  condition=babble_snr20: CER 18.8%  condition=babble_snr5: CER 45.0%  condition=clean: CER 19.3%  condition=pink_snr10: CER 16.1%  condition=pink_snr20: CER 12.2%  condition=pink_snr5: CER 22.0%

@@ -259,6 +259,14 @@
     </button>
     <div class="vm-wave" id="vmWave" aria-hidden="true"></div>
     <p class="vm-state" aria-live="polite"><span id="vmState"></span><small id="vmStateEn"></small></p>
+    <ol class="vm-steps" aria-hidden="true">
+      <li data-step="idle"><b>រង់ចាំ</b><small>Idle</small></li>
+      <li data-step="listening"><b>ស្តាប់</b><small>Listening</small></li>
+      <li data-step="processing"><b>យល់ពាក្យ</b><small>ASR</small></li>
+      <li data-step="thinking"><b>គិត</b><small>Gemma</small></li>
+      <li data-step="speaking"><b>និយាយ</b><small>TTS</small></li>
+      <li data-step="interrupted"><b>កាត់សម្តី</b><small>Barge-in</small></li>
+    </ol>
     <p class="vm-err" id="vmErrDetail" hidden></p>
   </div>
   <div class="vm-captions" id="vmCaptions" hidden>

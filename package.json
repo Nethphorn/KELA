@@ -21,15 +21,22 @@
     "eval:asr": "node scripts/eval-asr.mjs",
     "eval:sheets": "node scripts/make-rating-sheets.mjs",
     "eval:ratings": "node scripts/aggregate-ratings.mjs",
-    "serve:speech": ".venv-speech/bin/python speech/local_speech_server.py --port 8100",
+    "serve:speech": "STT_CHECKPOINT=models/khm-asr-ft STT_DECODER=${STT_DECODER:-greedy} SPEECH_DEVICE=mps .venv-speech/bin/python speech/local_speech_server.py --port 8100",
+    "serve:qwen-asr": "HF_HUB_OFFLINE=1 .venv-qwenasr/bin/python speech/qwen_asr_server.py --port 8101",
     "finetune:asr": ".venv-speech/bin/python speech/finetune_asr.py",
-    "serve:gemma": ".venv-mlx/bin/python -m mlx_lm server --model mlx-community/gemma-4-e2b-it-4bit --adapter-path models/kela-gemma4-lora --port 8200 --chat-template-args '{\"enable_thinking\": false}'",
+    "serve:gemma": ".venv-mlx/bin/python -m mlx_lm server --model mlx-community/gemma-4-e2b-it-4bit --adapter-path models/kela-gemma4-lora-v4 --port 8200 --chat-template-args '{\"enable_thinking\": false}'",
     "serve:gemma3-legacy": "python3 serve/gemma_server.py --model models/kela-gemma-16bit --port 8200",
     "finetune:improve": "cd finetune && ../.venv-mlx/bin/python improve_targets.py",
     "finetune:train": "cd finetune && ../.venv-mlx/bin/python train_mlx.py",
     "finetune:eval": "cd finetune && ../.venv-mlx/bin/python eval_mlx.py",
     "check:model": "node --env-file=.env scripts/check-tutor-model.mjs",
-    "check:merged": "python3 serve/check_merged_model.py models/kela-gemma-16bit"
+    "check:merged": "python3 serve/check_merged_model.py models/kela-gemma-16bit",
+    "asr:dataset": ".venv-speech/bin/python speech/prepare_khmer_asr.py",
+    "asr:eval": ".venv-speech/bin/python speech/asr_eval.py",
+    "asr:report": ".venv-speech/bin/python speech/asr_report.py",
+    "asr:finetune": ".venv-speech/bin/python speech/finetune_asr_v2.py",
+    "asr:lm": ".venv-speech/bin/python speech/build_cluster_lm.py",
+    "asr:calibrate": ".venv-speech/bin/python speech/calibrate_confidence.py"
   },
   "engines": {
     "node": ">=20.6"

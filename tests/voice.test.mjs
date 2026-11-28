@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createStore, validateEvent, EventError } from '../lib/store.js';
 import { createSpeech, matchSpokenOption, SpeechError } from '../lib/speech.js';
-import { createTalk, truncateSentences } from '../lib/talk.js';
+import { createTalk, createTalkStream, truncateSentences } from '../lib/talk.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SID = 'student_abc12345';
@@ -89,9 +89,11 @@ test('talk: stages timed, reply truncated, event stored without transcript', asy
   const events = [];
   const store = { storeTranscripts: false, append: (e) => events.push(e) };
   const speech = { transcribe: async () => ({ text: 'What is place value?', provider: 'local', ms: 120, fallback_used: false }) };
-  const tutor = { respond: async () => ({ reply: 'One. Two. Three. Four.', source: 'model', cards: ['place_value'] }) };
+  let receivedLang;
+  const tutor = { respond: async (turn) => { receivedLang = turn.lang; return { reply: 'One. Two. Three. Four.', source: 'model', cards: ['place_value'] }; } };
   const out = await createTalk({ speech, tutor, store })({ buffer: Buffer.from('x'), mimeType: 'audio/webm', history: [{ role: 'model', text: 'Hi' }], studentId: SID });
   assert.equal(out.reply, 'One. Two. Three.');
+  assert.equal(receivedLang, 'km');
   assert.equal(out.timings.stt_ms, 120);
   assert.ok('tutor_ms' in out.timings && 'total_ms' in out.timings);
   assert.equal(events[0].type, 'voice_turn');
@@ -104,6 +106,34 @@ test('talk: STT failure gives a spoken retry prompt, not a crash', async () => {
   const out = await createTalk({ speech, tutor: {} })({ buffer: Buffer.from('x'), mimeType: 'audio/webm' });
   assert.equal(out.transcript, '');
   assert.ok(out.reply.length > 0);
+});
+
+test('talk stream: a streamed transcript skips STT; audio still goes through STT', async () => {
+  let sttCalls = 0;
+  const speech = { transcribe: async () => { sttCalls++; return { text: 'from audio', provider: 'local', ms: 90, fallback_used: false }; } };
+  const tutor = { async *chatStream({ message }) { yield { text: `You said ${message}.`, source: 'model' }; } };
+  const events = [];
+  const run = async (args) => { const out = []; for await (const e of createTalkStream({ speech, tutor, store: { append: (e) => events.push(e) } })(args)) out.push(e); return out; };
+
+  const a = await run({ transcript: '  what is 2 + 2  ' });
+  assert.equal(sttCalls, 0);
+  assert.deepEqual(a[0], { type: 'transcript', text: 'what is 2 + 2' });
+  assert.equal(a[1].text, 'You said what is 2 + 2.');
+  assert.equal(a.at(-1).timings.stt_ms, 0);
+  assert.equal(events[0].stt_provider, 'streaming');
+
+  const b = await run({ buffer: Buffer.from('x'), mimeType: 'audio/wav', transcript: '  ' });
+  assert.equal(sttCalls, 1);
+  assert.equal(b[0].text, 'from audio');
+});
+
+test('speech: partial transcripts use the local model only, never Gemini', async () => {
+  const gem = async () => { throw new Error('Gemini must not be called for partials'); };
+  const geminiOnly = createSpeech({ env: { STT_PROVIDERS: 'gemini', GEMINI_API_KEY: 'k' }, geminiGenerate: gem, pcmToWav: (b) => b });
+  assert.equal(geminiOnly.canStreamStt, false);
+  assert.equal(await geminiOnly.transcribePartial({ buffer: Buffer.from('x') }), null);
+  const off = createSpeech({ env: { STT_PROVIDERS: 'local', STT_BASE_URL: 'http://127.0.0.1:1/v1', STREAMING_ASR: '0' } });
+  assert.equal(off.canStreamStt, false);
 });
 
 // ---- end to end with mock local STT/TTS servers ----
@@ -147,6 +177,30 @@ test('e2e: /api/talk uses local STT then tutor; /api/tts uses local TTS; events 
 
   const lines = fs.readFileSync(evFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   assert.ok(lines.some((e) => e.type === 'voice_turn' && e.student_id === SID));
+});
+
+test('e2e: streaming ASR partials, then a turn sent as text streams the reply without STT', async () => {
+  const form = new FormData();
+  form.append('audio', new Blob([Buffer.from('abc')], { type: 'audio/wav' }), 'p.wav');
+  const p = await (await fetch(`${base}/api/talk/partial`, { method: 'POST', body: form })).json();
+  assert.equal(p.enabled, true);
+  assert.equal(p.text, 'What is place value?');
+
+  const turn = new FormData();
+  turn.append('transcript', 'What is place value?');
+  turn.append('history', '[]');
+  turn.append('studentId', SID);
+  const r = await fetch(`${base}/api/talk/stream`, { method: 'POST', body: turn });
+  assert.equal(r.status, 200);
+  const events = (await r.text()).trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(events[0], { type: 'transcript', text: 'What is place value?' });
+  assert.ok(events.some((e) => e.type === 'sentence' && e.text.length > 0));
+  assert.equal(events.at(-1).type, 'done');
+  assert.equal(events.at(-1).timings.stt_ms, 0);
+
+  const empty = new FormData();
+  empty.append('history', '[]');
+  assert.equal((await fetch(`${base}/api/talk/stream`, { method: 'POST', body: empty })).status, 400);
 });
 
 test('e2e: answers and hints are logged with attempt counting; delete removes them', async () => {
@@ -202,4 +256,85 @@ test('check-tutor-model: flags a model that leaks answers or ignores the languag
   assert.ok(good.results.some((r) => r.flags.some((f) => f.startsWith('WRONG LANGUAGE') || f === 'NOT FROM MODEL (wrong_language)')), 'English reply to a Khmer request must be flagged');
   const leaky = await runChecks({ llm: { generate: async () => 'No problem' }, n: 1, log: quiet });
   assert.ok(leaky.results.length > 0);
+});
+
+// ---- confidence-aware ASR fallback (lib/asr-fallback.js) ------------------------------------------------------
+
+import { chooseTranscript, fallbackPolicy, needsFallback, similarity, CLARIFY_KM } from '../lib/asr-fallback.js';
+
+test('asr fallback policy: tiers, verification and agreement decide; never the longest transcript', () => {
+  const policy = fallbackPolicy({});
+  assert.equal(needsFallback({ text: 'ក', confidence: { tier: 'high' } }, policy), false);
+  assert.equal(needsFallback({ text: 'ក', confidence: { tier: 'uncalibrated' } }, policy), false);
+  assert.equal(needsFallback({ text: 'ក', confidence: null }, policy), false);
+  assert.equal(needsFallback({ text: 'ក', confidence: { tier: 'low' } }, policy), true);
+  assert.equal(needsFallback({ text: '', confidence: { tier: 'high' } }, policy), true);
+  const local = { text: 'តើពីរបូកបី', confidence: { tier: 'low' } };
+  const long = { text: 'តើពីរបូកបីស្មើប៉ុន្មាន ហើយខ្ញុំចង់រៀនគណិតវិទ្យាច្រើនទៀត' };
+  assert.equal(chooseTranscript({ local, gemini: long, verify: { fits: false, extra_cost_per_frame: 1.4 }, policy }).needs_repeat, true);
+  assert.equal(chooseTranscript({ local, gemini: long, verify: { fits: true, extra_cost_per_frame: 0.2 }, policy }).choice, 'gemini');
+  assert.equal(chooseTranscript({ local, gemini: { text: 'តើពីរបូកបី?' }, verify: null, policy }).choice, 'gemini'); // agree
+  assert.equal(chooseTranscript({ local, gemini: null, verify: null, policy }).needs_repeat, true);
+  assert.equal(chooseTranscript({ local, gemini: null, verify: null, policy: fallbackPolicy({ STT_LOW_CONFIDENCE_ACTION: 'accept' }) }).choice, 'local');
+  assert.equal(chooseTranscript({ local: { text: '', confidence: { tier: 'unintelligible' } }, gemini: null, verify: null, policy: fallbackPolicy({ STT_LOW_CONFIDENCE_ACTION: 'accept' }) }).needs_repeat, true);
+  assert.equal(similarity('តើ ពីរ​បូក', 'តើពីរបូក?'), 1);
+});
+
+function mockLocalStt(handler) {
+  const server = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const body = handler(req.url, Buffer.concat(chunks).toString('utf8'));
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify(body));
+    });
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+test('speech chain: high-confidence local transcript never calls Gemini', async () => {
+  let geminiCalls = 0;
+  const gem = async () => { geminiCalls++; return { candidates: [{ content: { parts: [{ text: 'x' }] } }] }; };
+  const mock = await mockLocalStt(() => ({ text: 'សួស្តី កេលា', confidence: { tier: 'high', score: 0.97 } }));
+  try {
+    const sp = createSpeech({ env: { STT_PROVIDERS: 'local,gemini', STT_BASE_URL: `http://127.0.0.1:${mock.address().port}/v1`, GEMINI_API_KEY: 'k' }, geminiGenerate: gem });
+    const r = await sp.transcribe({ buffer: Buffer.from('x'), mimeType: 'audio/wav' });
+    assert.equal(r.text, 'សួស្តី កេលា');
+    assert.equal(r.provider, 'local');
+    assert.equal(r.fallback_used, false);
+    assert.equal(r.needs_repeat, false);
+    assert.equal(geminiCalls, 0);
+  } finally { mock.close(); }
+});
+
+test('speech chain: low confidence -> Gemini, accepted only if it fits the audio; otherwise ask to repeat', async () => {
+  for (const [fits, expectRepeat] of [[true, false], [false, true]]) {
+    const gem = async () => ({ candidates: [{ content: { parts: [{ text: 'តើ 5 បូក 5 ស្មើប៉ុន្មាន?' }] } }] });
+    const mock = await mockLocalStt((url) => (url.endsWith('/audio/verify')
+      ? { fits, extra_cost_per_frame: fits ? 0.1 : 1.5 }
+      : { text: 'តើប្រាំបូ', confidence: { tier: 'low', score: 0.4 } }));
+    try {
+      const sp = createSpeech({ env: { STT_PROVIDERS: 'local,gemini', STT_BASE_URL: `http://127.0.0.1:${mock.address().port}/v1`, GEMINI_API_KEY: 'k' }, geminiGenerate: gem });
+      const r = await sp.transcribe({ buffer: Buffer.from('x'), mimeType: 'audio/wav' });
+      assert.equal(r.fallback_used, true);
+      assert.equal(r.needs_repeat, expectRepeat);
+      assert.equal(r.text, expectRepeat ? '' : 'តើ 5 បូក 5 ស្មើប៉ុន្មាន?');
+      assert.equal(r.hypotheses.length, 2); // both hypotheses preserved
+    } finally { mock.close(); }
+  }
+});
+
+test('talk: needs_repeat asks the child again and does not call the tutor', async () => {
+  let tutorCalls = 0;
+  const speech = { transcribe: async () => ({ text: '', provider: null, ms: 50, fallback_used: false, needs_repeat: true, decision: 'x' }) };
+  const tutor = { respond: async () => { tutorCalls++; return { reply: 'r' }; }, async *chatStream() { tutorCalls++; } };
+  const r = await createTalk({ speech, tutor })({ buffer: Buffer.from('x') });
+  assert.equal(r.reply, CLARIFY_KM);
+  assert.equal(r.needs_repeat, true);
+  const events = [];
+  for await (const e of createTalkStream({ speech, tutor })({ buffer: Buffer.from('x') })) events.push(e);
+  assert.deepEqual(events.map((e) => e.type), ['transcript', 'sentence', 'done']);
+  assert.equal(events[1].text, CLARIFY_KM);
+  assert.equal(tutorCalls, 0);
 });

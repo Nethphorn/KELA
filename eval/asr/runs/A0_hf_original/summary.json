@@ -1,0 +1,1259 @@
+{
+  "tag": "A0_hf_original",
+  "model": "Darayut/Omnilingual-ASR-Khm",
+  "device": "cpu",
+  "threads": 4,
+  "text_policy": "kela-asr-text-v1",
+  "manifests": [
+    "data/asr/fleurs/guard.csv",
+    "data/asr/synth/test.csv"
+  ],
+  "noise_of": [
+    "data/asr/fleurs/guard.csv"
+  ],
+  "snr": [
+    20.0,
+    10.0,
+    5.0
+  ],
+  "lm": "/Users/apple/Documents/kela 5/models/asr-lm/kela-cluster-4gram.json",
+  "load_seconds": 7.2,
+  "memory_mb": {
+    "process_peak": 4447,
+    "model_load_delta": 4227
+  },
+  "decoders": {
+    "greedy": {
+      "latency_ms": {
+        "p50": 813,
+        "p95": 1346,
+        "rtf": 0.083
+      },
+      "groups": {
+        "ALL_clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.2324,
+          "cer_num": 0.2053,
+          "wer_khmercut": 0.4108,
+          "sentence_exact": 0.0449,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.3582,
+            "inserted_not_said": 6
+          }
+        },
+        "age_group=adult_real": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1021,
+          "cer_num": 0.1005,
+          "wer_khmercut": 0.2421,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "age_group=synthetic_tts": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.6073,
+          "cer_num": 0.5117,
+          "wer_khmercut": 0.8591,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.2075,
+            "inserted_not_said": 3
+          }
+        },
+        "code_switch=no": {
+          "n": 158,
+          "speakers": null,
+          "cer": 0.2515,
+          "cer_num": 0.2197,
+          "wer_khmercut": 0.431,
+          "sentence_exact": 0.0506,
+          "math_terms": {
+            "in_reference": 124,
+            "recall": 0.3145,
+            "inserted_not_said": 6
+          }
+        },
+        "code_switch=yes": {
+          "n": 20,
+          "speakers": null,
+          "cer": 0.1575,
+          "cer_num": 0.1513,
+          "wer_khmercut": 0.3313,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.9,
+            "inserted_not_said": 0
+          }
+        },
+        "condition=babble_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.3074,
+          "cer_num": 0.3115,
+          "wer_khmercut": 0.5245,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.75,
+            "inserted_not_said": 4
+          }
+        },
+        "condition=babble_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.189,
+          "cer_num": 0.1888,
+          "wer_khmercut": 0.3476,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8929,
+            "inserted_not_said": 2
+          }
+        },
+        "condition=babble_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.4728,
+          "cer_num": 0.4768,
+          "wer_khmercut": 0.7424,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.6429,
+            "inserted_not_said": 8
+          }
+        },
+        "condition=clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.2324,
+          "cer_num": 0.2053,
+          "wer_khmercut": 0.4108,
+          "sentence_exact": 0.0449,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.3582,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=pink_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1507,
+          "cer_num": 0.1495,
+          "wer_khmercut": 0.3354,
+          "sentence_exact": 0.0723,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8214,
+            "inserted_not_said": 4
+          }
+        },
+        "condition=pink_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1114,
+          "cer_num": 0.1086,
+          "wer_khmercut": 0.2622,
+          "sentence_exact": 0.0723,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 1
+          }
+        },
+        "condition=pink_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.2138,
+          "cer_num": 0.2111,
+          "wer_khmercut": 0.4352,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.7143,
+            "inserted_not_said": 7
+          }
+        },
+        "dataset=fleurs/guard": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1021,
+          "cer_num": 0.1005,
+          "wer_khmercut": 0.2421,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=fleurs/guard|category=fleurs": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1021,
+          "cer_num": 0.1005,
+          "wer_khmercut": 0.2421,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.6073,
+          "cer_num": 0.5117,
+          "wer_khmercut": 0.8591,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.2075,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test|category=child": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.5265,
+          "cer_num": 0.5227,
+          "wer_khmercut": 1.0,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.2,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=general": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.527,
+          "cer_num": 0.5315,
+          "wer_khmercut": 0.7333,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 4,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=lesson": {
+          "n": 6,
+          "speakers": null,
+          "cer": 0.6994,
+          "cer_num": 0.5553,
+          "wer_khmercut": 0.9151,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 12,
+            "recall": 0.1667,
+            "inserted_not_said": 1
+          }
+        },
+        "dataset=synth/test|category=options": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.7253,
+          "cer_num": 0.4908,
+          "wer_khmercut": 0.9677,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 2,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=template": {
+          "n": 59,
+          "speakers": null,
+          "cer": 0.5832,
+          "cer_num": 0.4971,
+          "wer_khmercut": 0.8257,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.2308,
+            "inserted_not_said": 2
+          }
+        },
+        "length=long_>8s": {
+          "n": 73,
+          "speakers": null,
+          "cer": 0.1248,
+          "cer_num": 0.1171,
+          "wer_khmercut": 0.2661,
+          "sentence_exact": 0.0685,
+          "math_terms": {
+            "in_reference": 27,
+            "recall": 0.8148,
+            "inserted_not_said": 3
+          }
+        },
+        "length=medium_3-8s": {
+          "n": 62,
+          "speakers": null,
+          "cer": 0.4379,
+          "cer_num": 0.3568,
+          "wer_khmercut": 0.6616,
+          "sentence_exact": 0.0484,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.2179,
+            "inserted_not_said": 3
+          }
+        },
+        "length=short_<3s": {
+          "n": 43,
+          "speakers": null,
+          "cer": 0.5802,
+          "cer_num": 0.561,
+          "wer_khmercut": 0.867,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 29,
+            "recall": 0.3103,
+            "inserted_not_said": 0
+          }
+        }
+      }
+    },
+    "beam": {
+      "latency_ms": {
+        "p50": 835,
+        "p95": 1384,
+        "rtf": 0.086
+      },
+      "groups": {
+        "ALL_clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.2322,
+          "cer_num": 0.2057,
+          "wer_khmercut": 0.4108,
+          "sentence_exact": 0.0449,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.3582,
+            "inserted_not_said": 6
+          }
+        },
+        "age_group=adult_real": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.102,
+          "cer_num": 0.1003,
+          "wer_khmercut": 0.2427,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "age_group=synthetic_tts": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.6069,
+          "cer_num": 0.5135,
+          "wer_khmercut": 0.8576,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.2075,
+            "inserted_not_said": 3
+          }
+        },
+        "code_switch=no": {
+          "n": 158,
+          "speakers": null,
+          "cer": 0.2515,
+          "cer_num": 0.2204,
+          "wer_khmercut": 0.4315,
+          "sentence_exact": 0.0506,
+          "math_terms": {
+            "in_reference": 124,
+            "recall": 0.3145,
+            "inserted_not_said": 6
+          }
+        },
+        "code_switch=yes": {
+          "n": 20,
+          "speakers": null,
+          "cer": 0.1566,
+          "cer_num": 0.1505,
+          "wer_khmercut": 0.3292,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.9,
+            "inserted_not_said": 0
+          }
+        },
+        "condition=babble_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.3079,
+          "cer_num": 0.3123,
+          "wer_khmercut": 0.5268,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.75,
+            "inserted_not_said": 4
+          }
+        },
+        "condition=babble_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1894,
+          "cer_num": 0.1896,
+          "wer_khmercut": 0.3493,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8929,
+            "inserted_not_said": 2
+          }
+        },
+        "condition=babble_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.4732,
+          "cer_num": 0.4766,
+          "wer_khmercut": 0.7441,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.6429,
+            "inserted_not_said": 8
+          }
+        },
+        "condition=clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.2322,
+          "cer_num": 0.2057,
+          "wer_khmercut": 0.4108,
+          "sentence_exact": 0.0449,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.3582,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=pink_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1511,
+          "cer_num": 0.1499,
+          "wer_khmercut": 0.3354,
+          "sentence_exact": 0.0723,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8214,
+            "inserted_not_said": 4
+          }
+        },
+        "condition=pink_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1116,
+          "cer_num": 0.1088,
+          "wer_khmercut": 0.2646,
+          "sentence_exact": 0.0602,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 1
+          }
+        },
+        "condition=pink_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.2139,
+          "cer_num": 0.2113,
+          "wer_khmercut": 0.4375,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.7143,
+            "inserted_not_said": 7
+          }
+        },
+        "dataset=fleurs/guard": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.102,
+          "cer_num": 0.1003,
+          "wer_khmercut": 0.2427,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=fleurs/guard|category=fleurs": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.102,
+          "cer_num": 0.1003,
+          "wer_khmercut": 0.2427,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.6069,
+          "cer_num": 0.5135,
+          "wer_khmercut": 0.8576,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.2075,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test|category=child": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.5227,
+          "cer_num": 0.5189,
+          "wer_khmercut": 1.0,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.2,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=general": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.527,
+          "cer_num": 0.536,
+          "wer_khmercut": 0.7167,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 4,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=lesson": {
+          "n": 6,
+          "speakers": null,
+          "cer": 0.6994,
+          "cer_num": 0.5762,
+          "wer_khmercut": 0.9151,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 12,
+            "recall": 0.1667,
+            "inserted_not_said": 1
+          }
+        },
+        "dataset=synth/test|category=options": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.7253,
+          "cer_num": 0.4725,
+          "wer_khmercut": 0.9839,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 2,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=template": {
+          "n": 59,
+          "speakers": null,
+          "cer": 0.5832,
+          "cer_num": 0.4971,
+          "wer_khmercut": 0.8231,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.2308,
+            "inserted_not_said": 2
+          }
+        },
+        "length=long_>8s": {
+          "n": 73,
+          "speakers": null,
+          "cer": 0.1248,
+          "cer_num": 0.1179,
+          "wer_khmercut": 0.2655,
+          "sentence_exact": 0.0685,
+          "math_terms": {
+            "in_reference": 27,
+            "recall": 0.8148,
+            "inserted_not_said": 3
+          }
+        },
+        "length=medium_3-8s": {
+          "n": 62,
+          "speakers": null,
+          "cer": 0.4371,
+          "cer_num": 0.3556,
+          "wer_khmercut": 0.6599,
+          "sentence_exact": 0.0484,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.2179,
+            "inserted_not_said": 3
+          }
+        },
+        "length=short_<3s": {
+          "n": 43,
+          "speakers": null,
+          "cer": 0.5802,
+          "cer_num": 0.5623,
+          "wer_khmercut": 0.8777,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 29,
+            "recall": 0.3103,
+            "inserted_not_said": 0
+          }
+        }
+      }
+    },
+    "lm:0.3:1.0": {
+      "latency_ms": {
+        "p50": 841,
+        "p95": 1392,
+        "rtf": 0.087
+      },
+      "groups": {
+        "ALL_clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.1992,
+          "cer_num": 0.1915,
+          "wer_khmercut": 0.3488,
+          "sentence_exact": 0.0787,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.5075,
+            "inserted_not_said": 6
+          }
+        },
+        "age_group=adult_real": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1024,
+          "cer_num": 0.1019,
+          "wer_khmercut": 0.2282,
+          "sentence_exact": 0.1084,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 2
+          }
+        },
+        "age_group=synthetic_tts": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.4779,
+          "cer_num": 0.4531,
+          "wer_khmercut": 0.6692,
+          "sentence_exact": 0.0526,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.3962,
+            "inserted_not_said": 4
+          }
+        },
+        "code_switch=no": {
+          "n": 158,
+          "speakers": null,
+          "cer": 0.2121,
+          "cer_num": 0.2034,
+          "wer_khmercut": 0.3601,
+          "sentence_exact": 0.0886,
+          "math_terms": {
+            "in_reference": 124,
+            "recall": 0.4758,
+            "inserted_not_said": 6
+          }
+        },
+        "code_switch=yes": {
+          "n": 20,
+          "speakers": null,
+          "cer": 0.1488,
+          "cer_num": 0.1465,
+          "wer_khmercut": 0.3043,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.9,
+            "inserted_not_said": 0
+          }
+        },
+        "condition=babble_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.2924,
+          "cer_num": 0.2954,
+          "wer_khmercut": 0.4732,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.7143,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=babble_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1825,
+          "cer_num": 0.1818,
+          "wer_khmercut": 0.3268,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8929,
+            "inserted_not_said": 2
+          }
+        },
+        "condition=babble_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.4474,
+          "cer_num": 0.4506,
+          "wer_khmercut": 0.6801,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.6786,
+            "inserted_not_said": 8
+          }
+        },
+        "condition=clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.1992,
+          "cer_num": 0.1915,
+          "wer_khmercut": 0.3488,
+          "sentence_exact": 0.0787,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.5075,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=pink_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1481,
+          "cer_num": 0.1488,
+          "wer_khmercut": 0.3112,
+          "sentence_exact": 0.0723,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8571,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=pink_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1105,
+          "cer_num": 0.1106,
+          "wer_khmercut": 0.2427,
+          "sentence_exact": 0.1084,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 1
+          }
+        },
+        "condition=pink_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.2099,
+          "cer_num": 0.211,
+          "wer_khmercut": 0.4081,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.7143,
+            "inserted_not_said": 11
+          }
+        },
+        "dataset=fleurs/guard": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1024,
+          "cer_num": 0.1019,
+          "wer_khmercut": 0.2282,
+          "sentence_exact": 0.1084,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 2
+          }
+        },
+        "dataset=fleurs/guard|category=fleurs": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1024,
+          "cer_num": 0.1019,
+          "wer_khmercut": 0.2282,
+          "sentence_exact": 0.1084,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 2
+          }
+        },
+        "dataset=synth/test": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.4779,
+          "cer_num": 0.4531,
+          "wer_khmercut": 0.6692,
+          "sentence_exact": 0.0526,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.3962,
+            "inserted_not_said": 4
+          }
+        },
+        "dataset=synth/test|category=child": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.4659,
+          "cer_num": 0.4659,
+          "wer_khmercut": 0.8269,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.4,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=general": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.4459,
+          "cer_num": 0.4459,
+          "wer_khmercut": 0.65,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 4,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=lesson": {
+          "n": 6,
+          "speakers": null,
+          "cer": 0.6096,
+          "cer_num": 0.5219,
+          "wer_khmercut": 0.7642,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 12,
+            "recall": 0.25,
+            "inserted_not_said": 1
+          }
+        },
+        "dataset=synth/test|category=options": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.3736,
+          "cer_num": 0.3736,
+          "wer_khmercut": 0.5968,
+          "sentence_exact": 0.1,
+          "math_terms": {
+            "in_reference": 2,
+            "recall": 1.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=template": {
+          "n": 59,
+          "speakers": null,
+          "cer": 0.4621,
+          "cer_num": 0.4447,
+          "wer_khmercut": 0.6354,
+          "sentence_exact": 0.0678,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.4231,
+            "inserted_not_said": 3
+          }
+        },
+        "length=long_>8s": {
+          "n": 73,
+          "speakers": null,
+          "cer": 0.1185,
+          "cer_num": 0.1152,
+          "wer_khmercut": 0.25,
+          "sentence_exact": 0.0822,
+          "math_terms": {
+            "in_reference": 27,
+            "recall": 0.8519,
+            "inserted_not_said": 2
+          }
+        },
+        "length=medium_3-8s": {
+          "n": 62,
+          "speakers": null,
+          "cer": 0.3443,
+          "cer_num": 0.3249,
+          "wer_khmercut": 0.5017,
+          "sentence_exact": 0.0968,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.4103,
+            "inserted_not_said": 4
+          }
+        },
+        "length=short_<3s": {
+          "n": 43,
+          "speakers": null,
+          "cer": 0.4904,
+          "cer_num": 0.4904,
+          "wer_khmercut": 0.7181,
+          "sentence_exact": 0.0465,
+          "math_terms": {
+            "in_reference": 29,
+            "recall": 0.4483,
+            "inserted_not_said": 0
+          }
+        }
+      }
+    },
+    "lm:0.5:1.5": {
+      "latency_ms": {
+        "p50": 838,
+        "p95": 1390,
+        "rtf": 0.086
+      },
+      "groups": {
+        "ALL_clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.193,
+          "cer_num": 0.193,
+          "wer_khmercut": 0.3283,
+          "sentence_exact": 0.0899,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.5746,
+            "inserted_not_said": 6
+          }
+        },
+        "age_group=adult_real": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1093,
+          "cer_num": 0.1112,
+          "wer_khmercut": 0.2363,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "age_group=synthetic_tts": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.4341,
+          "cer_num": 0.4323,
+          "wer_khmercut": 0.5727,
+          "sentence_exact": 0.0842,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.4811,
+            "inserted_not_said": 3
+          }
+        },
+        "code_switch=no": {
+          "n": 158,
+          "speakers": null,
+          "cer": 0.1992,
+          "cer_num": 0.198,
+          "wer_khmercut": 0.3281,
+          "sentence_exact": 0.1013,
+          "math_terms": {
+            "in_reference": 124,
+            "recall": 0.5484,
+            "inserted_not_said": 6
+          }
+        },
+        "code_switch=yes": {
+          "n": 20,
+          "speakers": null,
+          "cer": 0.1689,
+          "cer_num": 0.1744,
+          "wer_khmercut": 0.3292,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.9,
+            "inserted_not_said": 0
+          }
+        },
+        "condition=babble_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.2933,
+          "cer_num": 0.2983,
+          "wer_khmercut": 0.472,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.7143,
+            "inserted_not_said": 7
+          }
+        },
+        "condition=babble_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1884,
+          "cer_num": 0.1904,
+          "wer_khmercut": 0.3424,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8929,
+            "inserted_not_said": 4
+          }
+        },
+        "condition=babble_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.45,
+          "cer_num": 0.454,
+          "wer_khmercut": 0.668,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.6786,
+            "inserted_not_said": 10
+          }
+        },
+        "condition=clean": {
+          "n": 178,
+          "speakers": null,
+          "cer": 0.193,
+          "cer_num": 0.193,
+          "wer_khmercut": 0.3283,
+          "sentence_exact": 0.0899,
+          "math_terms": {
+            "in_reference": 134,
+            "recall": 0.5746,
+            "inserted_not_said": 6
+          }
+        },
+        "condition=pink_snr10": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1607,
+          "cer_num": 0.1627,
+          "wer_khmercut": 0.3285,
+          "sentence_exact": 0.0602,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.8571,
+            "inserted_not_said": 7
+          }
+        },
+        "condition=pink_snr20": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1221,
+          "cer_num": 0.1227,
+          "wer_khmercut": 0.2571,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 2
+          }
+        },
+        "condition=pink_snr5": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.22,
+          "cer_num": 0.2205,
+          "wer_khmercut": 0.4127,
+          "sentence_exact": 0.012,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.6786,
+            "inserted_not_said": 9
+          }
+        },
+        "dataset=fleurs/guard": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1093,
+          "cer_num": 0.1112,
+          "wer_khmercut": 0.2363,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=fleurs/guard|category=fleurs": {
+          "n": 83,
+          "speakers": null,
+          "cer": 0.1093,
+          "cer_num": 0.1112,
+          "wer_khmercut": 0.2363,
+          "sentence_exact": 0.0964,
+          "math_terms": {
+            "in_reference": 28,
+            "recall": 0.9286,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test": {
+          "n": 95,
+          "speakers": null,
+          "cer": 0.4341,
+          "cer_num": 0.4323,
+          "wer_khmercut": 0.5727,
+          "sentence_exact": 0.0842,
+          "math_terms": {
+            "in_reference": 106,
+            "recall": 0.4811,
+            "inserted_not_said": 3
+          }
+        },
+        "dataset=synth/test|category=child": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.4811,
+          "cer_num": 0.4811,
+          "wer_khmercut": 0.7308,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 10,
+            "recall": 0.4,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=general": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.4324,
+          "cer_num": 0.4324,
+          "wer_khmercut": 0.6,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 4,
+            "recall": 0.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=lesson": {
+          "n": 6,
+          "speakers": null,
+          "cer": 0.5428,
+          "cer_num": 0.5428,
+          "wer_khmercut": 0.7358,
+          "sentence_exact": 0.0,
+          "math_terms": {
+            "in_reference": 12,
+            "recall": 0.3333,
+            "inserted_not_said": 1
+          }
+        },
+        "dataset=synth/test|category=options": {
+          "n": 10,
+          "speakers": null,
+          "cer": 0.3077,
+          "cer_num": 0.3077,
+          "wer_khmercut": 0.4355,
+          "sentence_exact": 0.1,
+          "math_terms": {
+            "in_reference": 2,
+            "recall": 1.0,
+            "inserted_not_said": 0
+          }
+        },
+        "dataset=synth/test|category=template": {
+          "n": 59,
+          "speakers": null,
+          "cer": 0.4149,
+          "cer_num": 0.4117,
+          "wer_khmercut": 0.5228,
+          "sentence_exact": 0.1186,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.5256,
+            "inserted_not_said": 2
+          }
+        },
+        "length=long_>8s": {
+          "n": 73,
+          "speakers": null,
+          "cer": 0.1245,
+          "cer_num": 0.1263,
+          "wer_khmercut": 0.2568,
+          "sentence_exact": 0.0685,
+          "math_terms": {
+            "in_reference": 27,
+            "recall": 0.8519,
+            "inserted_not_said": 3
+          }
+        },
+        "length=medium_3-8s": {
+          "n": 62,
+          "speakers": null,
+          "cer": 0.3051,
+          "cer_num": 0.3032,
+          "wer_khmercut": 0.4269,
+          "sentence_exact": 0.1452,
+          "math_terms": {
+            "in_reference": 78,
+            "recall": 0.5,
+            "inserted_not_said": 3
+          }
+        },
+        "length=short_<3s": {
+          "n": 43,
+          "speakers": null,
+          "cer": 0.4763,
+          "cer_num": 0.4763,
+          "wer_khmercut": 0.633,
+          "sentence_exact": 0.0465,
+          "math_terms": {
+            "in_reference": 29,
+            "recall": 0.5172,
+            "inserted_not_said": 0
+          }
+        }
+      }
+    }
+  }
+}

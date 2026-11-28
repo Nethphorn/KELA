@@ -1,0 +1,17 @@
+
+lm_sweep_val: 89 clips (5.6 min), decoders ['greedy', 'beam', 'lm:0.1:0', 'lm:0.1:0.5', 'lm:0.2:0', 'lm:0.2:0.5', 'lm:0.2:1.0', 'lm:0.3:0.5', 'lm:0.3:1.0', 'lm:0.5:0.5', 'lm:0.5:1.0', 'lm:0.5:1.5', 'lm:0.8:1.0', 'lm:0.8:2.0']
+  50/89
+  [greedy] ALL_clean: CER 43.0%  condition=clean: CER 43.0%
+  [beam] ALL_clean: CER 43.0%  condition=clean: CER 43.0%
+  [lm:0.1:0] ALL_clean: CER 40.8%  condition=clean: CER 40.8%
+  [lm:0.1:0.5] ALL_clean: CER 39.9%  condition=clean: CER 39.9%
+  [lm:0.2:0] ALL_clean: CER 39.6%  condition=clean: CER 39.6%
+  [lm:0.2:0.5] ALL_clean: CER 38.0%  condition=clean: CER 38.0%
+  [lm:0.2:1.0] ALL_clean: CER 37.0%  condition=clean: CER 37.0%
+  [lm:0.3:0.5] ALL_clean: CER 37.0%  condition=clean: CER 37.0%
+  [lm:0.3:1.0] ALL_clean: CER 35.1%  condition=clean: CER 35.1%
+  [lm:0.5:0.5] ALL_clean: CER 35.8%  condition=clean: CER 35.8%
+  [lm:0.5:1.0] ALL_clean: CER 33.3%  condition=clean: CER 33.3%
+  [lm:0.5:1.5] ALL_clean: CER 31.5%  condition=clean: CER 31.5%
+  [lm:0.8:1.0] ALL_clean: CER 35.4%  condition=clean: CER 35.4%
+  [lm:0.8:2.0] ALL_clean: CER 30.1%  condition=clean: CER 30.1%

@@ -1,0 +1,43 @@
+prompt_id,category,prompt_km,note
+A01,conversation,សួស្តី កេលា,greeting
+A02,conversation,អរុណសួស្តី កេលា,greeting
+A03,conversation,ថ្ងៃនេះខ្ញុំចង់រៀនគណិតវិទ្យា,
+A04,conversation,ខ្ញុំមិនយល់ទេ,
+A05,conversation,ជួយពន្យល់ម្តងទៀតបានទេ,
+A06,conversation,និយាយយឺតៗបន្តិចបានទេ,
+A07,conversation,ខ្ញុំយល់ហើយ,
+A08,conversation,អរគុណ កេលា,
+A09,conversation,ខ្ញុំមិនដឹងទេ,
+A10,conversation,តើយើងរៀនអ្វីថ្ងៃនេះ,
+A11,conversation,ខ្ញុំរៀនចប់ហើយ,
+A12,conversation,ខ្ញុំចង់លេងហ្គេម,
+A13,conversation,លាហើយ កេលា,
+A14,conversation,FREE: ask KELA anything you like,record what the child actually says; transcribe afterwards
+B01,mathematics,តើប្រាំបូកប្រាំស្មើប៉ុន្មាន,
+B02,mathematics,ហេតុអ្វីបានជាបីគុណបួនស្មើដប់ពីរ,
+B03,mathematics,តើខ្ញុំត្រូវដោះស្រាយលំហាត់នេះយ៉ាងដូចម្តេច,
+B04,mathematics,តើប្រភាគមានន័យដូចម្តេច,
+B05,mathematics,តើពីរបូកបីស្មើប៉ុន្មាន,
+B06,mathematics,ដប់ដកបួនស្មើប្រាំមួយ,
+B07,mathematics,តើម្ភៃចែកនឹងប្រាំស្មើប៉ុន្មាន,
+B08,mathematics,មួយភាគពីរធំជាងមួយភាគបួន,
+B09,mathematics,តើខ្ទង់រយមានតម្លៃប៉ុន្មាន,
+B10,mathematics,ចម្លើយគឺសាមសិបប្រាំបីពាន់,
+B11,mathematics,តើការេមានជ្រុងប៉ុន្មាន,
+B12,mathematics,តើត្រីកោណមានមុំប៉ុន្មាន,
+B13,mathematics,តើបរិមាត្រនៃចតុកោណកែងគណនាយ៉ាងដូចម្តេច,
+B14,mathematics,មួយម៉ែត្រស្មើមួយរយសង់ទីម៉ែត្រ,
+B15,mathematics,តើមួយម៉ោងមានប៉ុន្មាននាទី,
+B16,mathematics,ខ្ញុំមានស្វាយប្រាំផ្លែ ម្តាយឱ្យខ្ញុំបីផ្លែទៀត តើខ្ញុំមានស្វាយប៉ុន្មានផ្លែ,word problem
+B17,mathematics,ខ្ញុំគិតថាចម្លើយគឺដប់ពីរ,
+B18,mathematics,តើចម្លើយនេះត្រឹមត្រូវទេ,
+B19,numbers,FREE: count from one to twenty,record and transcribe what is said
+B20,numbers,FREE: read the number shown on the card,show a 3-5 digit number; transcribe the words said
+C01,child_natural,FREE: tell KELA what you did today,unscripted; transcribe hesitations as said
+C02,child_natural,FREE: explain how you solved 7 + 8,unscripted reasoning; keep self-corrections
+C03,child_natural,FREE: ask KELA a question about animals,
+D01,code_switch,កេលា តើ multiplication មានន័យដូចម្តេច,write English words in Latin letters
+D02,code_switch,ខ្ញុំចង់រៀន Grade 2 math,
+D03,code_switch,តើ answer នេះត្រឹមត្រូវទេ,
+D04,code_switch,តើ plus និង minus ខុសគ្នាយ៉ាងដូចម្តេច,
+D05,code_switch,ខ្ញុំ finish ហើយ,

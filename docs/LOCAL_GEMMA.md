@@ -32,7 +32,7 @@ recorded beyond what the tutor prompt already contains.
 # once
 uv venv .venv-mlx --python 3.12 && uv pip install --python .venv-mlx/bin/python mlx-lm==0.32.2
 
-npm run serve:gemma        # port 8200, Gemma 4 + models/kela-gemma4-lora, thinking off
+npm run serve:gemma        # port 8200, Gemma 4 + models/kela-gemma4-lora-v4 (v4, 2026-11-27), thinking off
 npm start                  # port 8000
 ```
 
@@ -84,3 +84,18 @@ Prints each reply with its source and flags (`NOT FROM MODEL (reason)`, `LEAKS A
 The earlier model (`models/kela-gemma-16bit/`, `npm run serve:gemma3-legacy`) is kept for comparison. On 24 Khmer test
 prompts it passed every check on 1, and wrote Lao/Thai letters into Khmer replies; Gemma 4 E2B without any fine-tuning
 passed 11 and never mixed scripts.
+
+## v4 adapter (2026-11-27): the one `npm run serve:gemma` serves
+
+Resumed from `models/kela-gemma4-lora` (kept unchanged; switch back by editing the `--adapter-path` in package.json).
+
+- Data `finetune/data/improved_v4`: 1,200 earlier verified examples, re-rendered with the CURRENT system prompt
+  (KELA identity) and "Mode: general" line, plus 115 everyday-conversation examples x3 (`node finetune/build_everyday.mjs`:
+  greetings, tired, "I don't understand", exercise help, Khmer-English words, follow-ups, identity, safety, verified sums).
+  Rebuild: `node finetune/build_everyday.mjs && node finetune/build_v4.mjs`.
+- Training: 1,545 steps, lr 5e-5, rank 8, 16 layers, ~9 h on a 16 GB M2 (`var/train-v4.log`). Val loss 0.664 -> 0.467.
+- Held-out results (`var/eval-v4.log`, `var/eval_v4.sh`), production -> v4:
+  lesson tasks all-pass 70% -> 92% (answer leaks 4/48 -> 0/48), multi-turn conversations 77% -> 91% (leaks 10/47 -> 0/47).
+- Still wrong without the app's fixed answers on some general-knowledge questions (why the sky is blue). Keep
+  lib/identity.js, lib/curated-answers.js and lib/chat-math.js in front of it. A Khmer teacher should review
+  `finetune/data/everyday/SAMPLES.md` (the new targets) and `eval/conversation/model-v4/REVIEW.md`.

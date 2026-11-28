@@ -504,16 +504,31 @@ button.digit:hover{transform:translateY(-3px)}
 .vm-captions{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
 .vm-captions .who{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .vm-captions span:empty::before{content:"…";color:var(--muted)}
+.vm-captions .partial{opacity:.65}
 .vm-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .voice-mode #vmStop,.voice-mode #vmRetry{display:none}
-.voice-mode[data-state="speaking"] #vmStop,.voice-mode[data-state="thinking"] #vmStop{display:inline-flex}
+.voice-mode[data-state="speaking"] #vmStop,.voice-mode[data-state="thinking"] #vmStop,.voice-mode[data-state="processing"] #vmStop{display:inline-flex}
 .voice-mode[data-state="error"] #vmRetry,.voice-mode[data-state="paused"] #vmRetry{display:inline-flex}
-.voice-mode[data-state="thinking"] .vm-ring{animation:breathe 1.4s ease-in-out infinite;transform:none}
+.voice-mode[data-state="thinking"] .vm-ring,.voice-mode[data-state="processing"] .vm-ring{animation:breathe 1.4s ease-in-out infinite;transform:none}
+.voice-mode[data-state="processing"] .vm-ring{animation-duration:.8s}
 .voice-mode[data-state="speaking"] .vm-ring{background:var(--yellow-soft);animation:talkpulse .5s ease-in-out infinite alternate;transform:none}
 .voice-mode[data-state="speaking"] .vm-wave i{animation:wave .6s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.6s);background:#D9A21B}
-.voice-mode[data-state="thinking"] .vm-wave i,.voice-mode[data-state="paused"] .vm-wave i{height:6px;opacity:.35}
+.voice-mode[data-state="thinking"] .vm-wave i,.voice-mode[data-state="processing"] .vm-wave i,.voice-mode[data-state="paused"] .vm-wave i{height:6px;opacity:.35}
+.voice-mode[data-state="listening"] .vm-ring{border-color:var(--purple)}
+.voice-mode[data-state="interrupted"] .vm-ring{background:var(--coral-soft)}
 .voice-mode[data-state="error"] .vm-ring{background:var(--coral-soft);transform:none}
 .voice-mode[data-state="error"] .vm-wave{visibility:hidden}
+.vm-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:640px}
+.vm-steps li{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:5px 8px;border:2px solid transparent;border-radius:12px;color:var(--muted);opacity:.55;transition:opacity .15s,background .15s}
+.vm-steps b{font-size:14px}
+.vm-steps small{font-family:var(--math);font-size:11px;font-weight:700}
+.vm-steps li[data-step="interrupted"]{display:none}
+.voice-mode[data-state="idle"] li[data-step="idle"],.voice-mode[data-state="paused"] li[data-step="idle"],
+.voice-mode[data-state="listening"] li[data-step="listening"],.voice-mode[data-state="processing"] li[data-step="processing"],
+.voice-mode[data-state="thinking"] li[data-step="thinking"],.voice-mode[data-state="speaking"] li[data-step="speaking"],
+.voice-mode[data-state="interrupted"] li[data-step="interrupted"]{opacity:1;color:var(--ink);background:var(--lav);border-color:var(--ink)}
+.voice-mode[data-state="interrupted"] li[data-step="interrupted"]{display:flex;background:var(--coral-soft)}
+.voice-mode[data-state="error"] .vm-steps{visibility:hidden}
 @keyframes wave{from{height:8px}to{height:46px}}
 @keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1)}}
 @keyframes talkpulse{from{transform:scale(.97)}to{transform:scale(1.04)}}

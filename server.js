@@ -29,7 +29,7 @@ app.use(express.json({ limit: '1mb' }));
 const curriculum = loadCurriculum();
 const llm = createLlm(process.env);
 const fallbackLlm = createFallbackLlm(process.env);
-const tutor = createTutor({ curriculum, llm, fallbackLlm });
+const tutor = createTutor({ curriculum, llm, fallbackLlm, chatMath: process.env.CHAT_MATH === 'model' ? 'model' : 'verified' });
 // Mistake explanations: from the tutor (your Gemma, or curated text) unless Gemini is explicitly chosen.
 const explanationSource = (process.env.EXPLANATION_SOURCE
   || (process.env.GEMINI_API_KEY && !llm ? 'gemini' : 'tutor')).toLowerCase();
@@ -191,13 +191,31 @@ function pcmToWav(pcm, mimeType) {
 }
 
 const speech = createSpeech({ env: process.env, geminiGenerate: generateContent, pcmToWav });
-const talkPipeline = createTalk({ speech, tutor, store });
-const talkStream = createTalkStream({ speech, tutor, store, lessonNotes: process.env.VOICE_LESSON_NOTES !== '0' });
+const talkReplyLanguage = process.env.TALK_REPLY_LANGUAGE === 'en' ? 'en' : 'km';
+const talkPipeline = createTalk({ speech, tutor, store, replyLanguage: talkReplyLanguage });
+const talkStream = createTalkStream({ speech, tutor, store, lessonNotes: process.env.VOICE_LESSON_NOTES !== '0', replyLanguage: talkReplyLanguage });
 
 // Voice mode: one spoken turn, answered as a stream of newline-delimited JSON events (transcript, then each sentence
 // as soon as Gemma has written and the checks have passed it, then done). Lesson notes only when a topic matched.
+// Streaming ASR: the browser posts the audio heard so far (every ~0.7 s while the child talks, and once more the
+// moment they pause) and shows the words as a live caption. Local STT only; {enabled:false} tells the browser to
+// stop asking and fall back to transcribing the whole turn at the end.
+app.post('/api/talk/partial', upload.single('audio'), async (req, res) => {
+  if (!speech.canStreamStt) return res.json({ enabled: false, text: '' });
+  if (!req.file || !req.file.mimetype.startsWith('audio/')) return res.status(400).json({ error: 'Send audio' });
+  try {
+    const out = await speech.transcribePartial({ buffer: req.file.buffer, mimeType: req.file.mimetype });
+    res.json({ enabled: true, text: out?.text ?? '', tier: out?.tier ?? null, ms: out?.ms ?? null });
+  } catch (error) {
+    res.json({ enabled: true, text: '', error: error.message }); // a failed partial is not fatal: the turn sends audio
+  }
+});
+
 app.post('/api/talk/stream', upload.single('audio'), async (req, res, next) => {
-  if (!req.file || !req.file.mimetype.startsWith('audio/')) return res.status(400).json({ error: 'Record a voice message first' });
+  // Either the turn's audio, or the transcript streaming ASR already produced for it (then STT is skipped).
+  const transcript = typeof req.body?.transcript === 'string' ? req.body.transcript.trim() : '';
+  if (transcript.length > 500) return res.status(400).json({ error: 'Transcript is too long' });
+  if (!transcript && (!req.file || !req.file.mimetype.startsWith('audio/'))) return res.status(400).json({ error: 'Record a voice message first' });
   let hist;
   try { hist = JSON.parse(req.body.history || '[]'); } catch { return res.status(400).json({ error: 'Conversation history is invalid' }); }
   if (!Array.isArray(hist) || hist.length > 8 || hist.some((m) => !m || !['user', 'model'].includes(m.role) || typeof m.text !== 'string' || !m.text.trim() || m.text.length > 1000)) {
@@ -207,7 +225,7 @@ app.post('/api/talk/stream', upload.single('audio'), async (req, res, next) => {
   let closed = false;
   res.on('close', () => { closed = true; });
   try {
-    for await (const event of talkStream({ buffer: req.file.buffer, mimeType: req.file.mimetype, history: hist, studentId: validStudent(req.body.studentId) })) {
+    for await (const event of talkStream({ buffer: req.file?.buffer, mimeType: req.file?.mimetype, transcript: transcript || null, history: hist, studentId: validStudent(req.body.studentId) })) {
       if (closed) break; // the child interrupted or ended the call: stop generating
       res.write(JSON.stringify(event) + '\n');
     }
@@ -373,6 +391,27 @@ app.post('/api/talk', upload.single('audio'), async (req, res, next) => {
   }
 });
 
+// Plain speech-to-text with the confidence-aware local -> Gemini fallback (lib/asr-fallback.js). confidence is null
+// unless the local server has a calibration file; needs_repeat=true means "ask the child to say it again".
+app.post('/api/asr/transcribe', upload.single('audio'), async (req, res, next) => {
+  if (!req.file || !req.file.mimetype.startsWith('audio/')) return res.status(400).json({ success: false, error: 'Send audio' });
+  const t0 = performance.now();
+  try {
+    const r = await speech.transcribe({ buffer: req.file.buffer, mimeType: req.file.mimetype });
+    const calibrated = r.confidence && r.confidence.tier !== 'uncalibrated';
+    res.json({
+      success: true, language: 'km', transcription: r.text,
+      model: r.provider === 'local' ? 'kela-khmer-asr' : r.provider, fallback_used: r.fallback_used,
+      confidence: calibrated ? { tier: r.confidence.tier, score: r.confidence.score, calibrated_on: r.confidence.calibration?.calibrated_on ?? null } : null,
+      needs_repeat: r.needs_repeat, decision: r.decision, hypotheses: r.hypotheses,
+      processing_time_ms: Math.round(performance.now() - t0),
+    });
+  } catch (error) {
+    if (error.attempts) return res.status(502).json({ success: false, error: error.message, attempts: error.attempts });
+    next(error);
+  }
+});
+
 app.post('/api/transcribe', upload.single('audio'), async (req, res, next) => {
   try {
     if (!req.file || !req.file.mimetype.startsWith('audio/')) {
@@ -533,6 +572,7 @@ app.listen(port, '127.0.0.1', () => {
     `explanations: ${explanationSource}`,
     `STT: ${process.env.TALK_PIPELINE === 'modular' || speech.hasChain.stt ? speech.sttOrder.join('>') : 'gemini (legacy)'}`,
     `TTS: ${speech.hasChain.tts ? speech.ttsOrder.join('>') : 'gemini (legacy)'}`,
+    `streaming ASR: ${speech.canStreamStt ? 'on' : 'off'}`,
     `Gemini key: ${process.env.GEMINI_API_KEY ? 'present' : 'absent'}`,
   ].join(' | '));
   console.log(`KELA server listening at http://localhost:${port}`);

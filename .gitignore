@@ -19,3 +19,19 @@ models/kela-gemma-16bit/
 models/kela-gemma4-lora/
 *.safetensors
 *.pt
+.venv-mlx.broken-onedrive/
+.venv-mlx
+
+# children's recordings: personal data, never commit
+datasets/khmer-asr/raw/
+datasets/khmer-asr/processed/
+models/khm-asr-ft-v2/
+models/qwen-asr-*/
+
+# python environments (rebuild with pip, never commit)
+.venv-*/
+.venv-*
+
+# third-party code, re-clone with:
+#   git clone https://github.com/NDarayut/Omnilingual-ASR-Khm speech/vendor/Omnilingual-ASR-Khm && git -C speech/vendor/Omnilingual-ASR-Khm checkout 219e43a
+speech/vendor/Omnilingual-ASR-Khm/

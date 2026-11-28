@@ -143,7 +143,11 @@ def main():
             (loss / a.grad_accum).backward()
             if step % a.grad_accum == 0:
                 clip_grad_norm_(model.trainable_parameters(), 5.0); opt.step(); opt.zero_grad(set_to_none=True)
+                if device.type == "mps":
+                    torch.mps.empty_cache()  # MPS's cache otherwise grows each step until a 16 GB Mac swaps
             total, n = total + loss.item(), n + 1
+            if step % 50 == 0:
+                print(f"  step {step}: loss {total / n:.3f}  ({time.time() - t0:.0f}s)", flush=True)
         val_cer, samples = evaluate(model, tokenizer, val)
         guard_cer = evaluate(model, tokenizer, guard)[0] if guard else None
         print(f"epoch {epoch}: loss {total / max(n, 1):.3f}  val CER {val_cer:.2%}" + (f"  guard CER {guard_cer:.2%}" if guard else "") + f"  ({time.time() - t0:.0f}s)", flush=True)
