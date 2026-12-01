@@ -1,0 +1,22 @@
+[Unit]
+Description=KELA Khmer speech (CTC ASR models/khm-asr-ft for answer matching + Khmer TTS, 127.0.0.1:8100)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kela
+Group=kela
+WorkingDirectory=/opt/kela
+Environment=HF_HOME=/opt/kela/.cache/hf
+EnvironmentFile=/etc/kela-device.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+Environment=STT_CHECKPOINT=models/khm-asr-ft
+Environment=STT_DECODER=greedy
+ExecStart=/opt/kela/.venv-speech/bin/python speech/local_speech_server.py --port 8100
+
+[Install]
+WantedBy=multi-user.target

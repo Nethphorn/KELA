@@ -1,0 +1,20 @@
+[Unit]
+Description=KELA tutor model (fine-tuned Gemma 4 E2B, OpenAI-compatible API on 127.0.0.1:8200)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kela
+Group=kela
+WorkingDirectory=/opt/kela
+Environment=HF_HOME=/opt/kela/.cache/hf
+EnvironmentFile=/etc/kela-device.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+ExecStart=/opt/kela/.venv-gemma/bin/python serve/gemma_server.py --model models/kela-gemma4-v4-fused --port 8200 --name kela-gemma --dtype bfloat16
+
+[Install]
+WantedBy=multi-user.target

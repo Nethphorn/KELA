@@ -10,6 +10,7 @@ import { createStore, STUDENT_ID, EventError } from './lib/store.js';
 import { createSpeech, matchSpokenOption } from './lib/speech.js';
 import { createTalk, createTalkStream } from './lib/talk.js';
 import { createRecommender, loadModel } from './lib/recommender.js';
+import { createDeviceRouter } from './lib/device.js';
 
 // GEMINI_DISABLED=1 guarantees nothing is ever sent to Gemini, even if a key is present in the environment.
 if (process.env.GEMINI_DISABLED === '1') delete process.env.GEMINI_API_KEY;
@@ -194,6 +195,9 @@ const speech = createSpeech({ env: process.env, geminiGenerate: generateContent,
 const talkReplyLanguage = process.env.TALK_REPLY_LANGUAGE === 'en' ? 'en' : 'km';
 const talkPipeline = createTalk({ speech, tutor, store, replyLanguage: talkReplyLanguage });
 const talkStream = createTalkStream({ speech, tutor, store, lessonNotes: process.env.VOICE_LESSON_NOTES !== '0', replyLanguage: talkReplyLanguage });
+
+// ESP32 touchscreen client (device/esp32-cyd): compact JSON + raw 8-bit audio, guarded by X-Device-Key = DEVICE_KEY.
+app.use('/api/device', createDeviceRouter({ curriculum, tutor, talk: talkPipeline, speech, record, validStudent, deviceKey: process.env.DEVICE_KEY }));
 
 // Voice mode: one spoken turn, answered as a stream of newline-delimited JSON events (transcript, then each sentence
 // as soon as Gemma has written and the checks have passed it, then done). Lesson notes only when a topic matched.
@@ -566,7 +570,8 @@ app.use((error, req, res, next) => {
   res.status(status).json({ error: status >= 500 ? error.message || 'Server error' : error.message });
 });
 
-app.listen(port, '127.0.0.1', () => {
+// HOST=0.0.0.0 only for testing a device on your own network; in the cloud Caddy (HTTPS) sits in front of 127.0.0.1.
+app.listen(port, process.env.HOST || '127.0.0.1', () => {
   console.log([
     `Tutor: ${llm ? llm.name : 'curated text only (no model configured)'}${fallbackLlm ? ` > ${fallbackLlm.name}` : ''} > curated`,
     `explanations: ${explanationSource}`,
@@ -574,6 +579,7 @@ app.listen(port, '127.0.0.1', () => {
     `TTS: ${speech.hasChain.tts ? speech.ttsOrder.join('>') : 'gemini (legacy)'}`,
     `streaming ASR: ${speech.canStreamStt ? 'on' : 'off'}`,
     `Gemini key: ${process.env.GEMINI_API_KEY ? 'present' : 'absent'}`,
+    `device API: ${process.env.DEVICE_KEY ? 'on' : 'off (no DEVICE_KEY)'}`,
   ].join(' | '));
   console.log(`KELA server listening at http://localhost:${port}`);
 });

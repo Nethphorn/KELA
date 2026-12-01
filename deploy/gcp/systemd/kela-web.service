@@ -1,0 +1,18 @@
+[Unit]
+Description=KELA web app + API (Node, 127.0.0.1:8000, behind Caddy)
+After=network-online.target kela-gemma.service kela-speech.service kela-qwen-asr.service
+Wants=network-online.target
+
+[Service]
+User=kela
+Group=kela
+WorkingDirectory=/opt/kela
+ExecStart=/usr/bin/node --env-file=.env server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

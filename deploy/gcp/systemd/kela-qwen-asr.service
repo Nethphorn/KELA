@@ -1,0 +1,21 @@
+[Unit]
+Description=KELA free Khmer transcription (Qwen3-ASR-0.6B-Khmer, 127.0.0.1:8101)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kela
+Group=kela
+WorkingDirectory=/opt/kela
+Environment=HF_HOME=/opt/kela/.cache/hf
+EnvironmentFile=/etc/kela-device.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+# Your fine-tune instead (push.sh WITH_QWEN_FT=1):  Environment=QWEN_ASR_MODEL=models/qwen-asr-kela-v1/merged-ep3
+ExecStart=/opt/kela/.venv-qwenasr/bin/python speech/qwen_asr_server.py --port 8101
+
+[Install]
+WantedBy=multi-user.target

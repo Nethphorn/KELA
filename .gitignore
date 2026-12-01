@@ -35,3 +35,6 @@ models/qwen-asr-*/
 # third-party code, re-clone with:
 #   git clone https://github.com/NDarayut/Omnilingual-ASR-Khm speech/vendor/Omnilingual-ASR-Khm && git -C speech/vendor/Omnilingual-ASR-Khm checkout 219e43a
 speech/vendor/Omnilingual-ASR-Khm/
+
+# merged Gemma 4 for the cloud (rebuild: deploy/gcp/README.md)
+models/kela-gemma4-v4-fused/

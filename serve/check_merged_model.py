@@ -51,8 +51,11 @@ def check(folder):
                         "Re-merge the adapter into the 16-bit base model (PeftModel.from_pretrained(base_16bit).merge_and_unload()) and save again")
     if cfg.get("use_cache") is False:
         notes.append("config.json has use_cache=false; harmless, the server forces use_cache=true for fast generation")
-    if cfg.get("model_type") != "gemma3_text":
-        notes.append(f"model_type is {cfg.get('model_type')!r}, expected 'gemma3_text'")
+    if cfg.get("model_type") == "gemma4":
+        problems.append("config.json is the multimodal Gemma 4 config but only text weights are present: "
+                        "run serve/export_gemma4_text.py on this folder first")
+    elif cfg.get("model_type") not in ("gemma3_text", "gemma4_text"):
+        notes.append(f"model_type is {cfg.get('model_type')!r}, expected 'gemma3_text' or 'gemma4_text'")
     total_params = None
     if cfg.get("hidden_size") == 1152 and cfg.get("num_hidden_layers") == 26:
         notes.append("architecture matches Gemma 3 1B (hidden 1152, 26 layers)")

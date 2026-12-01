@@ -43,7 +43,11 @@
   },
   "dependencies": {
     "@google/genai": "^2.30.0",
+    "@napi-rs/canvas": "^1.2.1",
     "express": "^5.1.0",
     "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "lv_font_conv": "^1.5.3"
   }
 }
