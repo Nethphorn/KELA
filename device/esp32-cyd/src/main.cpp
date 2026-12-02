@@ -146,6 +146,8 @@ static void audioOutBegin() {
   i2s_driver_install(I2S_NUM_0, &cfg, 0, nullptr);
   // Left DAC channel only (GPIO26 = speaker). Do NOT call i2s_set_pin(NULL): it enables GPIO25 too, the touch clock.
   i2s_set_dac_mode(I2S_DAC_CHANNEL_LEFT_EN);
+  esp_err_t clockError = i2s_set_clk(I2S_NUM_0, RATE, I2S_BITS_PER_SAMPLE_16BIT, I2S_CHANNEL_STEREO);
+  if (clockError != ESP_OK) Serial.printf("speaker I2S clock setup failed: %d\n", (int)clockError);
   i2s_stop(I2S_NUM_0);
 }
 static void writeSilence(int ms) {
@@ -154,7 +156,6 @@ static void writeSilence(int ms) {
   size_t w;
   for (int i = 0; i < ms * RATE / 1000 / 128; i++) i2s_write(I2S_NUM_0, mid, sizeof(mid), &w, portMAX_DELAY);
 }
-
 // ---------------------------------------------------------------- microphone (I2S1, INMP441)
 static void micBegin() {
   i2s_config_t cfg = {};
@@ -245,6 +246,9 @@ class BoardBackend : public Backend {
     ensureWifi();
     HTTPClient http;
     http.setTimeout(60000);
+    const char *responseHeaders[] = {"X-Sample-Rate", "X-Source-Sample-Rate", "X-Source-Channels",
+                                     "X-Source-Bits-Per-Sample", "X-Source-Format", "X-TTS-Provider"};
+    http.collectHeaders(responseHeaders, 6);
     http.begin(client(), url("/api/device/say"));
     http.addHeader("X-Device-Key", DEVICE_KEY);
     http.addHeader("Content-Type", "application/json");
@@ -253,10 +257,19 @@ class BoardBackend : public Backend {
     int code = http.POST(body);
     if (code != 200) { Serial.printf("say -> %d\n", code); http.end(); return false; }
     WiFiClient *s = http.getStreamPtr();
-    int remaining = http.getSize();
+    int responseLength = http.getSize();
+    int remaining = responseLength;
+    String sampleRate = http.header("X-Sample-Rate");
+    String sourceRate = http.header("X-Source-Sample-Rate");
+    String sourceChannels = http.header("X-Source-Channels");
+    String sourceBits = http.header("X-Source-Bits-Per-Sample");
+    String sourceFormat = http.header("X-Source-Format");
+    String provider = http.header("X-TTS-Provider");
     static uint8_t in[512];
     static uint16_t out[1024];
     uint32_t last = millis(), lastPump = 0;
+    uint32_t started = millis(), received = 0, queued = 0, writeMs = 0;
+    esp_err_t writeError = ESP_OK;
     bool stopped = false;
     i2s_start(I2S_NUM_0);
     while (remaining != 0 && millis() - last < 8000) {
@@ -266,15 +279,40 @@ class BoardBackend : public Backend {
       int n = s->readBytes(in, min(avail, sizeof(in)));
       if (n <= 0) continue;
       last = millis();
+      received += n;
       for (int i = 0; i < n; i++) out[2 * i] = out[2 * i + 1] = (uint16_t)in[i] << 8;
-      size_t w;
-      i2s_write(I2S_NUM_0, out, n * 4, &w, portMAX_DELAY);
+      size_t sent = 0;
+      while (sent < (size_t)n * 4) {
+        size_t w = 0;
+        uint32_t writeStarted = millis();
+        writeError = i2s_write(I2S_NUM_0, (const char *)out + sent, (size_t)n * 4 - sent, &w, portMAX_DELAY);
+        writeMs += millis() - writeStarted;
+        queued += w;
+        sent += w;
+        if (writeError != ESP_OK || w == 0) break;
+      }
+      if (writeError != ESP_OK || sent < (size_t)n * 4) break;
       if (remaining > 0) remaining -= n;
       if (ts.touched()) { stopped = true; break; }
     }
     http.end();
     writeSilence(150);
+    uint32_t i2sRate = (uint32_t)(i2s_get_clk(I2S_NUM_0) + 0.5f);
+    if (!i2sRate) i2sRate = RATE;
+    uint32_t duration = (uint32_t)(queued / 4 * 1000UL / i2sRate);
+    uint32_t playbackWait = 0;
+    while (!stopped && writeError == ESP_OK && millis() - started < duration) {
+      lvPump();
+      if (ts.touched()) { stopped = true; break; }
+      uint32_t remainingMs = duration - (millis() - started);
+      playbackWait += min(remainingMs, (uint32_t)10);
+      delay(min(remainingMs, (uint32_t)10));
+    }
     i2s_stop(I2S_NUM_0);
+    Serial.printf("say src=%sHz/%sch/%sbit/fmt%s out=%sHz clk=%uHz tts=%s len=%d pcm=%u i2s=%u duration=%u ms elapsed=%u ms wait=%u ms writes=%u ms err=%d stopped=%d\n",
+                  sourceRate.c_str(), sourceChannels.c_str(), sourceBits.c_str(), sourceFormat.c_str(),
+                  sampleRate.c_str(), i2sRate, provider.c_str(), responseLength, received, queued,
+                  duration, millis() - started, playbackWait, writeMs, (int)writeError, stopped);
     if (stopped) while (ts.touched()) { delay(10); }
     return true;
   }
