@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 12 px
  * Bpp: 4
- * Opts: --font /Users/apple/Documents/kela 5/assets/fonts/Nunito-700.ttf -r 0x20-0x7E,0xB7,0xD7,0xF7,0x2026,0x2212 --size 12 --format lvgl --bpp 4 --no-compress --lv-include lvgl.h -o /Users/apple/Documents/kela 5/device/esp32-cyd/src/assets/nunito_700_12.c
+ * Opts: --font D:\School\Extra\KELA\KELA\assets\fonts\Nunito-700.ttf -r 0x20-0x7E,0xB7,0xD7,0xF7,0x2026,0x2212 --size 12 --format lvgl --bpp 4 --no-compress --lv-include lvgl.h -o D:\School\Extra\KELA\KELA\device\esp32-cyd\src\assets\nunito_700_12.c
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE

@@ -33,7 +33,8 @@ def load(model: str = DEFAULT_MODEL, device: str = "mps", dtype=None):
     import torch
     from qwen_asr import Qwen3ASRModel
     if dtype is None:
-        dtype = torch.float16 if device == "mps" else torch.float32
+        # half precision on GPUs (Apple MPS, NVIDIA CUDA): about 2x faster and half the memory; CPU stays float32
+        dtype = torch.float16 if device in ("mps", "cuda") or str(device).startswith("cuda") else torch.float32
     return Qwen3ASRModel.from_pretrained(model, dtype=dtype, device_map=device, max_inference_batch_size=1, max_new_tokens=256)
 
 

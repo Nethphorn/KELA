@@ -18,5 +18,9 @@ void nextQuestion();
 enum TalkState { T_IDLE, T_LISTENING, T_THINKING, T_SPEAKING, T_AGAIN };
 void setTalkState(TalkState s);
 void showTalkTurn(const char *heard, const char *reply);
+// Desktop preview: open a lesson section at one of its 6 stages (0 = explore ... 5 = reward).
+int courseCount();
+int sectionCountOf(int course);
+void showLessonStage(int course, int section, int stage);
 
 }  // namespace ui

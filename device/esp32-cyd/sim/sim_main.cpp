@@ -36,9 +36,10 @@ class SimBackend : public Backend {
   bool lessons(JsonDocument &out) override { return !deserializeJson(out, run("lessons")); }
   bool questions(const char *lesson, const char *section, const char *topics, int difficulty,
                  const char *ids, const char *exclude, int n, JsonDocument &out) override {
+    auto arg = [](const char *v) { return std::string(v && *v ? v : "-"); };   // "" would shift the other arguments
     return !deserializeJson(out, run(std::string("questions ") + lesson + " " + std::to_string(n) + " "
-      + (section ? section : "-") + " " + (topics ? topics : "-") + " " + std::to_string(difficulty) + " "
-      + (ids ? ids : "-") + " " + (exclude ? exclude : "-")));
+      + arg(section) + " " + arg(topics) + " " + std::to_string(difficulty) + " "
+      + arg(ids) + " " + arg(exclude)));
   }
   bool answer(const char *qid, int sel, JsonDocument &out) override {
     return !deserializeJson(out, run(std::string("answer ") + qid + " " + std::to_string(sel)));
@@ -123,5 +124,16 @@ int main(int argc, char **argv) {
   ui::showTalkTurn("តើ 1/2 ធំជាង 1/4 ទេ?", "បាទ! 1/2 ធំជាង 1/4។ បើចែកនំជា 2 ចំណែក ចំណែកនីមួយៗធំជាងចែកជា 4 ចំណែក។");
   ui::setTalkState(ui::T_SPEAKING); shot("13-talk-speaking");
   ui::go(ui::ERROR); shot("14-error");
+
+  // Every lesson section at every stage: layout check for long Khmer titles (SIM_FLOW=0 skips, it is slow).
+  const char *flow = getenv("SIM_FLOW");
+  if (!flow || strcmp(flow, "0")) {
+    for (int c = 0; c < ui::courseCount(); c++)
+      for (int s = 0; s < ui::sectionCountOf(c); s++)
+        for (int st = 0; st < 6; st++) {
+          char name[48]; snprintf(name, sizeof name, "flow-c%d-s%02d-stage%d", c + 1, s + 1, st + 1);
+          ui::showLessonStage(c, s, st); shot(name);
+        }
+  }
   return 0;
 }

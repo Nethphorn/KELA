@@ -1,0 +1,9 @@
+# Cloud Build: builds deploy/cloudrun/Dockerfile in Google's cloud (the image is ~15 GB with models; nothing is built on the PC).
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'deploy/cloudrun/Dockerfile', '-t', '${_IMAGE}', '.']
+images: ['${_IMAGE}']
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 150
+timeout: 5400s

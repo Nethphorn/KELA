@@ -1,4 +1,4 @@
-import test, { before, after } from 'node:test';
+﻿import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import net from 'node:net';
@@ -99,6 +99,27 @@ test('talk: stages timed, reply truncated, event stored without transcript', asy
   assert.equal(events[0].type, 'voice_turn');
   assert.equal(events[0].transcript, undefined);
   assert.equal(truncateSentences('A។ B។ C។', 2), 'A។ B។');
+});
+
+test('talk: "say it again" (unclear audio) is stored as a valid event and answered, with a real store', async () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kela-')), 'e.jsonl');
+  const store = createStore({ file: f });
+  const speech = { transcribe: async () => ({ text: '', provider: undefined, ms: 50, needs_repeat: true, fallback_used: false, decision: 'empty' }) };
+  const out = await createTalk({ speech, tutor: {}, store })({ buffer: Buffer.from('x'), mimeType: 'audio/wav', studentId: SID });
+  assert.equal(out.needs_repeat, true);
+  assert.ok(out.reply.length > 0);
+  const saved = fs.readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].stt_provider, 'none');
+  assert.equal(saved[0].llm_source, 'clarify');
+});
+
+test('talk: a store that rejects the event does not break the reply', async () => {
+  const store = { storeTranscripts: false, append: () => { throw new EventError('bad'); } };
+  const speech = { transcribe: async () => ({ text: 'hi', provider: 'local', ms: 10, fallback_used: false }) };
+  const tutor = { respond: async () => ({ reply: 'Hello.', source: 'model' }) };
+  const out = await createTalk({ speech, tutor, store })({ buffer: Buffer.from('x'), mimeType: 'audio/wav' });
+  assert.equal(out.reply, 'Hello.');
 });
 
 test('talk: STT failure gives a spoken retry prompt, not a crash', async () => {

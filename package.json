@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env server.js",
+    "win:start": "powershell -ExecutionPolicy Bypass -File scripts/windows/start-all.ps1",
+    "win:setup-asr": "powershell -ExecutionPolicy Bypass -File scripts/windows/setup-asr.ps1",
     "curriculum:build": "node scripts/build-curriculum.mjs",
     "curriculum:validate": "node scripts/validate-curriculum.mjs --report",
     "curriculum:check": "node scripts/build-curriculum.mjs --check && node scripts/validate-curriculum.mjs",

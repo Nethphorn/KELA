@@ -37,7 +37,7 @@ const LABELS = {
   learn_title: ['មេរៀនទាំងអស់', 18, 700],
   learn_lead: ['ជ្រើសរើសមេរៀនដែលអ្នកចង់រៀន', 12, 500],
   practice_title: ['ហាត់ចម្រុះ', 18, 700],
-  practice_lead: ['សំណួរពីគ្រប់មេរៀន។ បើពិបាក សូមសួរ KELA រកតម្រុយ។', 12, 500, 200],
+  practice_lead: ['សំណួរពីគ្រប់មេរៀន។ បើពិបាក សូមសួរ កេឡា រកតម្រុយ។', 12, 500, 200],
   missed_title: ['សំណួរដែលខុស', 11, 600],
   st_done: ['បានបញ្ចប់', 11, 600], st_new: ['មិនទាន់រៀន', 11, 600], st_next: ['ត្រៀមរៀនបន្ត', 11, 600],
   tool_listen: ['ស្តាប់', 13, 600], tool_hint: ['តម្រុយ', 13, 600],
@@ -49,16 +49,27 @@ const LABELS = {
   btn_next: ['បន្ទាប់', 14, 700], btn_finish: ['បញ្ចប់', 14, 700],
   res_pass: ['ពូកែណាស់!', 24, 700], res_fail: ['ហាត់បន្តទៀត!', 24, 700],
   res_reward: ['ទទួលបាន', 13, 500], res_again: ['លេងម្តងទៀត', 14, 700], res_home: ['ទំព័រដើម', 14, 700],
-  talk_title: ['និយាយជាមួយ KELA', 16, 700],
+  talk_title: ['និយាយជាមួយ កេឡា', 16, 700],
   talk_idle: ['ចុចឱ្យជាប់ដើម្បីនិយាយ', 14, 700], talk_listening: ['ខ្ញុំកំពុងស្តាប់…', 14, 700],
-  talk_thinking: ['ចាំខ្ញុំគិតបន្តិច!', 14, 700], talk_speaking: ['KELA កំពុងពន្យល់…', 14, 700],
+  talk_thinking: ['ចាំខ្ញុំគិតបន្តិច!', 14, 700], talk_speaking: ['កេឡា កំពុងពន្យល់…', 14, 700],
   talk_again: ['អូ! តោះសាកម្តងទៀត។', 14, 700],
   talk_hello: ['សួស្តី! តើអ្នកចង់រៀនអ្វីថ្ងៃនេះ?', 13, 500, 128],
   progress_title: ['សមិទ្ធផលរបស់ខ្ញុំ', 18, 700],
   fig_answered: ['សំណួរបានឆ្លើយ', 11, 500], fig_correct: ['ឆ្លើយត្រូវ', 11, 500], fig_stars: ['ផ្កាយ', 11, 500],
   questions: ['សំណួរ', 14, 600],
-  loading: ['កំពុងផ្ទុក…', 14, 600], wifi: ['កំពុងភ្ជាប់ Wi-Fi…', 14, 600],
+  loading: ['កំពុងផ្ទុក…', 14, 600], wifi: ['កំពុងភ្ជាប់វ៉ាយហ្វាយ…', 14, 600],
   err_net: ['មិនអាចភ្ជាប់ម៉ាស៊ីនមេបានទេ', 14, 700, 220], err_tap: ['ចុចដើម្បីសាកម្តងទៀត', 12, 500],
+  // Khmer-only UI: brand, units, levels and captions that used to be English
+  brand: ['កេឡា', 20, 900], brand_big: ['កេឡា', 28, 900],
+  xp_unit: ['ពិន្ទុ', 13, 700],
+  lvl_all: ['ទាំងអស់', 13, 700], lvl_easy: ['ងាយ', 13, 700], lvl_med: ['មធ្យម', 13, 700], lvl_hard: ['ពិបាក', 13, 700],
+  intro_example: ['សូមមើលឧទាហរណ៍នេះ។ តើអ្នកសង្កេតឃើញអ្វី?', 12, 500, 270],
+  intro_goals: ['គោលដៅសិក្សាសម្រាប់ផ្នែកនេះ', 12, 500, 270],
+  intro_idea: ['គំនិតសំខាន់', 12, 500],
+  desc_practice: ['សាកល្បងសំណួរ ៣ ជាមួយតម្រុយ និងអាចសាកម្តងទៀត។', 12, 500, 270],
+  desc_challenge: ['ឆ្លើយសំណួរ ៥ ដើម្បីបញ្ចប់ផ្នែកនេះ។', 12, 500, 270],
+  first_try: ['ត្រូវពេលដំបូង', 14, 700],
+  sections_done: ['ផ្នែកបានបញ្ចប់', 11, 500], sections_unit: ['ផ្នែក', 11, 500],
 };
 
 // ------------------------------------------------------------------ icons: SVG paths on a 24x24 grid, web stroke style
@@ -161,11 +172,11 @@ fs.writeFileSync(path.join(OUT, 'art.c'), art);
 
 // ------------------------------------------------------------------ Nunito (numbers + English) as LVGL fonts
 const FONT_SET = [[700, 12], [800, 14], [900, 16], [900, 20], [900, 28], [900, 44]];
-const conv = path.join(root, 'node_modules/.bin/lv_font_conv');
+const conv = path.join(root, 'node_modules/.bin/lv_font_conv' + (process.platform === 'win32' ? '.cmd' : ''));
 for (const [weight, size] of FONT_SET) {
   const name = `nunito_${weight}_${size}`;
   execFileSync(conv, ['--font', path.join(FONTS, `Nunito-${weight}.ttf`), '-r', '0x20-0x7E,0xB7,0xD7,0xF7,0x2026,0x2212',
-    '--size', String(size), '--format', 'lvgl', '--bpp', '4', '--no-compress', '--lv-include', 'lvgl.h', '-o', path.join(OUT, `${name}.c`)]);
+    '--size', String(size), '--format', 'lvgl', '--bpp', '4', '--no-compress', '--lv-include', 'lvgl.h', '-o', path.join(OUT, `${name}.c`)], process.platform === 'win32' ? { shell: true } : {});
   decls.push(`LV_FONT_DECLARE(${name});`);
 }
 

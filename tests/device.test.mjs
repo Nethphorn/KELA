@@ -1,4 +1,4 @@
-// Device API for the ESP32 touchscreen (lib/device.js): auth, ASCII-only questions, no answer leaks, audio conversion.
+﻿// Device API for the ESP32 touchscreen (lib/device.js): auth, ASCII-only questions, no answer leaks, audio conversion.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -6,7 +6,7 @@ import net from 'node:net';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { asciiText, decodeWav, toDevicePcm, deviceQuestion, pcm16ToWav } from '../lib/device.js';
+import { asciiText, decodeWav, toDevicePcm, deviceQuestion, pcm16ToWav, splitSentences } from '../lib/device.js';
 import { loadCurriculum } from '../lib/curriculum.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -178,4 +178,13 @@ test('/km returns 4-bit alpha images of wrapped Khmer text', async () => {
   assert.ok(imgs[0].w > 20 && imgs[0].h >= 36 && imgs[0].data.some((v) => v === 0xff), 'glyphs have solid pixels');
   assert.ok(imgs[1].w <= 150 && imgs[1].h === 2 * Math.round(16 * 1.6), 'long text wraps to exactly 2 lines');
   assert.equal((await dev('/api/device/km', json({ items: [] }))).status, 400);
+});
+
+test('splitSentences cuts Khmer replies at sentence ends and keeps pieces short', () => {
+  assert.deepEqual(splitSentences('សួស្តី។ តើអ្នកសុខសប្បាយទេ? ល្អណាស់!'), ['សួស្តី។', 'តើអ្នកសុខសប្បាយទេ?', 'ល្អណាស់!']);
+  assert.deepEqual(splitSentences('Hello there. 3.5 is a number'), ['Hello there.', '3.5 is a number']);
+  const long = 'ក'.repeat(50) + ' ' + 'ខ'.repeat(60);
+  const parts = splitSentences(long);
+  assert.ok(parts.length === 2 && parts.every((p) => p.length <= 90), JSON.stringify(parts.map((p) => p.length)));
+  assert.equal(parts.join(' '), long);
 });

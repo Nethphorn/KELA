@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>KELA ESP32 Voice Device: Wiring Guide</title>
+<style>
+@page { size: A4 landscape; margin: 12mm; }
+body { font-family: Segoe UI, Arial, sans-serif; color:#1b2a41; font-size: 11.5px; line-height:1.4; }
+h1 { font-size: 22px; margin:0 0 4px; color:#1d4ed8; }
+h2 { font-size: 15px; margin:12px 0 4px; color:#1d4ed8; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+table { border-collapse: collapse; width:100%; margin: 4px 0; }
+th, td { border:1px solid #c7d2e5; padding:3px 6px; text-align:left; vertical-align:top; }
+th { background:#eaf0fb; }
+.warn { background:#fff4e0; border-left:4px solid #f59e0b; padding:5px 8px; margin:6px 0; }
+.ok { background:#e8f7ee; border-left:4px solid #16a34a; padding:5px 8px; margin:6px 0; }
+.cols { display:flex; gap:16px; } .cols > div { flex:1; }
+code { background:#eef2f9; padding:0 3px; border-radius:3px; }
+ol, ul { margin:3px 0 3px 18px; padding:0; }
+svg text { font-family: Segoe UI, Arial, sans-serif; }
+</style></head><body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+<h1>KELA Voice Device: ESP32 + Microphone + Speaker</h1>
+<div>Parts: ESP32, INMP441 mic, MAX98357A amp, speaker (moved from the ESP32-2432S028 screen), jumper wires. Wiring uses the pin labels printed on your ESP32 board.</div>
+
+<h2>1. System overview</h2>
+<svg viewBox="0 0 1000 150" width="100%">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+  <rect x="5" y="30" width="170" height="90" rx="10" fill="#eaf0fb" stroke="#1d4ed8"/>
+  <text x="90" y="62" text-anchor="middle" font-weight="700">INMP441 mic</text><text x="90" y="82" text-anchor="middle">hears the child</text><text x="90" y="100" text-anchor="middle" font-size="11">I2S digital audio</text>
+  <rect x="230" y="30" width="190" height="90" rx="10" fill="#eaf0fb" stroke="#1d4ed8"/>
+  <text x="325" y="62" text-anchor="middle" font-weight="700">ESP32</text><text x="325" y="82" text-anchor="middle">records, sends over Wi-Fi</text><text x="325" y="100" text-anchor="middle" font-size="11">plays reply audio</text>
+  <rect x="475" y="30" width="190" height="90" rx="10" fill="#fff4e0" stroke="#f59e0b"/>
+  <text x="570" y="62" text-anchor="middle" font-weight="700">PC: KELA server</text><text x="570" y="82" text-anchor="middle">Express, port 8000</text><text x="570" y="100" text-anchor="middle" font-size="11">/api/talk, /api/tts, Gemini</text>
+  <rect x="720" y="30" width="130" height="90" rx="10" fill="#eaf0fb" stroke="#1d4ed8"/>
+  <text x="785" y="62" text-anchor="middle" font-weight="700">MAX98357A</text><text x="785" y="82" text-anchor="middle">I2S amplifier</text>
+  <rect x="890" y="30" width="105" height="90" rx="10" fill="#eaf0fb" stroke="#1d4ed8"/>
+  <text x="942" y="62" text-anchor="middle" font-weight="700">Speaker</text><text x="942" y="82" text-anchor="middle">KELA's voice</text>
+  <line x1="175" y1="75" x2="228" y2="75" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="420" y1="60" x2="473" y2="60" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="473" y1="92" x2="422" y2="92" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="447" y="50" text-anchor="middle" font-size="10">audio</text><text x="447" y="110" text-anchor="middle" font-size="10">reply</text>
+  <line x1="420" y1="104" x2="420" y2="104" stroke="none"/>
+  <path d="M325,120 L325,140 L785,140 L785,122" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="555" y="136" text-anchor="middle" font-size="10">I2S out (BCLK, LRC, DIN)</text>
+  <line x1="850" y1="75" x2="888" y2="75" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>
+<div>Flow: child speaks, mic captures, ESP32 uploads to the PC, KELA server (Gemini) answers, ESP32 plays the answer through the amp and speaker. The ESP32-2432S028 touchscreen is a separate device. It shows the KELA web app that the PC server renders (the server already has <code>DEVICE_SCREEN=1</code> support). It does not carry the mic or speaker.</div>
+
+<h2>2. Parts check</h2>
+<table>
+<tr><th>Part</th><th>Status</th><th>Notes</th></tr>
+<tr><td>ESP32 dev board (classic) + expansion board</td><td>Have</td><td>Seat it on the expansion board and plug USB into the PC. A plain ESP32 has about 300 KB of free RAM and no PSRAM, so audio is streamed, not stored (see page 4). Pin names on the expansion board may read IO26 or D26; they are the same GPIO numbers.</td></tr>
+<tr><td>INMP441 I2S microphone (round board)</td><td>Have</td><td>3.3 V only. Its pads are bare stubs, so wires must be soldered on (or pin headers soldered, then Dupont wires pushed on).</td></tr>
+<tr><td>MAX98357A I2S amplifier</td><td>Have</td><td>Turns the ESP32 digital audio into power for the speaker.</td></tr>
+<tr><td>Speaker (red/black wires)</td><td>Have</td><td>Currently plugged into the ESP32-2432S028 SPEAKER connector. Unplug it and wire it to the amp. Check its impedance (4 or 8 ohm) and watts on the back; the amp supports 4 ohm or more. Remove its small plug or cut the wire, then strip the ends.</td></tr>
+<tr><td>Jumper wires</td><td>Have</td><td>You need 11 connections: 6 mic, 5 amp.</td></tr>
+<tr><td>Soldering iron and solder</td><td class="warn"><b>CHECK</b></td><td>Needed for the mic pads, and for the amp pins if they are not already soldered. Without it, the mic cannot be connected reliably.</td></tr>
+<tr><td>Push button</td><td>Not needed</td><td>Use the BOOT button on the ESP32 (GPIO 0): hold to talk, release to send.</td></tr>
+<tr><td>PC running the KELA server, Wi-Fi, Gemini key</td><td class="warn"><b>REQUIRED</b></td><td>The ESP32 does not run KELA or the AI. It needs the PC server on the same Wi-Fi, with internet and <code>GEMINI_API_KEY</code>.</td></tr>
+</table>
+<div class="ok">The MAX98357A pins (VIN, GND, GAIN, SD, DIN, BCLK, LRC, speaker + and -) match the Adafruit MAX98357A guide. Your breakout may label them slightly differently, so read the silkscreen.</div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+<h1>3. Wiring diagram</h1>
+<svg viewBox="0 0 900 540" width="100%" style="border:1px solid #c7d2e5;border-radius:8px;background:#fbfcff">
+  <!-- ESP32 -->
+  <rect x="330" y="50" width="240" height="440" rx="10" fill="#1f2937"/>
+  <text x="450" y="80" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">ESP32</text>
+  <text x="450" y="98" text-anchor="middle" fill="#9fb3d9" font-size="11">left header and right header as labeled on board</text>
+
+  <!-- ESP left pins -->
+  <g fill="#fff" font-size="12">
+    <text x="340" y="114">3V3</text><text x="340" y="154">GND</text>
+    <text x="340" y="204">GPIO 32</text><text x="340" y="244">GPIO 25</text><text x="340" y="284">GPIO 33</text>
+    <text x="340" y="324">GND</text>
+    <text x="340" y="384" fill="#9fb3d9" font-size="11">BOOT button (GPIO 0)</text><text x="340" y="402" fill="#9fb3d9" font-size="11">is on the board. No wires.</text>
+  </g>
+  <!-- ESP right pins -->
+  <g fill="#fff" font-size="12" text-anchor="end">
+    <text x="560" y="114">VIN (5V)</text><text x="560" y="154">GND</text>
+    <text x="560" y="204">GPIO 26</text><text x="560" y="244">GPIO 27</text><text x="560" y="284">GPIO 22</text>
+  </g>
+
+  <!-- MIC -->
+  <rect x="30" y="80" width="170" height="270" rx="10" fill="#e0ecff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="115" y="104" text-anchor="middle" font-weight="700" font-size="14">INMP441 mic</text>
+  <circle cx="75" cy="205" r="26" fill="#111827"/><circle cx="75" cy="205" r="4" fill="#9ca3af"/>
+  <g font-size="12" text-anchor="end"><text x="192" y="114">VDD</text><text x="192" y="154">GND</text><text x="192" y="204">SCK</text><text x="192" y="244">WS</text><text x="192" y="284">SD</text><text x="192" y="324">L/R</text></g>
+  <!-- BUTTON -->
+  <rect x="30" y="380" width="170" height="60" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="115" y="406" text-anchor="middle" font-weight="700" font-size="12">Hold-to-talk = BOOT button</text>
+  <text x="115" y="424" text-anchor="middle" font-size="10">on the ESP32, nothing to wire</text>
+  <!-- AMP -->
+  <rect x="700" y="80" width="170" height="270" rx="10" fill="#e0ecff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="785" y="104" text-anchor="middle" font-weight="700" font-size="14">MAX98357A</text>
+  <g font-size="12"><text x="708" y="114">VIN</text><text x="708" y="154">GND</text><text x="708" y="204">BCLK</text><text x="708" y="244">LRC</text><text x="708" y="284">DIN</text></g>
+  <text x="708" y="324" font-size="11" fill="#6b7280">GAIN, SD: leave unconnected</text>
+  <text x="745" y="344" text-anchor="middle" font-size="12" font-weight="700">SPK +</text><text x="825" y="344" text-anchor="middle" font-size="12" font-weight="700">SPK -</text>
+  <!-- SPEAKER -->
+  <rect x="700" y="430" width="170" height="80" rx="10" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <ellipse cx="785" cy="480" rx="40" ry="20" fill="#111827"/>
+  <text x="785" y="450" text-anchor="middle" font-size="12" font-weight="700">Speaker</text>
+
+  <!-- wires: mic -->
+  <line x1="200" y1="110" x2="330" y2="110" stroke="#dc2626" stroke-width="3.5"/>
+  <line x1="200" y1="150" x2="330" y2="150" stroke="#111827" stroke-width="3.5"/>
+  <line x1="200" y1="200" x2="330" y2="200" stroke="#f59e0b" stroke-width="3.5"/>
+  <line x1="200" y1="240" x2="330" y2="240" stroke="#16a34a" stroke-width="3.5"/>
+  <line x1="200" y1="280" x2="330" y2="280" stroke="#2563eb" stroke-width="3.5"/>
+  <line x1="200" y1="320" x2="330" y2="320" stroke="#111827" stroke-width="3.5"/>
+  <!-- button -->
+  
+  
+  <!-- amp -->
+  <line x1="570" y1="110" x2="700" y2="110" stroke="#dc2626" stroke-width="3.5"/>
+  <line x1="570" y1="150" x2="700" y2="150" stroke="#111827" stroke-width="3.5"/>
+  <line x1="570" y1="200" x2="700" y2="200" stroke="#f59e0b" stroke-width="3.5"/>
+  <line x1="570" y1="240" x2="700" y2="240" stroke="#16a34a" stroke-width="3.5"/>
+  <line x1="570" y1="280" x2="700" y2="280" stroke="#2563eb" stroke-width="3.5"/>
+  <!-- speaker -->
+  <path d="M745,350 L745,430" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+  <path d="M825,350 L825,470 L860,470" stroke="#111827" stroke-width="3.5" fill="none"/>
+  <text x="640" y="104" text-anchor="middle" font-size="11" fill="#dc2626">5V</text>
+  <text x="250" y="104" text-anchor="middle" font-size="11" fill="#dc2626">3.3V ONLY</text>
+  <text x="250" y="314" text-anchor="middle" font-size="11" fill="#374151">L/R to GND = left channel</text>
+  
+  
+  <text x="650" y="194" text-anchor="middle" font-size="11" fill="#f59e0b">bit clock</text>
+  <text x="650" y="234" text-anchor="middle" font-size="11" fill="#16a34a">word clock</text>
+  <text x="650" y="274" text-anchor="middle" font-size="11" fill="#2563eb">data</text>
+  <text x="250" y="194" text-anchor="middle" font-size="11" fill="#f59e0b">bit clock</text>
+  <text x="250" y="234" text-anchor="middle" font-size="11" fill="#16a34a">word clock</text>
+  <text x="250" y="274" text-anchor="middle" font-size="11" fill="#2563eb">data (mic to ESP)</text>
+  <text x="450" y="520" text-anchor="middle" font-size="11" fill="#6b7280">Red = power, black = ground. Speaker red wire to SPK+, black wire to SPK-. 11 wires in total.</text>
+</svg>
+<div class="warn">Mic VDD goes to <b>3V3</b>. 5 V will destroy the INMP441. The amp's VIN goes to <b>VIN</b> for full volume, and VIN has power only while USB is plugged in.</div>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="page">
+<h1>4. Pin table and build steps</h1>
+<div class="cols">
+<div>
+<h2>Pin table</h2>
+<table>
+<tr><th>From</th><th>To (ESP32)</th><th>Wire</th></tr>
+<tr><td>Mic VDD</td><td>3V3</td><td>red</td></tr>
+<tr><td>Mic GND</td><td>GND</td><td>black</td></tr>
+<tr><td>Mic SCK</td><td>GPIO 32</td><td>orange</td></tr>
+<tr><td>Mic WS</td><td>GPIO 25</td><td>green</td></tr>
+<tr><td>Mic SD</td><td>GPIO 33</td><td>blue</td></tr>
+<tr><td>Mic L/R</td><td>GND</td><td>black</td></tr>
+<tr><td>Amp VIN</td><td>VIN</td><td>red</td></tr>
+<tr><td>Amp GND</td><td>GND</td><td>black</td></tr>
+<tr><td>Amp BCLK</td><td>GPIO 26</td><td>orange</td></tr>
+<tr><td>Amp LRC</td><td>GPIO 27</td><td>green</td></tr>
+<tr><td>Amp DIN</td><td>GPIO 22</td><td>blue</td></tr>
+<tr><td>Hold-to-talk</td><td>BOOT button, GPIO 0 (on board)</td><td>none</td></tr>
+<tr><td>Speaker red / black</td><td>Amp SPK+ / SPK-</td><td>as is</td></tr>
+</table>
+<div class="ok">Pins chosen are safe on a classic ESP32. Avoided: GPIO 6 to 11 (flash), 0, 2, 12, 15 (boot strapping, except GPIO 0 used as the BOOT button after startup), 1 and 3 (USB serial), 34 to 39 (input only, and not needed here).</div>
+<div class="warn"><b>Touchscreen (ESP32-2432S028):</b> keep it as a separate device on its own USB cable. It is not wired to the ESP32. The two devices only meet through the PC server over Wi-Fi.</div>
+</div>
+<div>
+<h2>Build steps</h2>
+<ol>
+<li><b>Power off.</b> Unplug USB.</li>
+<li>Solder 6 header pins (or wires) to the mic pads: SD, VDD, GND, L/R, WS, SCK.</li>
+<li>Unplug the speaker from the ESP32-2432S028 SPEAKER connector. Strip the wire ends and connect them to the amp's SPK+ (red) and SPK- (black). The screen will then be silent, which is fine.</li>
+<li>Wire the mic as in the table. Check VDD goes to 3V3, not 5V.</li>
+<li>Wire the amp. Leave GAIN and SD unconnected (9 dB, stereo-average output).</li>
+<li>No button wiring: the BOOT button on the ESP32 is hold-to-talk. Do not hold it while plugging in USB or pressing RST.</li>
+<li>Re-check each wire against the diagram, then plug USB into the PC.</li>
+<li>In Arduino IDE: board <code>ESP32 Dev Module</code> (or the exact name of your board). If upload stalls on "Connecting...", hold the BOOT button until it starts.</li>
+<li>Run a mic test sketch: record 3 seconds, print the level. Speak and confirm the numbers change.</li>
+<li>Run a speaker test: play a 440 Hz tone for 1 second.</li>
+</ol>
+<h2>Connect to KELA</h2>
+<ol>
+<li>PC and ESP32 on the same Wi-Fi.</li>
+<li>Change the server to listen on <code>0.0.0.0</code> (it is on 127.0.0.1 now) and allow port 8000 in Windows Firewall.</li>
+<li>Find the PC IP with <code>ipconfig</code> (for example 192.168.1.50).</li>
+<li>Firmware: hold BOOT, record 16 kHz mono WAV (stream it, about 5 s max), POST to <code>http://PC-IP:8000/api/talk</code> as multipart field <code>audio</code>.</li>
+<li>Play the audio from the response through I2S to the amp.</li>
+</ol>
+<h2>Troubleshooting</h2>
+<ul>
+<li>No mic signal: swap SCK/WS, check L/R is on GND.</li>
+<li>Very quiet mic data: shift 32-bit samples right by 8 to 14 bits.</li><li>Upload fails with the board resetting: out of memory. Shorten the recording or stream it.</li>
+<li>Speaker hiss with no sound: check BCLK/LRC/DIN are not swapped.</li>
+<li>Amp hot or clicking: speaker is under 4 &#937;, or VIN is unstable.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+<!-- ============ PAGE 4 ============ -->
+<div class="page">
+<h1>5. Connecting to the ESP32-2432S028 touchscreen</h1>
+<div class="warn"><b>No wires between the two boards.</b> The touchscreen and the voice ESP32 are both clients of the KELA server. They connect through your Wi-Fi, not through pins.</div>
+<svg viewBox="0 0 960 230" width="100%">
+  <defs><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+  <rect x="330" y="20" width="300" height="100" rx="12" fill="#fff4e0" stroke="#f59e0b" stroke-width="2"/>
+  <text x="480" y="52" text-anchor="middle" font-weight="700" font-size="15">PC: KELA server (port 8000)</text>
+  <text x="480" y="74" text-anchor="middle" font-size="12">start with DEVICE_SCREEN=1</text>
+  <text x="480" y="94" text-anchor="middle" font-size="12">listening on 0.0.0.0, firewall open</text>
+  <rect x="20" y="130" width="280" height="90" rx="12" fill="#e0ecff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="160" y="160" text-anchor="middle" font-weight="700" font-size="14">ESP32-2432S028 touchscreen</text>
+  <text x="160" y="180" text-anchor="middle" font-size="12">GET /api/device/screen.jpg</text>
+  <text x="160" y="198" text-anchor="middle" font-size="12">POST /api/device/tap</text>
+  <rect x="660" y="130" width="280" height="90" rx="12" fill="#e0ecff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="800" y="160" text-anchor="middle" font-weight="700" font-size="14">Voice ESP32 (mic, amp, speaker)</text>
+  <text x="800" y="180" text-anchor="middle" font-size="12">POST /api/talk</text>
+  <text x="800" y="198" text-anchor="middle" font-size="12">POST /api/tts</text>
+  <line x1="160" y1="130" x2="340" y2="100" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#b)"/>
+  <line x1="800" y1="130" x2="620" y2="100" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="200" y="104" font-size="11" fill="#1d4ed8">Wi-Fi</text><text x="740" y="104" font-size="11" fill="#1d4ed8">Wi-Fi</text>
+</svg>
+<div class="cols">
+<div>
+<h2>Steps</h2>
+<ol>
+<li>Join the PC, the touchscreen and the voice ESP32 to the same Wi-Fi network.</li>
+<li>Find the PC address with <code>ipconfig</code> (example 192.168.1.50).</li>
+<li>In <code>server.js</code>, change <code>app.listen(port, '127.0.0.1', ...)</code> to listen on <code>0.0.0.0</code>, and allow TCP 8000 in Windows Firewall.</li>
+<li>Start the server with the device screen on: <code>$env:DEVICE_SCREEN=1; npm start</code>.</li>
+<li>Touchscreen firmware: point its server address at <code>http://PC-IP:8000</code>. It fetches <code>/api/device/screen.jpg</code> and sends touches to <code>/api/device/tap</code>. Your photo shows it already displaying KELA, so reuse that firmware and only change the address.</li>
+<li>Voice ESP32 firmware: use the same <code>http://PC-IP:8000</code>.</li>
+</ol>
+<div class="warn">DEVICE_SCREEN lets anyone on your network click through the app. Use a private Wi-Fi network.</div>
+</div>
+<div>
+<h2>What a plain ESP32 can and cannot do</h2>
+<table>
+<tr><th>Task</th><th>Works?</th><th>How</th></tr>
+<tr><td>Record the mic</td><td>Yes</td><td>16 kHz, 16-bit mono = 32 KB per second. 10 s would need 320 KB, more than the free RAM, so the firmware records in small blocks and uploads them as it goes (or caps at about 5 s).</td></tr>
+<tr><td>Play the reply</td><td>Yes</td><td>The server's TTS is a 24 kHz WAV. The firmware streams it from Wi-Fi straight to the amp in small blocks. It never stores the whole file.</td></tr>
+<tr><td>Wi-Fi and HTTP</td><td>Yes</td><td>Uses about 60 to 80 KB of RAM.</td></tr>
+<tr><td>Run KELA or the AI</td><td>No</td><td>All of that stays on the PC and Gemini.</td></tr>
+</table>
+<div class="ok">If the voice ESP32 turns out too tight on memory, the S3 board (8 MB PSRAM) is the safer choice. Keep it as a fallback.</div>
+<h2>Alternative: one board only</h2>
+<div>The ESP32-2432S028 is also a classic ESP32 with an onboard speaker amp, and it exposes free pins GPIO 27, 22 and 35 on its CN1 and P3 connectors. In principle the INMP441 could attach there and the speaker would stay as it is. I haven't verified it. It also makes the screen firmware, mic, and speaker share one small chip, so I'd start with the two-board setup above.</div>
+</div>
+</div>
+</div></body></html>
+
+
+
+

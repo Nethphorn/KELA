@@ -1,4 +1,4 @@
-// KELA maths tutor on the ESP32-2432S028R ("Cheap Yellow Display"), LVGL 8 version.
+﻿// KELA maths tutor on the ESP32-2432S028R ("Cheap Yellow Display"), LVGL 8 version.
 //
 // This file is the hardware + network half: display/touch drivers for LVGL, Wi-Fi, HTTPS calls to the KELA device API
 // (lib/device.js), speaker, microphone and flash storage. All screens are in ui/kela_ui.cpp (same design as the web
@@ -9,6 +9,7 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
+#include <ESPmDNS.h>
 #include <HTTPClient.h>
 #include <Preferences.h>
 #include <ArduinoJson.h>
@@ -16,6 +17,10 @@
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
 #include <driver/i2s.h>
+#include <driver/dac.h>
+#include <driver/rtc_io.h>
+#include <soc/sens_reg.h>
+#include <soc/rtc_io_reg.h>
 #include <lvgl.h>
 
 #include "secrets.h"
@@ -31,8 +36,8 @@
 #define MIC_WS 27
 #define MIC_SD 35
 // If the microphone records silence, tie its L/R pin to 3.3V instead, or swap this to I2S_CHANNEL_FMT_ONLY_RIGHT.
-#define MIC_CHANNEL_FMT I2S_CHANNEL_FMT_ONLY_LEFT
-#define MIC_SHIFT 14            // INMP441 gives 24-bit samples in 32-bit words: >>14 = 16-bit with x4 gain
+#define MIC_CHANNEL_FMT I2S_CHANNEL_FMT_ONLY_RIGHT   // L/R tied to GND; this ESP32 I2S driver swaps the slots (measured with the "m" probe)
+#define MIC_SHIFT 13            // INMP441 gives 24-bit samples in 32-bit words: >>13 = 16-bit with x8 gain. >>14 was too quiet (the server's silence gate dropped speech), >>12 clipped (peaks at full scale)
 #define MAX_TALK_SECONDS 8
 
 // Raw touch range -> screen pixels. Set TOUCH_DEBUG 1, watch the serial monitor while touching the corners, adjust.
@@ -100,17 +105,66 @@ static void lvglBegin() {
 }
 
 // ---------------------------------------------------------------- network
+// Server choice: the laptop directly over the same Wi-Fi (plain HTTP, ~0.1 s per request) when it answers,
+// else the public HTTPS address from secrets.h (Tailscale Funnel: a new TLS handshake costs ~3 s per request).
+static String apiHost = KELA_HOST;
+static int apiPort = KELA_PORT;
+static bool apiTls = KELA_HTTPS;
+static void usePublicServer() {
+  if (apiHost != KELA_HOST) Serial.printf("server: public https://%s\n", KELA_HOST);
+  apiHost = KELA_HOST; apiPort = KELA_PORT; apiTls = KELA_HTTPS;
+}
+static void pickServer() {
+#ifdef KELA_LAN_HOST
+  static bool mdnsUp = false;
+  if (!mdnsUp) mdnsUp = MDNS.begin("kela-board");
+  IPAddress ip = mdnsUp ? MDNS.queryHost(KELA_LAN_HOST, 1500) : IPAddress();
+  if ((uint32_t)ip != 0) {
+    WiFiClient probe;
+    if (probe.connect(ip, KELA_LAN_PORT, 800)) {
+      probe.stop();
+      apiHost = ip.toString(); apiPort = KELA_LAN_PORT; apiTls = false;
+      Serial.printf("server: same Wi-Fi as %s.local -> http://%s:%d\n", KELA_LAN_HOST, apiHost.c_str(), apiPort);
+      return;
+    }
+  }
+  Serial.printf("server: %s.local not on this Wi-Fi\n", KELA_LAN_HOST);
+#endif
+  usePublicServer();
+}
+// A failed request on the local address (laptop left the network): switch to the public one for the next request.
+static void serverFailed() { if (!apiTls && apiHost != KELA_HOST) usePublicServer(); }
+
 static WiFiClient &client() {   // HTTPClient::begin needs a WiFiClient (WiFiClientSecure is one)
-  return KELA_HTTPS ? (WiFiClient &)tlsClient : plainClient;
+  return apiTls ? (WiFiClient &)tlsClient : plainClient;
 }
 static String url(const char *path) {
-  return String(KELA_HTTPS ? "https://" : "http://") + KELA_HOST + ":" + KELA_PORT + path;
+  return String(apiTls ? "https://" : "http://") + apiHost + ":" + apiPort + path;
 }
+// Waits up to `ms` for the connection, keeping the screen alive.
+static bool waitWifi(uint32_t ms) {
+  uint32_t t0 = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < ms) { delay(250); lvPump(); }
+  return WiFi.status() == WL_CONNECTED;
+}
+// Joins the Wi-Fi written in secrets.h (WIFI_SSID / WIFI_PASS). Nothing is saved in flash, so every start is a fresh connect.
 static void ensureWifi() {
   if (WiFi.status() == WL_CONNECTED) return;
   WiFi.mode(WIFI_STA);
+  WiFi.persistent(false);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  for (int i = 0; i < 60 && WiFi.status() != WL_CONNECTED; i++) { delay(250); lvPump(); }
+  waitWifi(15000);
+  if (WiFi.status() == WL_CONNECTED) {
+    WiFi.setSleep(false);   // re-applied after every (re)connect
+    Serial.printf("WiFi: joined %s, IP %s\n", WiFi.SSID().c_str(), WiFi.localIP().toString().c_str());
+    pickServer();
+  } else {
+    Serial.printf("WiFi: %s failed (status %d). Networks seen:\n", WIFI_SSID, WiFi.status());
+    int n = WiFi.scanNetworks();
+    for (int i = 0; i < n; i++)
+      Serial.printf("  %s ch%d %ddBm auth%d\n", WiFi.SSID(i).c_str(), WiFi.channel(i), WiFi.RSSI(i), WiFi.encryptionType(i));
+    WiFi.scanDelete();
+  }
 }
 
 // GET or POST JSON; fills `out`. Returns the HTTP status (or a negative HTTPClient error).
@@ -128,41 +182,82 @@ static int apiJson(const char *method, const String &path, const String &body, J
   }
   http.end();
   Serial.printf("%s %s -> %d (heap %u)\n", method, path.c_str(), code, ESP.getFreeHeap());
+  if (code < 0 && code != -2 && !apiTls && apiHost != KELA_HOST) {   // laptop gone from this Wi-Fi: retry on the public address
+    serverFailed();
+    return apiJson(method, path, body, out);
+  }
   return code;
 }
 
-// ---------------------------------------------------------------- speaker (I2S0 -> built-in DAC, GPIO26)
-static void audioOutBegin() {
-  i2s_config_t cfg = {};
-  cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX | I2S_MODE_DAC_BUILT_IN);
-  cfg.sample_rate = RATE;
-  cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
-  cfg.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
-  cfg.communication_format = I2S_COMM_FORMAT_STAND_MSB;
-  cfg.intr_alloc_flags = ESP_INTR_FLAG_LEVEL1;
-  cfg.dma_buf_count = 8;
-  cfg.dma_buf_len = 512;
-  cfg.tx_desc_auto_clear = true;
-  i2s_driver_install(I2S_NUM_0, &cfg, 0, nullptr);
-  // Left DAC channel only (GPIO26 = speaker). Do NOT call i2s_set_pin(NULL): it enables GPIO25 too, the touch clock.
-  i2s_set_dac_mode(I2S_DAC_CHANNEL_LEFT_EN);
-  esp_err_t clockError = i2s_set_clk(I2S_NUM_0, RATE, I2S_BITS_PER_SAMPLE_16BIT, I2S_CHANNEL_STEREO);
-  if (clockError != ESP_OK) Serial.printf("speaker I2S clock setup failed: %d\n", (int)clockError);
-  i2s_stop(I2S_NUM_0);
+// ---------------------------------------------------------------- speaker (built-in DAC on GPIO26, timer driven)
+// The speaker amplifier of the CYD is fed by DAC channel 2 (GPIO26). DAC channel 1 is GPIO25 = touch clock: never enable it.
+// The I2S "built-in DAC" mode played the 16 kHz audio about 5.5x too fast on this board (measured from a video: pitch and
+// duration both x5.5), so samples are written by a 16 kHz hardware timer instead. The rate is then exact by construction.
+static bool speakIgnoreTouch = false;        // set by the serial test command so a stray touch cannot cut the test short
+#define DAC_RING 8192                         // power of two: 0.5 s of audio
+#define DAC_PREBUFFER 4096                    // start playing after 0.25 s is buffered
+static uint8_t dacRing[DAC_RING];
+static volatile uint16_t dacHead = 0, dacTail = 0;
+static volatile uint32_t dacUnderruns = 0;
+static volatile bool dacRunning = false;
+static hw_timer_t *dacTimer = nullptr;
+
+static inline void dacOut(uint8_t v) {
+  SET_PERI_REG_BITS(RTC_IO_PAD_DAC2_REG, RTC_IO_PDAC2_DAC, v, RTC_IO_PDAC2_DAC_S);
 }
-static void writeSilence(int ms) {
-  static uint16_t mid[256];
-  for (auto &s : mid) s = 0x8000;
-  size_t w;
-  for (int i = 0; i < ms * RATE / 1000 / 128; i++) i2s_write(I2S_NUM_0, mid, sizeof(mid), &w, portMAX_DELAY);
+static void IRAM_ATTR onDacTimer() {
+  uint16_t t = dacTail;
+  if (t != dacHead) { dacOut(dacRing[t]); dacTail = (t + 1) & (DAC_RING - 1); }
+  else { dacOut(128); dacUnderruns++; }
+}
+static inline uint16_t dacBuffered() { return (uint16_t)((dacHead - dacTail) & (DAC_RING - 1)); }
+static inline uint16_t dacFree() { return (uint16_t)(DAC_RING - 1 - dacBuffered()); }
+static inline void dacPush(uint8_t v) { uint16_t h = dacHead; dacRing[h] = v; dacHead = (h + 1) & (DAC_RING - 1); }
+static void dacFlush() { dacTail = dacHead; dacUnderruns = 0; }
+// The CYD speaker amplifier is always powered. If the DAC idles at mid-level (128), its output buffer carries supply and
+// digital noise (Wi-Fi bursts, SPI to the screen/touch) straight into the amp, and the speaker beeps/buzzes while nothing
+// plays. So the DAC is only switched on during playback; when idle GPIO26 is a normal GPIO driven LOW (quiet amp input).
+// The level is ramped 0 <-> 128 so switching does not click.
+static void dacPowerOn() {
+  dac_output_enable(DAC_CHANNEL_2);           // re-routes GPIO26 to the DAC pad
+  for (int v = 0; v <= 128; v += 2) { dacOut((uint8_t)v); delayMicroseconds(80); }
+}
+static void dacPowerOff() {
+  for (int v = 128; v >= 0; v -= 2) { dacOut((uint8_t)v); delayMicroseconds(80); }
+  dac_output_disable(DAC_CHANNEL_2);
+  rtc_gpio_deinit(GPIO_NUM_26);               // back to digital GPIO (a disabled DAC pad floats and picks up noise)
+  pinMode(26, OUTPUT);
+  digitalWrite(26, LOW);
+}
+static void audioOutBegin() {
+  dac_output_enable(DAC_CHANNEL_2);           // GPIO26 only
+  // dacOut() writes the DAC register directly (fast enough for the 16 kHz timer ISR), but after reset the DAC is routed to
+  // its cosine generator (SENS_DAC_CW_EN2 = 1) and direct writes are ignored: the speaker stays silent.
+  // dac_output_voltage() clears that routing (and the digital/I2S DAC mode), exactly as ESP-IDF does before every write.
+  CLEAR_PERI_REG_MASK(SENS_SAR_DAC_CTRL1_REG, SENS_SW_TONE_EN);
+  CLEAR_PERI_REG_MASK(SENS_SAR_DAC_CTRL2_REG, SENS_DAC_CW_EN2 | SENS_DAC_DIG_FORCE);
+  dac_output_voltage(DAC_CHANNEL_2, 0);
+  dacOut(0);
+  dacTimer = timerBegin(2, 8, true);          // 80 MHz / 8 = 10 MHz
+  timerAttachInterrupt(dacTimer, &onDacTimer, true);
+  timerAlarmWrite(dacTimer, 10000000UL / RATE, true);  // 625 ticks = exactly 16 kHz
+  dacPowerOff();                              // idle = speaker input held LOW
+}
+static void dacStart() { if (!dacRunning) { dacPowerOn(); timerAlarmEnable(dacTimer); dacRunning = true; } }
+static void dacStop() {
+  bool wasRunning = dacRunning;
+  if (dacRunning) { timerAlarmDisable(dacTimer); dacRunning = false; }
+  dacFlush();
+  if (wasRunning) { dacOut(128); dacPowerOff(); }
 }
 // ---------------------------------------------------------------- microphone (I2S1, INMP441)
+static i2s_channel_fmt_t micFmt = MIC_CHANNEL_FMT;  // can be switched by the serial mic probe
 static void micBegin() {
   i2s_config_t cfg = {};
   cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX);
   cfg.sample_rate = RATE;
   cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT;
-  cfg.channel_format = MIC_CHANNEL_FMT;
+  cfg.channel_format = micFmt;
   cfg.communication_format = I2S_COMM_FORMAT_STAND_I2S;
   cfg.intr_alloc_flags = ESP_INTR_FLAG_LEVEL1;
   cfg.dma_buf_count = 16;        // ~0.5 s of slack while a chunk goes out over TLS / the screen redraws
@@ -176,6 +271,37 @@ static void micBegin() {
   pins.data_in_num = MIC_SD;
   i2s_set_pin(I2S_NUM_1, &pins);
   i2s_stop(I2S_NUM_1);
+}
+
+// Serial "kela:mic": record 0.5 s with each channel setting and print the raw levels, to find a silent microphone's cause.
+// Any channel with nonzero samples has the mic on it. All channels zero = no data: check SD->IO35, SCK->IO22, WS->IO27, 3.3V.
+static void micProbe() {
+  const i2s_channel_fmt_t fmts[] = {I2S_CHANNEL_FMT_ONLY_LEFT, I2S_CHANNEL_FMT_ONLY_RIGHT};
+  const char *names[] = {"ONLY_LEFT", "ONLY_RIGHT"};
+  static int32_t raw[512];
+  for (int k = 0; k < 2; k++) {
+    i2s_driver_uninstall(I2S_NUM_1);
+    micFmt = fmts[k];
+    micBegin();
+    i2s_start(I2S_NUM_1);
+    size_t got;
+    for (int i = 0; i < 4; i++) i2s_read(I2S_NUM_1, raw, sizeof(raw), &got, portMAX_DELAY);
+    int32_t mn = INT32_MAX, mx = INT32_MIN; uint32_t nonzero = 0, n = 0; double sum = 0, sq = 0;
+    for (int b = 0; b < 16; b++) {
+      i2s_read(I2S_NUM_1, raw, sizeof(raw), &got, portMAX_DELAY);
+      for (size_t i = 0; i < got / 4; i++) {
+        int32_t v = raw[i] >> 8;  // 24-bit sample
+        mn = min(mn, v); mx = max(mx, v); if (raw[i]) nonzero++; sum += v; sq += (double)v * v; n++;
+      }
+    }
+    i2s_stop(I2S_NUM_1);
+    double mean = n ? sum / n : 0, rms = n ? sqrt(sq / n - mean * mean) : 0;
+    Serial.printf("mic %s: samples=%u nonzero=%u min=%d max=%d mean=%.0f ac_rms=%.0f\n", names[k], n, nonzero, mn, mx, mean, rms);
+  }
+  i2s_driver_uninstall(I2S_NUM_1);
+  micFmt = MIC_CHANNEL_FMT;
+  micBegin();
+  Serial.println("mic probe done");
 }
 
 // ---------------------------------------------------------------- the backend the screens use
@@ -221,6 +347,7 @@ class BoardBackend : public Backend {
     http.addHeader("Content-Type", "application/json");
     int code = http.POST(body);
     int size = http.getSize();
+    if (code < 0) serverFailed();
     bool ok = false;
     if (code == 200 && size > 3 && size < 200000) {
       uint8_t *buf = (uint8_t *)malloc(size);
@@ -243,9 +370,12 @@ class BoardBackend : public Backend {
   // Stream server TTS to the speaker as it downloads (unsigned 8-bit, 16 kHz). The screen keeps animating; a tap stops it.
   bool speak(const char *text) override {
     if (!text || !*text) return false;
+    uint32_t tCall = millis();
     ensureWifi();
+    uint32_t tWifi = millis();
     HTTPClient http;
     http.setTimeout(60000);
+    http.useHTTP10(true);   // the server streams speech sentence by sentence with no length; HTTP/1.0 = raw bytes, no chunk framing
     const char *responseHeaders[] = {"X-Sample-Rate", "X-Source-Sample-Rate", "X-Source-Channels",
                                      "X-Source-Bits-Per-Sample", "X-Source-Format", "X-TTS-Provider"};
     http.collectHeaders(responseHeaders, 6);
@@ -255,7 +385,9 @@ class BoardBackend : public Backend {
     JsonDocument req; req["text"] = text;
     String body; serializeJson(req, body);
     int code = http.POST(body);
-    if (code != 200) { Serial.printf("say -> %d\n", code); http.end(); return false; }
+    uint32_t tReply = millis();
+    Serial.printf("say timing: wifi %u ms, connect+TLS+reply %u ms\n", tWifi - tCall, tReply - tWifi);
+    if (code != 200) { Serial.printf("say -> %d\n", code); if (code < 0) serverFailed(); http.end(); return false; }
     WiFiClient *s = http.getStreamPtr();
     int responseLength = http.getSize();
     int remaining = responseLength;
@@ -266,12 +398,15 @@ class BoardBackend : public Backend {
     String sourceFormat = http.header("X-Source-Format");
     String provider = http.header("X-TTS-Provider");
     static uint8_t in[512];
-    static uint16_t out[1024];
     uint32_t last = millis(), lastPump = 0;
-    uint32_t started = millis(), received = 0, queued = 0, writeMs = 0;
-    esp_err_t writeError = ESP_OK;
-    bool stopped = false;
-    i2s_start(I2S_NUM_0);
+    uint32_t started = millis(), received = 0;
+    bool stopped = false, playing = false;
+    // The server sends unsigned 8-bit mono at exactly 16 kHz. A hardware timer feeds the DAC at that rate,
+    // so the speed never depends on I2S clock settings. Playback starts once ~0.25 s is buffered.
+    // A tap that is still down when playback starts (the tap on the speaker button) must not cancel it; only a new press does.
+    bool released = false;
+    auto touchStop = [&]() { if (speakIgnoreTouch) return false; bool down = ts.touched(); if (!down) released = true; return down && released; };
+    dacFlush();
     while (remaining != 0 && millis() - last < 8000) {
       if (millis() - lastPump > 40) { lvPump(); lastPump = millis(); }
       size_t avail = s->available();
@@ -280,40 +415,34 @@ class BoardBackend : public Backend {
       if (n <= 0) continue;
       last = millis();
       received += n;
-      for (int i = 0; i < n; i++) out[2 * i] = out[2 * i + 1] = (uint16_t)in[i] << 8;
-      size_t sent = 0;
-      while (sent < (size_t)n * 4) {
-        size_t w = 0;
-        uint32_t writeStarted = millis();
-        writeError = i2s_write(I2S_NUM_0, (const char *)out + sent, (size_t)n * 4 - sent, &w, portMAX_DELAY);
-        writeMs += millis() - writeStarted;
-        queued += w;
-        sent += w;
-        if (writeError != ESP_OK || w == 0) break;
+      for (int i = 0; i < n && !stopped; i++) {
+        while (dacFree() == 0) {                 // buffer full: playback is draining it
+          if (!playing) { dacStart(); playing = true; }
+          if (millis() - lastPump > 40) { lvPump(); lastPump = millis(); }
+          if (touchStop()) { stopped = true; break; }
+          delay(1);
+        }
+        if (stopped) break;
+        dacPush(in[i]);
       }
-      if (writeError != ESP_OK || sent < (size_t)n * 4) break;
+      if (!playing && dacBuffered() >= DAC_PREBUFFER) { dacStart(); playing = true; }
       if (remaining > 0) remaining -= n;
-      if (ts.touched()) { stopped = true; break; }
+      if (stopped || touchStop()) { stopped = true; break; }
     }
     http.end();
-    writeSilence(150);
-    uint32_t i2sRate = (uint32_t)(i2s_get_clk(I2S_NUM_0) + 0.5f);
-    if (!i2sRate) i2sRate = RATE;
-    uint32_t duration = (uint32_t)(queued / 4 * 1000UL / i2sRate);
-    uint32_t playbackWait = 0;
-    while (!stopped && writeError == ESP_OK && millis() - started < duration) {
+    if (!playing && !stopped) { dacStart(); playing = true; }
+    while (!stopped && dacBuffered() > 0) {      // let the last samples play out
       lvPump();
-      if (ts.touched()) { stopped = true; break; }
-      uint32_t remainingMs = duration - (millis() - started);
-      playbackWait += min(remainingMs, (uint32_t)10);
-      delay(min(remainingMs, (uint32_t)10));
+      if (touchStop()) { stopped = true; break; }
+      delay(5);
     }
-    i2s_stop(I2S_NUM_0);
-    Serial.printf("say src=%sHz/%sch/%sbit/fmt%s out=%sHz clk=%uHz tts=%s len=%d pcm=%u i2s=%u duration=%u ms elapsed=%u ms wait=%u ms writes=%u ms err=%d stopped=%d\n",
+    dacStop();
+    uint32_t expectedMs = (uint32_t)((uint64_t)received * 1000 / RATE);
+    Serial.printf("say src=%sHz/%sch/%sbit/fmt%s out=%sHz tts=%s len=%d pcm=%u expected=%u ms elapsed=%u ms underruns=%u stopped=%d\n",
                   sourceRate.c_str(), sourceChannels.c_str(), sourceBits.c_str(), sourceFormat.c_str(),
-                  sampleRate.c_str(), i2sRate, provider.c_str(), responseLength, received, queued,
-                  duration, millis() - started, playbackWait, writeMs, (int)writeError, stopped);
-    if (stopped) while (ts.touched()) { delay(10); }
+                  sampleRate.c_str(), provider.c_str(), responseLength, received,
+                  expectedMs, millis() - started, (unsigned)dacUnderruns, stopped);
+    if (stopped) while (ts.touched()) { delay(10); lvPump(); }   // keep LVGL reading touch so the tap still reaches the button under it
     return true;
   }
 
@@ -323,11 +452,11 @@ class BoardBackend : public Backend {
     ensureWifi();
     WiFiClient &c = client();
     // WiFiClient::setTimeout takes SECONDS on core 2.x; through the Client& base it would be Stream's milliseconds
-    if (KELA_HTTPS) tlsClient.setTimeout(60); else plainClient.setTimeout(60);
-    if (!c.connect(KELA_HOST, KELA_PORT)) return false;
+    if (apiTls) tlsClient.setTimeout(60); else plainClient.setTimeout(60);
+    if (!c.connect(apiHost.c_str(), apiPort)) { serverFailed(); return false; }
     c.printf("POST /api/device/talk HTTP/1.1\r\nHost: %s\r\nX-Device-Key: %s\r\nX-Student-Id: %s\r\n"
              "Content-Type: application/octet-stream\r\nX-Sample-Rate: %d\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n",
-             KELA_HOST, DEVICE_KEY, studentId.c_str(), RATE);
+             apiHost.c_str(), DEVICE_KEY, studentId.c_str(), RATE);
     static int32_t raw[512];
     static int16_t pcm[512];
     i2s_start(I2S_NUM_1);
@@ -335,7 +464,19 @@ class BoardBackend : public Backend {
     for (int i = 0; i < 4; i++) i2s_read(I2S_NUM_1, raw, sizeof(raw), &got, portMAX_DELAY);  // mic warm-up (~130 ms)
     float prevIn = 0, prevOut = 0;   // high-pass: removes the INMP441's DC offset
     uint32_t samples = 0;
-    while (ts.touched() && samples < (uint32_t)MAX_TALK_SECONDS * RATE) {
+    // Tap to talk, like a voice assistant: one tap starts listening; it stops by itself after the child stops speaking
+    // (END_SILENCE_MS of quiet after speech), on a second tap, after NO_SPEECH_MS with no speech, or at MAX_TALK_SECONDS.
+    // Holding the finger down also works (a hold never counts as the "second tap").
+    const uint32_t END_SILENCE_MS = 900, NO_SPEECH_MS = 5000, MIN_TALK_MS = 600;
+    uint32_t t0 = millis(), lastVoice = 0, releasedAt = 0;
+    bool released = false, heardSpeech = false;
+    float floorRms = 1e9f; int loudRun = 0, blocks = 0;
+    while (samples < (uint32_t)MAX_TALK_SECONDS * RATE) {
+      bool down = ts.touched();
+      if (!down && !released) { released = true; releasedAt = millis(); }
+      if (down && released && millis() - releasedAt > 150 && millis() - t0 > MIN_TALK_MS) break;   // second tap = stop
+      if (heardSpeech && millis() - lastVoice > END_SILENCE_MS && !down) break;
+      if (!heardSpeech && millis() - t0 > NO_SPEECH_MS) break;
       i2s_read(I2S_NUM_1, raw, sizeof(raw), &got, portMAX_DELAY);
       int n = got / 4;
       for (int i = 0; i < n; i++) {
@@ -344,6 +485,12 @@ class BoardBackend : public Backend {
         prevIn = x; prevOut = y;
         pcm[i] = (int16_t)constrain((int)y, -32768, 32767);
       }
+      // energy-based speech detection on this 32 ms block: noise floor from the quietest of the first blocks
+      double e = 0; for (int i = 0; i < n; i++) e += (double)pcm[i] * pcm[i];
+      float rms = n ? sqrtf(e / n) : 0;
+      if (blocks++ < 8 && rms < floorRms) floorRms = rms;
+      float thresh = max(700.0f, 3.0f * max(floorRms, 150.0f));
+      if (rms > thresh) { if (++loudRun >= 2) { heardSpeech = true; lastVoice = millis(); } } else loudRun = 0;
       c.printf("%X\r\n", n * 2);
       c.write((const uint8_t *)pcm, n * 2);
       c.print("\r\n");
@@ -407,14 +554,41 @@ void setup() {
   lvglBegin();
 
   WiFi.mode(WIFI_STA);
+  // Modem sleep (the ESP32 default) parks the radio between beacons: every round trip waited 100-300 ms (ping 141 ms avg,
+  // 270 ms max), and one screen makes several requests. Always on costs ~80 mA more, fine on USB power.
+  WiFi.setSleep(false);
   if (strlen(ROOT_CA)) tlsClient.setCACert(ROOT_CA); else tlsClient.setInsecure();
   String mac = WiFi.macAddress();
   mac.replace(":", "");
   studentId = "esp32-" + mac;
+  ensureWifi();
   ui::begin(&board);          // boot screen -> Wi-Fi -> lessons -> Home (or the "can't connect" screen)
 }
 
 void loop() {
+  // Serial test: send "kela:say" to speak a fixed Khmer sentence with touch cancel disabled (used to check playback speed).
+  // Send "kela:beep" for a loud 1 kHz full-swing beep (1.5 s) on the same DAC: if this is silent, the fault is the speaker wiring.
+  // Serial test commands are whole lines ("kela:say", "kela:mic", "kela:beep"). They used to be single letters, and a
+  // stray "t" on the USB line (a PC program probing COM ports) made the board say the test sentence out of nowhere.
+  static String cmd;
+  while (Serial.available()) {
+    char ch = (char)Serial.read();
+    if (ch != '\n' && ch != '\r') { if (cmd.length() < 24) cmd += ch; continue; }
+    String c = cmd; cmd = ""; c.trim();
+    if (c == "kela:say") { speakIgnoreTouch = true; board.speak("ចូរបំពេញចំនួនដែលបាត់តាមលំនាំ"); speakIgnoreTouch = false; }
+    if (c == "kela:mic") micProbe();
+    if (c == "kela:beep") {
+      dacFlush();
+      dacStart();
+      for (uint32_t i = 0; i < (uint32_t)RATE * 3 / 2; i++) {
+        while (dacFree() == 0) delay(1);
+        dacPush((i / (RATE / 2000)) & 1 ? 250 : 5);
+      }
+      while (dacBuffered() > 0) delay(5);
+      dacStop();
+      Serial.println("beep done");
+    }
+  }
   lvPump();
   ui::runPending();
   delay(5);

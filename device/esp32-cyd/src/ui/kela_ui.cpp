@@ -245,7 +245,7 @@ static int sectionBestPct(int lesson, const char *section) {
   return be->load(k, -1);
 }
 static void refreshXp() {
-  if (xpLabel) lv_label_set_text_fmt(xpLabel, "%ld XP", (long)xp());
+  if (xpLabel) { lv_label_set_text_fmt(xpLabel, "%ld", (long)xp()); lv_obj_align(xpLabel, LV_ALIGN_RIGHT_MID, -(14 + (int)km_xp_unit.header.w), 0); }
 }
 static int starsFor(int pct, int pass) { return pct < pass ? 0 : pct == 100 ? 3 : pct >= 80 ? 2 : 1; }
 static int lessonCount() { return (int)lessonsDoc.as<JsonArray>().size(); }
@@ -318,12 +318,14 @@ static void buildShell() {
   border(topbar, RULE, 1);
   lv_obj_t *cat = img(topbar, &kela_happy_28);
   lv_obj_set_pos(cat, 8, 3);
-  lv_obj_t *brand = text(topbar, "KELA", &nunito_900_20, PURPLE_DK);
+  lv_obj_t *brand = img(topbar, &km_brand, PURPLE_DK);
   lv_obj_set_pos(brand, 40, 4);
   lv_obj_t *sub = img(topbar, &km_brand_sub, MUTED);
-  lv_obj_set_pos(sub, 98, 6);
-  xpLabel = text(topbar, "0 XP", &nunito_800_14, INK);
-  lv_obj_align(xpLabel, LV_ALIGN_RIGHT_MID, -10, 0);
+  lv_obj_set_pos(sub, 40 + km_brand.header.w + 8, 6);
+  lv_obj_t *xpUnit = img(topbar, &km_xp_unit, MUTED);
+  lv_obj_align(xpUnit, LV_ALIGN_RIGHT_MID, -10, 0);
+  xpLabel = text(topbar, "0", &nunito_800_14, INK);
+  lv_obj_align(xpLabel, LV_ALIGN_RIGHT_MID, -(14 + (int)km_xp_unit.header.w), 0);
 
   nav = rect(scr, 0, H - NAV, W, NAV, CREAM);
   lv_obj_set_style_border_side(nav, LV_BORDER_SIDE_TOP, 0);
@@ -342,17 +344,13 @@ static void buildShell() {
       lv_obj_t *m = img(b, &ic_mic_20, PAPER);
       lv_obj_center(m);
       lv_obj_add_flag(b, LV_OBJ_FLAG_EVENT_BUBBLE);
-      lv_obj_t *l = img(s, slots[i].label, MUTED);
-      lv_obj_align(l, LV_ALIGN_BOTTOM_MID, 0, -1);
       onClick(s, talkPress);
       continue;
     }
     lv_obj_t *pill = rect(s, 3, 3, 58, NAV - 6, YELLOW_SOFT, 10);
     lv_obj_add_flag(pill, LV_OBJ_FLAG_HIDDEN);
     lv_obj_t *ic = img(s, slots[i].icon, MUTED);
-    lv_obj_align(ic, LV_ALIGN_TOP_MID, 0, 4);
-    lv_obj_t *l = img(s, slots[i].label, MUTED);
-    lv_obj_align(l, LV_ALIGN_BOTTOM_MID, 0, -1);
+    lv_obj_align(ic, LV_ALIGN_CENTER, 0, 0);
     onClick(s, navClick, (void *)(intptr_t)slots[i].p);
   }
 }
@@ -363,7 +361,7 @@ static void setNavActive(Page p) {
     bool on = (Page)(intptr_t)lv_obj_get_user_data(s) == p;
     lv_obj_t *pill = lv_obj_get_child(s, 0);
     if (on) lv_obj_clear_flag(pill, LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(pill, LV_OBJ_FLAG_HIDDEN);
-    for (int c = 1; c <= 2; c++) lv_obj_set_style_img_recolor(lv_obj_get_child(s, c), C(on ? INK : MUTED), 0);
+    lv_obj_set_style_img_recolor(lv_obj_get_child(s, 1), C(on ? INK : MUTED), 0);
   }
 }
 
@@ -372,7 +370,7 @@ static void buildBoot(const lv_img_dsc_t *status) {
   clearContent(true);
   lv_obj_t *cat = img(content, &kela_happy_92);
   lv_obj_align(cat, LV_ALIGN_CENTER, 0, -40);
-  lv_obj_t *t = text(content, "KELA", &nunito_900_28, PURPLE_DK);
+  lv_obj_t *t = img(content, &km_brand_big, PURPLE_DK);
   lv_obj_align(t, LV_ALIGN_CENTER, 0, 24);
   lv_obj_t *s = img(content, status, MUTED);
   lv_obj_align(s, LV_ALIGN_CENTER, 0, 58);
@@ -452,10 +450,12 @@ static void buildHome() {
     JsonObject sec = sectionAt(li, s);
     if (sectionBestPct(id, sec["id"] | "") >= 60) done++;
   }
-  snprintf(en, sizeof en, "%d/%d sections complete", done, sectionCount(li));
+  snprintf(en, sizeof en, "%d/%d", done, sectionCount(li));
   lv_obj_t *t = text(band, en, &nunito_700_12, MUTED);
   lv_obj_set_pos(t, 14, 50);
-  oneLine(t, 150);
+  lv_obj_update_layout(t);
+  lv_obj_t *tu = img(band, &km_sections_done, MUTED);
+  lv_obj_align_to(tu, t, LV_ALIGN_OUT_RIGHT_MID, 5, 0);
   int earned = 0;
   for (int s = 0; s < sectionCount(li); s++) {
     JsonObject sec = sectionAt(li, s);
@@ -497,9 +497,12 @@ static void buildLearn() {
       lv_obj_t *nl = text(n, num, &nunito_900_16, i == next && !done ? PAPER : done ? INK : MUTED);
       lv_obj_center(nl);
       if (lessonTitle[i]) { lv_obj_t *t = img(row, lessonTitle[i], INK); lv_obj_set_pos(t, 52, 0); }
-      char progress[24]; snprintf(progress, sizeof progress, "%d/%d sections", done, sectionCount(i));
+      char progress[24]; snprintf(progress, sizeof progress, "%d/%d", done, sectionCount(i));
       lv_obj_t *en = text(row, progress, &nunito_700_12, MUTED);
       lv_obj_set_pos(en, 52, 25);
+      lv_obj_update_layout(en);
+      lv_obj_t *enu = img(row, &km_sections_unit, MUTED);
+      lv_obj_align_to(enu, en, LV_ALIGN_OUT_RIGHT_MID, 5, 0);
       if (done == sectionCount(i)) starRow(row, 262, 14, 3);
       else { lv_obj_t *s = img(row, i == next ? &km_st_next : &km_st_new, i == next ? PURPLE_DK : MUTED); lv_obj_align(s, LV_ALIGN_RIGHT_MID, -12, 0); }
       onClick(row, openCourseClick, (void *)(intptr_t)i);
@@ -537,13 +540,13 @@ static void buildLearn() {
     lv_obj_t *nl = text(n, num, &nunito_900_16, pct < 0 && i == nextSection ? PAPER : INK);
     lv_obj_center(nl);
     if (titles[i]) { lv_obj_t *t = img(row, titles[i], INK); lv_obj_set_pos(t, 50, 0); }
-    lv_obj_t *en = text(row, sec["title_en"] | "", &nunito_700_12, MUTED);
-    lv_obj_set_pos(en, 50, 25); oneLine(en, 195);
     if (st) starRow(row, 262, 14, st);
     else {
-      char qCount[12]; snprintf(qCount, sizeof qCount, "%d q", sec["questions"] | 0);
+      char qCount[12]; snprintf(qCount, sizeof qCount, "%d", sec["questions"] | 0);
+      lv_obj_t *qUnit = img(row, &km_questions, MUTED);
+      lv_obj_align(qUnit, LV_ALIGN_RIGHT_MID, -10, 0);
       lv_obj_t *countLabel = text(row, qCount, &nunito_800_14, MUTED);
-      lv_obj_align(countLabel, LV_ALIGN_RIGHT_MID, -10, 0);
+      lv_obj_align(countLabel, LV_ALIGN_RIGHT_MID, -(14 + (int)km_questions.header.w), 0);
     }
     onClick(row, openSectionClick, (void *)(intptr_t)i);
   }
@@ -557,20 +560,25 @@ static void buildPractice() {
   lv_obj_set_pos(h, 12, 0);
   if (!missedIds.empty()) {
     lv_obj_t *retry = lineBtn(content, 178, 0, 132, &km_missed_title, &ic_refresh_14);
+    lv_obj_set_height(retry, 26);
     onClick(retry, retryMissedClick);
     lv_obj_t *n = text(retry, std::to_string(missedIds.size()).c_str(), &nunito_800_14, INK);
     lv_obj_align(n, LV_ALIGN_RIGHT_MID, -8, 0);
   }
-  const char *levels[4] = {"All", "Easy", "Med", "Hard"};
+  const lv_img_dsc_t *levels[4] = {&km_lvl_all, &km_lvl_easy, &km_lvl_med, &km_lvl_hard};
+  // one joined 4-part bar: same place on every visit, 74x26 touch targets, selected part filled purple
+  lv_obj_t *seg = rect(content, 10, 30, 300, 30, PAPER, 10);
+  border(seg, INK, 2);
+  lv_obj_set_style_pad_all(seg, 0, 0);
   for (int i = 0; i < 4; i++) {
-    int x = 10 + i * 75;
-    lv_obj_t *b = rect(content, x, 26, 68, 24, practiceDifficulty == i ? PURPLE : PAPER, 8);
-    border(b, practiceDifficulty == i ? PURPLE_DK : RULE, 1);
-    lv_obj_t *label = text(b, levels[i], &nunito_800_14, practiceDifficulty == i ? PAPER : INK);
+    bool on = practiceDifficulty == i;
+    lv_obj_t *b = rect(seg, i * 74, 0, 74, 26, on ? PURPLE : PAPER, 8);
+    lv_obj_set_style_border_width(b, 0, 0);
+    lv_obj_t *label = img(b, levels[i], on ? PAPER : INK);
     lv_obj_center(label);
     onClick(b, difficultyClick, (void *)(intptr_t)i);
   }
-  lv_obj_t *list = frame(content, 0, 56, W, 106);
+  lv_obj_t *list = frame(content, 0, 66, W, 96);
   lv_obj_set_style_border_side(list, LV_BORDER_SIDE_TOP, 0);
   border(list, RULE, 1);
   lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
@@ -597,8 +605,6 @@ static void buildPractice() {
     lv_obj_t *row = frame(list, 0, 0, W, 38);
     lv_obj_set_style_border_side(row, LV_BORDER_SIDE_BOTTOM, 0);
     border(row, RULE, 1);
-    lv_obj_t *en = text(row, practiceTargets[i].titleEn.c_str(), &nunito_700_12, MUTED);
-    lv_obj_set_pos(en, 10, 20); oneLine(en, 255);
     onClick(row, topicPracticeClick, (void *)(intptr_t)i);
     rows.push_back(row);
   }
@@ -609,7 +615,7 @@ static void buildPractice() {
     khmer(items, n, images);
     for (int i = 0; i < n; i++) if (images[i]) {
       lv_obj_t *title = img(rows[base + i], images[i], INK);
-      lv_obj_set_pos(title, 10, 0);
+      lv_obj_align(title, LV_ALIGN_LEFT_MID, 10, 0);
     }
   }
 }
@@ -637,7 +643,7 @@ static void buildProgress() {
     lv_obj_t *b = text(f, v[i], &nunito_900_28, PURPLE_DK);
     lv_obj_set_pos(b, i ? 10 : 0, 0);
     if (labels[i]) { lv_obj_t *l = img(f, labels[i], MUTED); lv_obj_set_pos(l, i ? 10 : 0, 32); }
-    else { lv_obj_t *l = text(f, "XP", &nunito_800_14, MUTED); lv_obj_set_pos(l, 0, 34); }
+    else { lv_obj_t *l = img(f, &km_xp_unit, MUTED); lv_obj_set_pos(l, 0, 32); }
   }
   (void)cor;
   for (int i = 0; i < lessonCount(); i++) {
@@ -734,13 +740,6 @@ static void buildQuestion() {
   lv_img_dsc_t *kmImg = nullptr;
   KmItem item = {km, W - 20, 16, 600, "center", hasVisual || !grid ? 2 : 3};
   if (*km && khmer(&item, 1, &kmImg) && kmImg) img(qbox, kmImg, INK);
-  const char *en = q["prompt"] | "";
-  if (*en && grid) {
-    lv_obj_t *e = text(qbox, en, &nunito_700_12, MUTED);
-    lv_obj_set_width(e, W - 24);
-    lv_obj_set_style_text_align(e, LV_TEXT_ALIGN_CENTER, 0);
-    oneLine(e, W - 24);
-  }
 
   static const lv_img_dsc_t *keys[4] = {&km_key_0, &km_key_1, &km_key_2, &km_key_3};
   for (int i = 0; i < nopt; i++) {
@@ -896,7 +895,6 @@ static void buildLessonFlow() {
   JsonObject course = courseAt(flowCourse);
   JsonObject section = sectionAt(flowCourse, flowSection);
   const char *stageKm[6] = {"រុករក", "ស្វែងយល់", "រៀន", "ហាត់", "សាកល្បង", "រង្វាន់"};
-  const char *stageEn[6] = {"Explore", "Discover", "Learn", "Practice", "Challenge", "Earn"};
 
   char counter[8]; snprintf(counter, sizeof counter, "%d/6", flowStage + 1);
   lv_obj_t *count = text(content, counter, &nunito_800_14, MUTED);
@@ -907,29 +905,32 @@ static void buildLessonFlow() {
     lv_obj_t *title = img(content, stageImage, INK);
     lv_obj_set_pos(title, 55, 5);
   }
-  lv_obj_t *enStage = text(content, stageEn[flowStage], &nunito_700_12, MUTED);
-  lv_obj_align(enStage, LV_ALIGN_TOP_RIGHT, -10, 8);
 
   lv_obj_t *card = rect(content, 8, 34, 304, 156, PAPER, 10);
   border(card, RULE, 1);
   lv_obj_set_style_pad_all(card, 8, 0);
   lv_obj_add_flag(card, LV_OBJ_FLAG_SCROLLABLE);
 
-  KmItem sectionItem = {section["title_km"] | "", 270, 15, 700, "center", 2};
+  // Narrower than the card so a long title never runs under the speaker button (top right), and everything below
+  // the title moves down by `dy` when the title wraps to 2 lines.
+  KmItem sectionItem = {section["title_km"] | "", 228, 15, 700, "center", 2};
   lv_img_dsc_t *sectionImage = nullptr;
+  int titleH = 22;
   if (khmer(&sectionItem, 1, &sectionImage) && sectionImage) {
     lv_obj_t *title = img(card, sectionImage, PURPLE_DK);
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 0);
+    titleH = sectionImage->header.h;
   }
+  const int dy = std::max(0, titleH + 8 - 36);
 
   if (flowStage == 0) {
-    lv_obj_t *intro = text(card, "Look at this example. What do you notice?", &nunito_700_12, MUTED);
-    lv_obj_set_pos(intro, 4, 36);
+    lv_obj_t *intro = img(card, &km_intro_example, MUTED);
+    lv_obj_set_pos(intro, 4, 36 + dy);
     JsonObject example = exampleDoc[0].as<JsonObject>();
     const char *visual = example["visual"] | "";
     if (*visual) {
       lv_obj_t *v = text(card, visual, &nunito_900_28, PURPLE_DK);
-      lv_obj_align(v, LV_ALIGN_TOP_MID, 0, 54);
+      lv_obj_align(v, LV_ALIGN_TOP_MID, 0, 54 + dy);
     }
     const char *prompt = example["km"] | "";
     if (*prompt) {
@@ -937,14 +938,14 @@ static void buildLessonFlow() {
       lv_img_dsc_t *im = nullptr;
       if (khmer(&item, 1, &im) && im) {
         lv_obj_t *q = img(card, im, INK);
-        lv_obj_align(q, LV_ALIGN_TOP_MID, 0, *visual ? 94 : 62);
+        lv_obj_align(q, LV_ALIGN_TOP_MID, 0, (*visual ? 94 : 62) + dy);
       }
     }
     lv_obj_t *listen = iconBtn(card, 260, 2, &ic_speaker_16);
     onClick(listen, sayClick, (void *)(example["say"] | ""));
   } else if (flowStage == 1) {
-    lv_obj_t *intro = text(card, "Learning goals for this section", &nunito_700_12, MUTED);
-    lv_obj_set_pos(intro, 4, 36);
+    lv_obj_t *intro = img(card, &km_intro_goals, MUTED);
+    lv_obj_set_pos(intro, 4, 36 + dy);
     JsonArray sectionTopics = section["topics"].as<JsonArray>();
     std::vector<std::string> titles, english;
     for (JsonObject objective : course["objectives"].as<JsonArray>()) {
@@ -959,24 +960,26 @@ static void buildLessonFlow() {
         english.push_back(objective["title_en"] | "");
       }
     }
-    std::vector<lv_obj_t *> rows;
-    for (size_t i = 0; i < titles.size(); i++) {
-      lv_obj_t *row = frame(card, 0, 0, 278, 42);
-      lv_obj_set_style_border_side(row, LV_BORDER_SIDE_BOTTOM, 0);
-      border(row, RULE, 1);
-      lv_obj_t *en = text(row, english[i].c_str(), &nunito_700_12, MUTED);
-      lv_obj_set_pos(en, 2, 22); oneLine(en, 268);
-      rows.push_back(row);
-    }
+    // One row per learning goal, stacked under the "goals" label. Each row is as tall as its rendered Khmer line,
+    // so rows never sit on top of each other (they used to all be created at y = 0, over the section title).
+    std::vector<lv_img_dsc_t *> goalImages(titles.size(), nullptr);
     for (size_t base = 0; base < titles.size(); base += 8) {
       int n = (int)std::min<size_t>(8, titles.size() - base);
-      KmItem items[8]; lv_img_dsc_t *images[8] = {};
-      for (int i = 0; i < n; i++) items[i] = {titles[base + i].c_str(), 270, 13, 600, "left", 1};
-      khmer(items, n, images);
-      for (int i = 0; i < n; i++) if (images[i]) {
-        lv_obj_t *title = img(rows[base + i], images[i], INK);
-        lv_obj_set_pos(title, 2, 0);
+      KmItem items[8];
+      for (int i = 0; i < n; i++) items[i] = {titles[base + i].c_str(), 270, 13, 600, "left", 2};
+      khmer(items, n, &goalImages[base]);
+    }
+    int y = 58 + dy;
+    for (size_t i = 0; i < titles.size(); i++) {
+      int h = goalImages[i] ? goalImages[i]->header.h : 20;
+      lv_obj_t *row = frame(card, 0, y, 278, h + 8);
+      lv_obj_set_style_border_side(row, LV_BORDER_SIDE_BOTTOM, 0);
+      border(row, RULE, 1);
+      if (goalImages[i]) {
+        lv_obj_t *title = img(row, goalImages[i], INK);
+        lv_obj_set_pos(title, 2, 4);
       }
+      y += h + 8;
     }
   } else if (flowStage == 2) {
     JsonObject note;
@@ -984,32 +987,33 @@ static void buildLessonFlow() {
     for (JsonObject item : course["notes"].as<JsonArray>()) {
       if ((item["page"] | 0) == notePage) { note = item; break; }
     }
-    lv_obj_t *intro = text(card, "Key idea", &nunito_700_12, MUTED);
-    lv_obj_set_pos(intro, 4, 36);
-    const char *idea = note["text_en"] | section["title_en"] | "";
+    lv_obj_t *intro = img(card, &km_intro_idea, MUTED);
+    lv_obj_set_pos(intro, 4, 36 + dy);
+    const char *idea = note["title_km"] | section["title_km"] | "";
     KmItem item = {idea, 270, 14, 500, "left", 5};
     lv_img_dsc_t *im = nullptr;
     if (khmer(&item, 1, &im) && im) {
       lv_obj_t *body = img(card, im, INK);
-      lv_obj_align(body, LV_ALIGN_TOP_LEFT, 4, 58);
+      lv_obj_align(body, LV_ALIGN_TOP_LEFT, 4, 58 + dy);
     }
     lv_obj_t *listen = iconBtn(card, 260, 2, &ic_speaker_16);
     onClick(listen, sayClick, (void *)(note["title_km"] | section["title_km"] | ""));
   } else if (flowStage == 3 || flowStage == 4) {
     bool practice = flowStage == 3;
     bool done = practice ? flowPracticeDone : flowChallengeDone;
-    const char *desc = practice ? "Try 3 questions with hints and retries."
-                                : "Answer 5 questions to finish this section.";
-    lv_obj_t *intro = text(card, desc, &nunito_700_12, MUTED);
-    lv_obj_align(intro, LV_ALIGN_TOP_MID, 0, 48);
+    const lv_img_dsc_t *desc = practice ? &km_desc_practice : &km_desc_challenge;
+    lv_obj_t *intro = img(card, desc, MUTED);
+    lv_obj_align(intro, LV_ALIGN_TOP_MID, 0, 48 + dy);
     if (done) {
       char result[32];
-      snprintf(result, sizeof result, "First try: %d / %d", practice ? flowPracticeScore : flowChallengeScore,
+      snprintf(result, sizeof result, "%d / %d", practice ? flowPracticeScore : flowChallengeScore,
                practice ? flowPracticeTotal : flowChallengeTotal);
+      lv_obj_t *firstTry = img(card, &km_first_try, MUTED);
+      lv_obj_align(firstTry, LV_ALIGN_TOP_MID, 0, 66 + dy);
       lv_obj_t *summary = text(card, result, &nunito_900_20, PURPLE_DK);
-      lv_obj_align(summary, LV_ALIGN_TOP_MID, 0, 72);
+      lv_obj_align(summary, LV_ALIGN_TOP_MID, 0, 84 + dy);
     }
-    lv_obj_t *start = primaryBtn(card, 76, 110, 136, done ? &km_res_again : &km_btn_start, &ic_next_14);
+    lv_obj_t *start = primaryBtn(card, 76, 110 + dy, 136, done ? &km_res_again : &km_btn_start, &ic_next_14);
     onClick(start, practice ? lessonPracticeClick : lessonChallengeClick);
   } else {
     int pct = flowChallengeTotal ? flowChallengeScore * 100 / flowChallengeTotal : 0;
@@ -1017,14 +1021,14 @@ static void buildLessonFlow() {
     int starsEarned = starsFor(pct, pass);
     for (int i = 0; i < 3; i++) {
       lv_obj_t *star = img(card, i < starsEarned ? &star_on_30 : &star_off_30);
-      lv_obj_set_pos(star, 84 + i * 42, 42);
+      lv_obj_set_pos(star, 84 + i * 42, 42 + dy);
     }
     char result[32]; snprintf(result, sizeof result, "%d / %d correct", flowChallengeScore, flowChallengeTotal);
     lv_obj_t *summary = text(card, result, &nunito_900_28, PURPLE_DK);
-    lv_obj_align(summary, LV_ALIGN_TOP_MID, 0, 82);
+    lv_obj_align(summary, LV_ALIGN_TOP_MID, 0, 82 + dy);
     char xpGain[24]; snprintf(xpGain, sizeof xpGain, "+%d XP", flowChallengeScore * 10);
     lv_obj_t *reward = text(card, xpGain, &nunito_800_14, YELLOW_INK);
-    lv_obj_align(reward, LV_ALIGN_TOP_MID, 0, 118);
+    lv_obj_align(reward, LV_ALIGN_TOP_MID, 0, 118 + dy);
   }
 
   if (flowStage > 0) {
@@ -1044,6 +1048,7 @@ static void buildLessonFlow() {
 }
 
 // ------------------------------------------------------------------ talk (web voice mode: orb, states, captions)
+static const char *TALK_HELLO_KM = "សួស្តី! តើអ្នកចង់រៀនអ្វីថ្ងៃនេះ?";   // same words as the km_talk_hello bubble
 static lv_obj_t *orb, *orbCat, *stateKm, *stateEn, *chat, *bars[7];
 static TalkState talkState = T_IDLE;
 static uint32_t animTick = 0;
@@ -1068,11 +1073,11 @@ void setTalkState(TalkState s) {
   if (page != TALK || !orb) return;
   struct Look { uint32_t ring, line; int lw; const lv_img_dsc_t *cat, *km; const char *en; uint32_t wave; };
   static const Look looks[] = {
-      {LAV, INK, 3, &kela_happy_92, &km_talk_idle, "Hold KELA and speak", PURPLE},
-      {LAV, PURPLE, 5, &kela_listen_92, &km_talk_listening, "Listening... let go to send", PURPLE},
-      {LAV, INK, 3, &kela_think_92, &km_talk_thinking, "Thinking...", PURPLE},
-      {YELLOW_SOFT, INK, 3, &kela_talk_92, &km_talk_speaking, "KELA is explaining", GOLD},
-      {CORAL_SOFT, INK, 3, &kela_oops_92, &km_talk_again, "Let's try again", CORAL},
+      {LAV, INK, 3, &kela_happy_92, &km_talk_idle, "", PURPLE},
+      {LAV, PURPLE, 5, &kela_listen_92, &km_talk_listening, "", PURPLE},
+      {LAV, INK, 3, &kela_think_92, &km_talk_thinking, "", PURPLE},
+      {YELLOW_SOFT, INK, 3, &kela_talk_92, &km_talk_speaking, "", GOLD},
+      {CORAL_SOFT, INK, 3, &kela_oops_92, &km_talk_again, "", CORAL},
   };
   const Look &l = looks[s];
   lv_obj_set_size(orb, 124, 124);
@@ -1085,8 +1090,22 @@ void setTalkState(TalkState s) {
   for (int i = 0; i < 7; i++) lv_obj_set_style_bg_color(bars[i], C(l.wave), 0);
 }
 
-static void addBubble(lv_img_dsc_t *km, bool kela) {  // web .kela-b (left, outlined) / .you-b (right, sky)
+// Chat rows on the Talk page with the server image each one shows (nullptr = built-in image). Only the last
+// MAX_TALK_ROWS stay: each server image is a heap block, and a long conversation would run the board out of memory.
+static std::vector<std::pair<lv_obj_t *, lv_img_dsc_t *>> talkRows;
+static const size_t MAX_TALK_ROWS = 8;
+static void addBubble(lv_img_dsc_t *km, bool kela, bool owned = false) {  // web .kela-b (left, outlined) / .you-b (right, sky)
+  while (talkRows.size() >= MAX_TALK_ROWS) {
+    auto old = talkRows.front();
+    talkRows.erase(talkRows.begin());
+    lv_obj_del(old.first);
+    if (old.second) {
+      for (auto it = pageImgs.begin(); it != pageImgs.end(); ++it) if (*it == old.second) { pageImgs.erase(it); break; }
+      kmFree(old.second);
+    }
+  }
   lv_obj_t *row = frame(chat, 0, 0, 148, 10);
+  talkRows.push_back({row, owned ? km : nullptr});
   lv_obj_set_height(row, LV_SIZE_CONTENT);
   lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
   lv_obj_set_flex_align(row, kela ? LV_FLEX_ALIGN_START : LV_FLEX_ALIGN_END, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
@@ -1137,17 +1156,20 @@ static void buildTalk() {
   lv_obj_set_style_pad_top(chat, 6, 0);
   lv_obj_add_flag(chat, LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_set_scrollbar_mode(chat, LV_SCROLLBAR_MODE_OFF);
+  talkRows.clear();   // clearContent() deleted the old rows and freed their images
   addBubble((lv_img_dsc_t *)&km_talk_hello, true);
 
   animTimer = lv_timer_create(talkAnim, 140, nullptr);
   setTalkState(T_IDLE);
+  // KELA greets out loud, like the web voice mode. Runs right after this page is built (runPending is busy now).
+  pending = A_SAY; pendingArg = 0; pendingStr = TALK_HELLO_KM;
 }
 void showTalkTurn(const char *heard, const char *reply) {
   KmItem items[2] = {{heard, 124, 13, 500, "left", 4}, {reply, 124, 13, 500, "left", 7}};
   lv_img_dsc_t *im[2] = {};
   int n = 0;
-  if (heard && *heard) { if (khmer(&items[0], 1, &im[0]) && im[0]) { addBubble(im[0], false); n++; } }
-  if (reply && *reply) { if (khmer(&items[1], 1, &im[1]) && im[1]) addBubble(im[1], true); }
+  if (heard && *heard) { if (khmer(&items[0], 1, &im[0]) && im[0]) { addBubble(im[0], false, true); n++; } }
+  if (reply && *reply) { if (khmer(&items[1], 1, &im[1]) && im[1]) addBubble(im[1], true, true); }
   (void)n;
 }
 
@@ -1223,6 +1245,16 @@ static void startLessonFlow(int sectionIndex) {
     && exampleDoc.as<JsonArray>().size() > 0;
   if (!ok) { go(ERROR); return; }
   exampleQuestionId = exampleDoc[0]["id"] | "";
+  go(LESSON_FLOW);
+}
+
+int courseCount() { return lessonCount(); }
+int sectionCountOf(int course) { return sectionCount(course); }
+void showLessonStage(int course, int section, int stage) {
+  selectedCourse = course;
+  startLessonFlow(section);
+  if (page != LESSON_FLOW) return;
+  flowStage = stage;
   go(LESSON_FLOW);
 }
 
@@ -1326,7 +1358,12 @@ static void doTalk() {
   if (!ok) { setTalkState(T_AGAIN); return; }
   setTalkState(T_THINKING);
   be->pump();
-  if (res["needs_repeat"] | false) { setTalkState(T_AGAIN); be->speak(res["say"] | ""); return; }
+  if (res["needs_repeat"] | false) {   // still a turn of the conversation: show KELA asking again, then say it
+    showTalkTurn("", res["say"] | "");
+    setTalkState(T_AGAIN);
+    be->speak(res["say"] | "");
+    return;
+  }
   showTalkTurn(res["heard"] | "", res["say"] | "");
   setTalkState(T_SPEAKING);
   be->speak(res["say"] | "");

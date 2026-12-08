@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Speech-to-text server for seanghay/Qwen3-ASR-0.6B-Khmer (Apache-2.0; Qwen3-ASR-0.6B fine-tuned on ~700 h of
 DDD-Cambodia Khmer speech). Same OpenAI-style endpoint as speech/local_speech_server.py, so the Node app only
 needs STT_TRANSCRIBE_URL pointed here; TTS, /audio/match and /audio/verify stay on the local speech server (8100).
@@ -42,8 +42,13 @@ def load():
     return _model
 
 
+# Board microphone clean-up (INMP441: quiet, hiss and hum). Set ASR_CLEAN=0 to feed the raw audio to the model.
+CLEAN_FILTER = os.environ.get("ASR_CLEAN_FILTER") or ("anull" if os.environ.get("ASR_CLEAN") == "0" else
+    "highpass=f=120,lowpass=f=7000,afftdn=nr=18:nf=-45:tn=1,dynaudnorm=f=200:g=11:p=0.95:m=30:s=12,alimiter=limit=0.95")
+
+
 def decode_audio(raw: bytes) -> np.ndarray:
-    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-af", CLEAN_FILTER, "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
                          input=raw, capture_output=True)
     if out.returncode:
         raise ValueError("could not decode audio: " + out.stderr.decode(errors="replace")[:200])
@@ -82,11 +87,12 @@ class Handler(BaseHTTPRequestHandler):
             body = self.rfile.read(int(self.headers["Content-Length"]))
             msg = message_from_bytes(b"Content-Type: " + self.headers["Content-Type"].encode() + b"\r\n\r\n" + body, policy=HTTP)
             fields = {p.get_param("name", header="content-disposition"): p.get_payload(decode=True) for p in msg.iter_parts()}
+            t_req = time.perf_counter()
             audio = decode_audio(fields["file"])
             t0 = time.perf_counter()
             text = transcribe(audio)
             ms = round((time.perf_counter() - t0) * 1000)
-            print(f"{time.strftime('%H:%M:%S')} {len(audio) / SR:4.1f}s -> {ms} ms | {text}", flush=True)
+            print(f"{time.strftime('%H:%M:%S')} {len(audio) / SR:4.1f}s -> model {ms} ms (decode {round((t0 - t_req) * 1000)} ms) | {text}", flush=True)
             if SAVE_DIR:
                 stem = SAVE_DIR / (time.strftime("%H%M%S") + f"-{time.time_ns() % 10**6:06d}")
                 save_wav(stem.with_suffix(".wav"), audio)
