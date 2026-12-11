@@ -1,4 +1,4 @@
-﻿// KELA maths tutor on the ESP32-2432S028R ("Cheap Yellow Display"), LVGL 8 version.
+// KELA maths tutor on the ESP32-2432S028R ("Cheap Yellow Display"), LVGL 8 version.
 //
 // This file is the hardware + network half: display/touch drivers for LVGL, Wi-Fi, HTTPS calls to the KELA device API
 // (lib/device.js), speaker, microphone and flash storage. All screens are in ui/kela_ui.cpp (same design as the web
@@ -505,12 +505,14 @@ class BoardBackend : public Backend {
     String statusLine = c.readStringUntil('\n');         // "HTTP/1.1 200 OK"
     int code = statusLine.substring(9, 12).toInt();
     bool chunked = false;
+    int contentLength = -1;
     while (c.connected() || c.available()) {             // headers
       String h = c.readStringUntil('\n');
       h.trim();
       if (!h.length()) break;
       h.toLowerCase();
       if (h.startsWith("transfer-encoding:") && h.indexOf("chunked") > 0) chunked = true;
+      if (h.startsWith("content-length:")) contentLength = h.substring(15).toInt();
     }
     String body;
     if (chunked) {
@@ -522,7 +524,15 @@ class BoardBackend : public Backend {
         c.readStringUntil('\n');
       }
     } else {
-      body = c.readString();
+      // Read exactly Content-Length bytes (or until the server closes). Stream::readString() waits for its full timeout
+      // (60 s here) even after the server has closed the socket: that was the one-minute pause after every Talk turn.
+      uint32_t t0 = millis();
+      while ((contentLength < 0 || (int)body.length() < contentLength) && millis() - t0 < 60000) {
+        int a = c.available();
+        if (a > 0) { while (a-- > 0) body += (char)c.read(); t0 = millis(); }
+        else if (!c.connected()) break;
+        else delay(1);
+      }
     }
     c.stop();
     Serial.printf("talk: %u samples -> %d %s\n", samples, code, body.c_str());
